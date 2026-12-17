@@ -439,6 +439,22 @@ function renderReport(tier){
   const yy2=new Date().getFullYear();
   h+=tbl([L.years3,'',''],[0,1,2].map(k=>{const yi=((yy2+k-1984)%60+60)%60;return [yy2+k,yearPillar(yy2+k),els[EL_S[yi%10]]];}));
  }
+
+ /* Thickened tier 2/3 */
+ if(tier>=2&&c.engine&&c.engine.luck&&c.engine.luck.decades){
+  h+='<p><b>'+(lang==='zh'?'大运逐段解读':'Decade by decade')+':</b><br>'+
+   c.engine.luck.decades.slice(0,8).map(d=>{
+     const s=STEMS.indexOf(d.pillar.stem),e=EL_S[s];
+     return Math.round(d.startAgeYears)+'–'+Math.round(d.endAgeYears)+' '+d.pillar.ganZhi+' ('+els[e]+') — '+REL[lang][relIdx(dmEl,e)]+' '+L.elNote[e];
+   }).join('<br><br>')+'</p>';
+  const yy3=new Date().getFullYear();
+  h+=tbl([L.months,'',''],Array.from({length:12},(_,i)=>{const e=(strongI+i)%5;return [yy3+'-'+(i+1),els[e],L.elNote[e]];}));
+ }
+ if(tier>=3){
+  h+='<p><b>'+(lang==='zh'?'四领域深拆':'Four areas in depth')+'</b><br>'+
+   [L.career,L.rel,L.wealth,L.well].map((a,i)=>a+': '+L.elNote[(strongI+i)%5]+' '+GOD_MEAN[lang][tenGod(c.dayStem,c.p[i].s)]+' '+STEM_TRAIT[lang][c.dayStem]).join('<br><br>')+'</p>';
+  h+='<p><b>'+L.do+':</b> '+els[weakI]+' · '+LUCKY[lang][weakI].join(' · ')+'<br><b>'+L.avoid+':</b> '+els[strongI]+' — '+L.elNote[strongI]+'</p>';
+ }
  const box=document.getElementById('report');
  box.innerHTML=h;box.style.display='block';
  box.scrollIntoView({behavior:'smooth',block:'start'});
