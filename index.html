@@ -117,6 +117,41 @@ body::after{content:"木 火 土 金 水";position:fixed;left:18px;bottom:14px;l
 .card.hot .buy{background:linear-gradient(120deg,#b5893c,#e8c87a);color:#1c1a17;box-shadow:0 14px 32px rgba(201,162,75,.5)}
 .buy:hover{filter:brightness(1.08)}
 .locked{background:radial-gradient(420px 180px at 50% 0%,rgba(255,205,110,.4),transparent 70%),rgba(19,26,51,.06)}
+/* Chinese mystic dark base: ink lacquer, gold, cinnabar */
+body{color:#ece1c8;background:#0d1120;
+background-image:
+ radial-gradient(2px 2px at 8% 12%,rgba(255,240,200,.8),transparent 60%),
+ radial-gradient(1.5px 1.5px at 22% 38%,rgba(255,240,200,.6),transparent 60%),
+ radial-gradient(2px 2px at 88% 8%,rgba(255,240,200,.85),transparent 60%),
+ radial-gradient(1.5px 1.5px at 74% 30%,rgba(255,240,200,.55),transparent 60%),
+ radial-gradient(900px 560px at 82% -6%,rgba(255,205,110,.22),transparent 62%),
+ radial-gradient(760px 620px at 4% 26%,rgba(58,76,140,.34),transparent 65%),
+ radial-gradient(680px 680px at 96% 78%,rgba(122,42,32,.22),transparent 65%),
+ linear-gradient(165deg,#0b0f1e 0%,#121830 42%,#191329 74%,#0d1120 100%);
+background-attachment:fixed}
+body::before{color:#e8c87a;opacity:.07}
+body::after{color:rgba(232,200,122,.4)}
+header{background:rgba(13,17,32,.86);border-bottom:1px solid rgba(201,162,75,.32)}
+.logo{color:#f3ead2}.nav nav a{color:#ece1c8}
+.lang button{border-color:rgba(232,200,122,.45);color:#ece1c8}
+.lang button.on{background:#c9a24b;color:#171326;border-color:#c9a24b}
+h2{color:#f3ead2}.sub{color:rgba(236,225,200,.82)}
+.card{background:linear-gradient(180deg,rgba(29,39,72,.72),rgba(19,26,51,.82));border:1px solid rgba(201,162,75,.34);color:#ece1c8;box-shadow:0 22px 50px rgba(0,0,0,.42)}
+.card .zh{color:#e8c87a;text-shadow:0 0 26px rgba(255,205,110,.45)}
+.card p{color:rgba(236,225,200,.86)}
+.card.hot{background:linear-gradient(180deg,#2b2440,#1d2748);outline:2px solid #c9a24b;box-shadow:0 30px 70px rgba(201,162,75,.3)}
+.tool{background:linear-gradient(180deg,rgba(29,39,72,.78),rgba(15,20,40,.9));border:1px solid rgba(201,162,75,.4);color:#ece1c8;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+input,select{background:#0f1530;border:1px solid rgba(201,162,75,.42);color:#f3ead2;color-scheme:dark}
+.note{color:rgba(236,225,200,.68)}
+.pillar{background:linear-gradient(180deg,#232c52,#161e3d);border-color:rgba(201,162,75,.6)}
+.pillar .gz{color:#f3ead2;text-shadow:0 0 22px rgba(255,205,110,.5)}
+.pillar small,.pillar .py{color:rgba(236,225,200,.72)}
+.pillar .god{color:#e8a08a}
+.track{background:rgba(236,225,200,.16)}
+.advice{background:linear-gradient(180deg,rgba(43,36,64,.9),rgba(24,28,54,.92));border-left:4px solid #c9a24b;color:#f0e6cf}
+.locked{border-color:rgba(232,200,122,.55);background:radial-gradient(420px 180px at 50% 0%,rgba(255,205,110,.22),transparent 70%),rgba(13,17,32,.4)}
+.funnel span{background:rgba(29,39,72,.8);border-color:rgba(201,162,75,.36);color:#ece1c8}
+footer{background:linear-gradient(160deg,#0b0f1e,#1a1430);border:1px solid rgba(201,162,75,.3)}
 </style></head><body>
 <header><div class="wrap nav"><div class="logo">LUMEN <b>CHINA</b> · 光</div>
 <nav><a href="#chart" data-i="n1"></a><a href="#culture" data-i="n2"></a><a href="#services" data-i="n3"></a></nav>
@@ -246,33 +281,63 @@ zh:{need:'先免费排盘，再解锁报告。',pw:'输入预览密码解锁本�
  elNote:['木主生发：规划、学习、开新局适合你；留意精力分散。','火主光明：表达、被看见、热忱是你的燃料；留意透支。','土主承载：稳定、信任、稳步积累适合你；留意过度思虑。','金主收敛：精准、标准、断舍离适合你；留意过刚。','水主流动：洞察、变通、休养适合你；留意漂移无定。'],
  monthNote:'顺着季节走，不与时令较劲的一个月。'}};
 function yearPillar(yy){const i=((yy-1984)%60+60)%60;return STEMS[i%10]+BR[i%12];}
+/* Report v2: deep interpretation */
+const STEM_TRAIT={
+zh:['甲木如参天大树：正直向上、有担当，认准方向便一往无前；课题是学会弯曲与借力。','乙木如藤萝花草：柔韧细腻、善于借势攀援，人缘与审美是天赋；课题是守住自己的根。','丙火如太阳：光明磊落、热情外放，天生带感染力与舞台感；课题是收敛锋芒、留有余地。','丁火如烛灯：温润专注、洞察人心，越是暗处越显价值；课题是别把自己燃尽。','戊土如高山厚土：稳重可靠、能扛事，是众人愿意托付的人；课题是松动固执、接纳变化。','己土如田园沃土：包容滋养、务实细致，擅长把想法落地生根；课题是少操心、多放手。','庚金如刀剑矿石：果断刚毅、讲义气，越磨砺越锋利；课题是刚中带柔、留情面。','辛金如珠玉首饰：精致敏锐、重品质与体面，细节处见真章；课题是放下完美主义。','壬水如江河大海：胸怀开阔、智慧流动，适应力与格局俱佳；课题是给奔流一个方向。','癸水如雨露清泉：灵秀内敛、直觉敏锐，润物无声；课题是把感受说出口。'],
+en:['Jia Wood, a tall tree: upright, principled, unstoppable once aimed; your lesson is bending and borrowing strength.','Yi Wood, vine and flower: flexible, refined, gifted at connection and beauty; your lesson is keeping your own roots.','Bing Fire, the sun: bright, generous, naturally magnetic; your lesson is leaving room for others to shine.','Ding Fire, a candle: warm, focused, perceptive in the dark; your lesson is not burning yourself out.','Wu Earth, a mountain: steady, dependable, the one people trust with weight; your lesson is loosening rigidity.','Ji Earth, garden soil: nurturing, practical, brilliant at making ideas grow; your lesson is letting go.','Geng Metal, a blade: decisive, loyal, sharpened by trials; your lesson is softness inside strength.','Xin Metal, a jewel: precise, tasteful, detail-driven; your lesson is releasing perfectionism.','Ren Water, a great river: expansive, wise, adaptable; your lesson is giving the current a direction.','Gui Water, rain and springs: intuitive, gentle, quietly nourishing; your lesson is speaking your feelings aloud.'],
+es:['Madera Jia, árbol alto: recto, con principios, imparable con rumbo; tu lección es flexionarte y apoyarte en otros.','Madera Yi, enredadera y flor: flexible, refinada, con don de conexión y belleza; tu lección es cuidar tus raíces.','Fuego Bing, el sol: brillante, generoso, magnético; tu lección es dejar espacio para que otros brillen.','Fuego Ding, una vela: cálido, enfocado, perceptivo en la oscuridad; tu lección es no quemarte.','Tierra Wu, una montaña: firme y confiable; tu lección es soltar la rigidez.','Tierra Ji, suelo de jardín: nutritiva y práctica, haces crecer ideas; tu lección es soltar.','Metal Geng, una hoja: decidido y leal, te afilan las pruebas; tu lección es la suavidad en la fuerza.','Metal Xin, una joya: preciso y con gusto por el detalle; tu lección es soltar el perfeccionismo.','Agua Ren, un gran río: amplia, sabia, adaptable; tu lección es dar dirección a la corriente.','Agua Gui, lluvia y manantiales: intuitiva y suave; tu lección es decir lo que sientes.'],
+fr:["Bois Jia, grand arbre : droit, principiel, inarrêtable une fois lancé ; votre leçon : plier et emprunter des forces.","Bois Yi, liane et fleur : souple, raffiné, doué pour le lien et la beauté ; votre leçon : garder vos racines.","Feu Bing, le soleil : lumineux, généreux, magnétique ; votre leçon : laisser les autres briller.","Feu Ding, une bougie : chaleureux, concentré, perceptif dans l'obscurité ; votre leçon : ne pas vous consumer.","Terre Wu, une montagne : stable et fiable ; votre leçon : assouplir la rigidité.","Terre Ji, terre de jardin : nourricière et pratique, vous faites grandir les idées ; votre leçon : lâcher prise.","Métal Geng, une lame : décidé et loyal, aiguisé par les épreuves ; votre leçon : la douceur dans la force.","Métal Xin, un bijou : précis, raffiné, soucieux du détail ; votre leçon : abandonner le perfectionnisme.","Eau Ren, un grand fleuve : vaste, sage, adaptable ; votre leçon : donner une direction au courant.","Eau Gui, pluie et sources : intuitive et douce ; votre leçon : dire ce que vous ressentez."]};
+const GOD_MEAN={
+zh:['比肩：自我与同辈之力，重独立与义气，适合与人并肩作战。','劫财：竞争与行动力，敢抢机会，也要防冲动破财。','食神：才华与享受，表达、创作、口福皆佳，心宽体胖之象。','伤官：锋芒与叛逆，才华横溢不服管，适合靠本事吃饭。','偏财：流动之财与机会财，嗅觉敏锐，宜把握风口但忌贪。','正财：稳定之财与责任，勤恳积累，细水长流。','七杀：压力与魄力，危机中见真章，宜化压力为权威。','正官：秩序与名誉，自律守规，适合体制与管理。','偏印：独特思维与灵感，适合研究、玄学与小众领域。','正印：学识与庇护，贵人缘佳，宜读书进修、靠山而行。'],
+en:['Peer: selfhood and equals; independence and loyalty, strength in partnership.','Rival: competition and drive; bold for chances, guard impulsive spending.','Eating God: talent and enjoyment; expression, creation and appetite for life.','Hurting Officer: brilliance and rebellion; talent that refuses cages.','Indirect Wealth: flowing opportunity money; sharp nose for openings, avoid greed.','Direct Wealth: steady income and duty; patient accumulation wins.','7 Killings: pressure and nerve; authority forged in crisis.','Direct Officer: order and reputation; discipline suits management.','Indirect Resource: original thought; research and niche mastery.','Direct Resource: learning and protection; mentors and study bless you.'],
+es:['Par: identidad e iguales; independencia y lealtad.','Rival: competencia e impulso; audacia con cuidado en el gasto.','Dios Comida: talento y disfrute; expresión y creación.','Oficial Herido: brillo y rebeldía; talento que no acepta jaulas.','Riqueza Indirecta: dinero de oportunidad; olfato fino, sin codicia.','Riqueza Directa: ingreso estable; la paciencia acumula.','7 Muertes: presión y temple; autoridad en la crisis.','Oficial Directo: orden y reputación; disciplina y gestión.','Recurso Indirecto: pensamiento original; investigación y nichos.','Recurso Directo: estudio y protección; mentores que ayudan.'],
+fr:["Pair : identité et égaux ; indépendance et loyauté.","Rival : compétition et élan ; audace, prudence dans les dépenses.","Dieu Nourriture : talent et plaisir ; expression et création.","Officier Blessé : éclat et rébellion ; un talent sans cage.","Richesse Indirecte : argent d'opportunité ; flair, sans avidité.","Richesse Directe : revenu stable ; la patience accumule.","7 Tueurs : pression et cran ; autorité dans la crise.","Officier Direct : ordre et réputation ; discipline et gestion.","Ressource Indirecte : pensée originale ; recherche et niches.","Ressource Directe : étude et protection ; mentors bienveillants."]};
+const REL={
+zh:['与日主同气：本年是自我确认之年，适合立flag、争位置、与同辈合作。','生日主：贵人、学习、休养之年，适合进修、靠山、修复身心。','日主生之：付出与表达之年，适合创作、输出、打开市场，防透支。','日主克之：求财与掌控之年，适合谈判、置业、立规矩，忌贪多。','克日主：压力与考验之年，适合守成、体检、化压力为升职之阶。'],
+en:['Same element as you: a year of self-assertion, claiming your place.','Feeds you: mentors, study and recovery; lean on support.','You feed it: expression and output; create and launch, guard burnout.','You control it: money and mastery; negotiate and build, avoid greed.','It controls you: pressure and tests; conserve, check health, turn pressure into rank.'],
+es:['Mismo elemento: año de afirmación y de reclamar tu lugar.','Te alimenta: mentores, estudio y recuperación.','Lo alimentas: expresión y producción; crea sin quemarte.','Lo controlas: dinero y dominio; negocia sin codicia.','Te controla: presión y pruebas; conserva y cuida tu salud.'],
+fr:["Même élément : année d'affirmation, prenez votre place.","Il vous nourrit : mentors, étude et récupération.","Vous le nourrissez : expression et production, sans vous épuiser.","Vous le contrôlez : argent et maîtrise, sans avidité.","Il vous contrôle : pression et épreuves, conservez et soignez-vous."]};
+function relIdx(dmEl,other){if(other===dmEl)return 0;if((other+1)%5===dmEl)return 1;if((dmEl+1)%5===other)return 2;if((dmEl+2)%5===other)return 3;return 4;}
+const LUCKY={zh:[['青绿','东方'],['朱红','南方'],['土黄','中宫/本地'],['白金','西方'],['玄黑/深蓝','北方']],
+en:[['green','East'],['vermillion red','South'],['earth yellow','Center / home ground'],['white & gold','West'],['black & deep blue','North']],
+es:[['verde','Este'],['rojo bermellón','Sur'],['amarillo tierra','Centro / tu tierra'],['blanco y dorado','Oeste'],['negro y azul profundo','Norte']],
+fr:[['vert','Est'],['rouge vermillon','Sud'],['jaune terre','Centre / chez vous'],['blanc et or','Ouest'],['noir et bleu profond','Nord']]};
 function renderReport(tier){
- const L=R[lang]||R.en, c=lastChart, els=T[lang].els;
- const max=Math.max(...c.counts), min=Math.min(...c.counts);
- const strongI=c.counts.indexOf(max), weakI=c.counts.indexOf(min);
- const dmEl=EL_S[c.dayStem];
- const gods=c.p.map((x,i)=>i===2?null:GOD[lang][tenGod(c.dayStem,x.s)]).filter(Boolean);
+ const L=R[lang]||R.en,c=lastChart,els=T[lang].els,dmEl=EL_S[c.dayStem];
+ const max=Math.max(...c.counts),min=Math.min(...c.counts);
+ const strongI=c.counts.indexOf(max),weakI=c.counts.indexOf(min);
+ const gz=i=>STEMS[c.p[i].s]+BR[c.p[i].b];
  let h='<h3>'+L.unlocked+' · '+T[lang]['s'+tier+'t']+'</h3>';
- h+='<p><b>'+L.dm+':</b> '+STEMS[c.dayStem]+' '+PY_S[c.dayStem]+' ('+els[dmEl]+')<br>'+L.elNote[dmEl]+'</p>';
- h+='<p><b>'+L.balance+':</b> '+c.counts.map((v,i)=>els[i]+' '+v).join(' · ')+'<br>'+L.strong+': '+els[strongI]+' · '+L.weak+': '+els[weakI]+'</p>';
- h+='<p><b>'+L.gods+':</b> '+gods.join(' · ')+'</p>';
- h+='<p><b>'+L.career+':</b> '+L.elNote[strongI]+'</p>';
- h+='<p><b>'+L.rel+':</b> '+L.elNote[weakI]+'</p>';
+ h+='<p><b>'+T[lang].basic+':</b> '+c.p.map((x,i)=>T[lang].pillars[i]+' '+gz(i)).join(' · ')+'</p>';
+ h+='<p><b>'+L.dm+':</b> '+STEMS[c.dayStem]+' '+PY_S[c.dayStem]+' ('+els[dmEl]+')<br>'+STEM_TRAIT[lang][c.dayStem]+'</p>';
+ h+='<p><b>'+L.balance+':</b><br>'+c.counts.map((v,i)=>els[i]+' '+v+' — '+L.elNote[i]).join('<br>')+'</p>';
+ h+='<p><b>'+L.strong+':</b> '+els[strongI]+' · <b>'+L.weak+':</b> '+els[weakI]+'<br>'+L.elNote[strongI]+' '+L.elNote[weakI]+'</p>';
+ h+='<p><b>'+L.gods+':</b><br>'+c.p.map((x,i)=>i===2?null:T[lang].pillars[i]+' '+gz(i)+' · '+GOD_MEAN[lang][tenGod(c.dayStem,x.s)]).filter(Boolean).join('<br>')+'</p>';
+ h+='<p><b>'+L.career+':</b> '+STEM_TRAIT[lang][c.dayStem]+' '+L.elNote[strongI]+'</p>';
+ h+='<p><b>'+L.rel+':</b> '+L.elNote[weakI]+' '+GOD_MEAN[lang][tenGod(c.dayStem,c.p[1].s)]+'</p>';
+ h+='<p><b>'+L.wealth+':</b> '+GOD_MEAN[lang][tenGod(c.dayStem,c.p[0].s)]+' '+L.elNote[(strongI+2)%5]+'</p>';
+ h+='<p><b>'+L.well+':</b> '+L.elNote[(weakI+2)%5]+'</p>';
  if(tier>=2){
-  const yy=new Date().getFullYear();
-  h+='<p><b>'+L.year+' '+yy+':</b> '+yearPillar(yy)+' — '+L.monthNote+'</p>';
-  h+='<p><b>'+L.months+':</b><br>'+Array.from({length:12},(_,i)=>{const e=els[(strongI+i)%5];return (i+1)+': '+e;}).join(' · ')+'</p>';
+  const yy=new Date().getFullYear(),yi=((yy-1984)%60+60)%60,yEl=EL_S[yi%10];
+  h+='<p><b>'+L.year+' '+yy+' '+yearPillar(yy)+' ('+els[yEl]+'):</b> '+REL[lang][relIdx(dmEl,yEl)]+'</p>';
+  const gender=document.getElementById('gender').value;
+  const yangYear=c.p[0].s%2===0, forward=(gender==='m')===yangYear;
+  const mIdx=((c.p[1].s*6-c.p[1].b*5)%60+60)%60;
+  const luck=Array.from({length:8},(_,k)=>{const i=((mIdx+(forward?1:-1)*(k+1))%60+60)%60;return STEMS[i%10]+BR[i%12];});
+  h+='<p><b>'+(lang==='zh'?'大运序列（预览）':lang==='es'?'Ciclos de diez años (vista previa)':lang==='fr'?'Cycles de dix ans (aperçu)':'Decade luck cycles (preview)')+':</b> '+luck.join(' → ')+'</p>';
+  h+='<p><b>'+L.months+':</b><br>'+Array.from({length:12},(_,i)=>{const e=(strongI+i)%5;return (i+1)+' · '+els[e]+' — '+L.elNote[e];}).join('<br>')+'</p>';
  }
  if(tier>=3){
   const yy=new Date().getFullYear();
-  h+='<p><b>'+L.years3+':</b> '+[0,1,2].map(k=>(yy+k)+' '+yearPillar(yy+k)).join(' · ')+'</p>';
+  h+='<p><b>'+L.years3+':</b><br>'+[0,1,2].map(k=>{const yi=((yy+k-1984)%60+60)%60,yEl=EL_S[yi%10];return (yy+k)+' '+yearPillar(yy+k)+' ('+els[yEl]+') — '+REL[lang][relIdx(dmEl,yEl)];}).join('<br>')+'</p>';
   h+='<p><b>'+L.areas+'</b><br>'+L.career+': '+L.elNote[strongI]+'<br>'+L.rel+': '+L.elNote[weakI]+'<br>'+L.wealth+': '+L.elNote[(strongI+2)%5]+'<br>'+L.well+': '+L.elNote[(weakI+2)%5]+'</p>';
-  h+='<p><b>'+L.guide+':</b> '+L.do+' '+els[weakI]+' · '+L.avoid+' '+els[strongI]+'</p>';
+  h+='<p><b>'+L.guide+':</b> '+L.do+' '+els[weakI]+' · '+L.avoid+' '+els[strongI]+'<br>'+LUCKY[lang][weakI].join(' · ')+'</p>';
  }
  const box=document.getElementById('report');
- box.innerHTML=h; box.style.display='block';
+ box.innerHTML=h;box.style.display='block';
  box.scrollIntoView({behavior:'smooth',block:'start'});
 }
+
 document.querySelectorAll('[data-buy]').forEach((a,idx)=>{
  a.onclick=()=>{
   const L=R[lang]||R.en;
