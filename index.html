@@ -222,6 +222,16 @@ h1,h2,h3,.kicker,.price,.pillar b,.card h3,.lock b,.hero .lead,.hero .note,.hero
  form{grid-template-columns:1fr}
 }
 @media(max-width:420px){.hero h1{font-size:38px}.cards{grid-template-columns:1fr}}
+
+/* Portrait premium: dedicated vertical painting */
+@media(max-width:760px){
+ .hero{background:url('hero-portrait.jpg') center top/cover no-repeat;min-height:100svh;align-items:flex-end;padding:0 22px 11vh}
+ .hero>div:first-child{background:none;padding:0;backdrop-filter:none;max-width:92%}
+ .hero .kicker{letter-spacing:.42em;font-size:11px}
+ .hero h1{font-size:52px;line-height:1.12;letter-spacing:.01em}
+ .hero .lead{font-size:15.5px;line-height:1.75;max-width:30em}
+ .hero .cta{padding:16px 30px;font-size:16px}
+}
 </style></head><body>
 <header><div class="wrap nav"><div class="logo">LUMEN <b>CHINA</b> · 光</div>
 <nav><a href="#chart" data-i="n1"></a><a href="#culture" data-i="n2"></a><a href="#services" data-i="n3"></a></nav>
