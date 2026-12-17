@@ -256,6 +256,10 @@ section h2,section h3,.card h3,.price,.pillar b,.lock b{
 .intro{scroll-margin-top:90px}
 .intro p{line-height:1.9;max-width:820px}
 .intro a{color:#e8c87a}
+
+@media print{body>*{display:none!important}#services{display:block!important}#services>*{display:none!important}#report{display:block!important;box-shadow:none}}
+.export-row{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+.export-row button{cursor:pointer;border:1px solid rgba(201,162,75,.7);background:linear-gradient(120deg,#b5893c,#e8c87a);color:#1c1a17;padding:12px 20px;border-radius:99px;font-weight:700}
 </style></head><body>
 <header><div class="wrap nav"><div class="logo">LUMEN <b>CHINA</b> · 光</div>
 <nav><a href="#chart" data-i="n1"></a><a href="#culture" data-i="n2"></a><a href="#services" data-i="n3"></a></nav>
@@ -494,6 +498,9 @@ function renderReport(tier){
    [L.career,L.rel,L.wealth,L.well].map((a,i)=>a+': '+L.elNote[(strongI+i)%5]+' '+GOD_MEAN[lang][tenGod(c.dayStem,c.p[i].s)]+' '+STEM_TRAIT[lang][c.dayStem]).join('<br><br>')+'</p>';
   h+='<p><b>'+L.do+':</b> '+els[weakI]+' · '+LUCKY[lang][weakI].join(' · ')+'<br><b>'+L.avoid+':</b> '+els[strongI]+' — '+L.elNote[strongI]+'</p>';
  }
+
+ /* Export buttons */
+ h+='<div class="export-row"><button onclick="window.print()">PDF</button><button onclick="exportCard()">Image / 图片</button></div>';
  const box=document.getElementById('report');
  box.innerHTML=h;box.style.display='block';
  box.scrollIntoView({behavior:'smooth',block:'start'});
@@ -535,5 +542,28 @@ document.getElementById('f').onsubmit=e=>{e.preventDefault();
  document.getElementById('advice').innerHTML=T[lang].advice(STEMS[dayStem]+' '+PY_S[dayStem],T[lang].els[EL_S[dayStem]],strong,weak);
  const r=document.getElementById('result');r.classList.remove('show');void r.offsetWidth;r.classList.add('show');
  r.scrollIntoView({behavior:'smooth',block:'nearest'});};
+</script>
+
+<script>
+function exportCard(){
+ const c=lastChart;if(!c)return;
+ const cv=document.createElement('canvas');cv.width=1080;cv.height=1350;
+ const x=cv.getContext('2d');
+ const g=x.createLinearGradient(0,0,0,1350);g.addColorStop(0,'#141a30');g.addColorStop(1,'#241a2e');
+ x.fillStyle=g;x.fillRect(0,0,1080,1350);
+ x.strokeStyle='rgba(201,162,75,.8)';x.lineWidth=3;x.strokeRect(48,48,984,1254);
+ x.fillStyle='#e8c87a';x.textAlign='center';x.font='600 44px Georgia';
+ x.fillText('LUMEN CHINA',540,150);
+ x.font='90px Georgia';x.fillStyle='#f0e6cf';
+ x.fillText(c.p.map(v=>STEMS[v.s]+BR[v.b]).join('  '),540,330);
+ x.font='40px Georgia';x.fillStyle='#e8c87a';
+ x.fillText('Day Master '+STEMS[c.dayStem]+' '+PY_S[c.dayStem],540,450);
+ x.font='36px Georgia';x.fillStyle='#f0e6cf';
+ const els=['Wood','Fire','Earth','Metal','Water'];
+ els.forEach((e,i)=>{x.fillText(e+'  '+c.counts[i],540,580+i*80);});
+ x.font='30px Georgia';x.fillStyle='rgba(240,230,207,.75)';
+ x.fillText('Your birth moment, read in Chinese light.',540,1150);
+ const a=document.createElement('a');a.download='lumen-china-chart.png';a.href=cv.toDataURL('image/png');a.click();
+}
 </script>
 </body></html>
