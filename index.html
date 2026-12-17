@@ -241,6 +241,10 @@ body::before{content:"☯";position:fixed;right:-12vw;top:18vh;font-size:56vmin;
 /* Dark sections: pale gilt headings */
 section h2,section h3,.card h3,.price,.pillar b,.lock b{
  background-image:linear-gradient(100deg,#e8dcc0 0%,#e8dcc0 34%,#b03a26 50%,#e8dcc0 66%,#e8dcc0 100%)!important}
+
+.report-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+.report-table th,.report-table td{border:1px solid rgba(201,162,75,.45);padding:9px 10px;text-align:left}
+.report-table th{background:rgba(201,162,75,.16);letter-spacing:.08em}
 </style></head><body>
 <header><div class="wrap nav"><div class="logo">LUMEN <b>CHINA</b> · 光</div>
 <nav><a href="#chart" data-i="n1"></a><a href="#culture" data-i="n2"></a><a href="#services" data-i="n3"></a></nav>
@@ -421,6 +425,19 @@ function renderReport(tier){
   h+='<p><b>'+L.years3+':</b><br>'+[0,1,2].map(k=>{const yi=((yy+k-1984)%60+60)%60,yEl=EL_S[yi%10];return (yy+k)+' '+yearPillar(yy+k)+' ('+els[yEl]+') — '+REL[lang][relIdx(dmEl,yEl)];}).join('<br>')+'</p>';
   h+='<p><b>'+L.areas+'</b><br>'+L.career+': '+L.elNote[strongI]+'<br>'+L.rel+': '+L.elNote[weakI]+'<br>'+L.wealth+': '+L.elNote[(strongI+2)%5]+'<br>'+L.well+': '+L.elNote[(weakI+2)%5]+'</p>';
   h+='<p><b>'+L.guide+':</b> '+L.do+' '+els[weakI]+' · '+L.avoid+' '+els[strongI]+'<br>'+LUCKY[lang][weakI].join(' · ')+'</p>';
+ }
+
+ /* Report tables */
+ const tbl=(heads,rows)=>'<table class="report-table"><tr>'+heads.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table>';
+ h+=tbl(['',...T[lang].pillars],[['干支',...c.p.map((x,i)=>gz(i))],['十神',...c.p.map((x,i)=>i===2?'日主':GOD[lang][tenGod(c.dayStem,x.s)])],['藏干',...c.p.map(x=>HIDDEN[x.b].map(v=>STEMS[v]).join(' '))]]);
+ h+=tbl([L.balance,...els],[[lang==='zh'?'计数':'Count',...c.counts]]);
+ if(tier>=2&&c.engine&&c.engine.luck&&c.engine.luck.decades){
+  h+=tbl([lang==='zh'?'大运':'Decade',lang==='zh'?'起运年龄':'From age',lang==='zh'?'止于':'To age'],
+   c.engine.luck.decades.slice(0,8).map(d=>[d.pillar.ganZhi,Math.round(d.startAgeYears*10)/10,Math.round(d.endAgeYears*10)/10]));
+ }
+ if(tier>=3){
+  const yy2=new Date().getFullYear();
+  h+=tbl([L.years3,'',''],[0,1,2].map(k=>{const yi=((yy2+k-1984)%60+60)%60;return [yy2+k,yearPillar(yy2+k),els[EL_S[yi%10]]];}));
  }
  const box=document.getElementById('report');
  box.innerHTML=h;box.style.display='block';
