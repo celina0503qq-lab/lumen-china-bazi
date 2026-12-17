@@ -94,7 +94,7 @@ footer{padding:38px 0 54px;border-top:1px solid rgba(28,26,23,.14);font-size:13p
 <div class="card"><h3 data-i="s1t"></h3><div class="price">$0.99</div><p data-i="s1"></p><a class="buy" data-buy data-i="buy"></a></div>
 <div class="card hot"><div class="tag" data-i="pop"></div><h3 data-i="s2t"></h3><div class="price">$4.99</div><p data-i="s2"></p><a class="buy" data-buy data-i="buy"></a></div>
 <div class="card"><h3 data-i="s3t"></h3><div class="price">$14.90</div><p data-i="s3"></p><a class="buy" data-buy data-i="buy"></a></div>
-</div><p class="note" data-i="paynote"></p></section>
+</div><p class="note" data-i="paynote"></p><div id="report" class="advice" style="display:none;text-align:left;line-height:1.7"></div></section>
 
 <section><h2 data-i="funnelt"></h2><div class="funnel">
 <span>TikTok · Instagram · YouTube</span>→<span data-i="f1"></span>→<span data-i="f2"></span>→<span data-i="f3"></span></div></section>
@@ -113,7 +113,6 @@ function applyLang(l){lang=l;document.documentElement.lang=l;
 document.querySelectorAll('[data-i]').forEach(e=>{const v=T[l][e.dataset.i];if(typeof v==='string')e.textContent=v});
 document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));}
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>applyLang(b.dataset.lang));
-document.querySelectorAll('[data-buy]').forEach(a=>a.onclick=()=>alert(T[lang].preview));
 /* BaZi core (preview): year by Lichun, month by solar-term 节 approx dates, day by 1949-10-01=甲子 anchor, hour by day stem */
 const STEMS='甲乙丙丁戊己庚辛壬癸',BR='子丑寅卯辰巳午未申酉戌亥';
 const PY_S=['Jia','Yi','Bing','Ding','Wu','Ji','Geng','Xin','Ren','Gui'],PY_B=['Zi','Chou','Yin','Mao','Chen','Si','Wu','Wei','Shen','You','Xu','Hai'];
@@ -157,10 +156,67 @@ document.getElementById('pillars').innerHTML=p.map((x,i)=>
 const colors=['#4a7c59','#c0392b','#b5893c','#8a8f98','#2e5f7a'],max=Math.max(...counts);
 document.getElementById('bars').innerHTML=counts.map((c,i)=>
 `<div class="bar"><span>${T[lang].els[i]}</span><div class="track"><div class="fill" style="width:${max?c/max*100:0}%;background:${colors[i]}"></div></div><span>${c}</span></div>`).join('');
+lastChart={p:p,counts:counts,dayStem:dayStem};
 const strong=T[lang].els[counts.indexOf(max)],weak=T[lang].els[counts.indexOf(Math.min(...counts))];
 document.getElementById('advice').innerHTML=T[lang].advice(STEMS[dayStem]+' '+PY_S[dayStem],T[lang].els[EL_S[dayStem]],strong,weak);
 const r=document.getElementById('result');r.classList.remove('show');void r.offsetWidth;r.classList.add('show');
 r.scrollIntoView({behavior:'smooth',block:'nearest'});};
 GOD.zh=['比肩','劫财','食神','伤官','偏财','正财','七杀','正官','偏印','正印'];
 applyLang('en');
+/* Preview report unlock: password-gated interpretation for the three tiers.
+   Formal site: server-side payment verification replaces this preview gate. */
+let lastChart=null;
+const REPORT_PW='43565';
+const R={
+en:{need:'Cast your free chart first, then unlock a report.',pw:'Enter the preview password to unlock this report:',wrong:'Wrong password.',unlocked:'Report unlocked (preview)',dm:'Day Master',balance:'Element balance',strong:'Strongest',weak:'Quietest',gods:'Ten Gods in your chart',career:'Career & direction',rel:'Relationships',year:'This year',months:'Month-by-month guide',years3:'Next three years',areas:'Four life areas',wealth:'Wealth habits',well:'Wellbeing rhythm',guide:'Your element guide',do:'Lean into',avoid:'Go gently with',
+ elNote:['Wood grows: planning, learning and starting things suit you; guard against scattered energy.','Fire shines: visibility, expression and warmth are your fuel; guard against burnout.','Earth holds: stability, trust and steady building suit you; guard against over-worrying.','Metal refines: precision, standards and letting go suit you; guard against rigidity.','Water flows: insight, adaptability and rest suit you; guard against drifting.'],
+ monthNote:'A month to move with the season, not against it.'},
+es:{need:'Primero calcula tu carta gratis y luego desbloquea un informe.',pw:'Introduce la contraseña de vista previa para desbloquear:',wrong:'Contraseña incorrecta.',unlocked:'Informe desbloqueado (vista previa)',dm:'Maestro del Día',balance:'Equilibrio de elementos',strong:'El más fuerte',weak:'El más silencioso',gods:'Diez Dioses en tu carta',career:'Carrera y dirección',rel:'Relaciones',year:'Este año',months:'Guía mes a mes',years3:'Próximos tres años',areas:'Cuatro áreas de vida',wealth:'Hábitos financieros',well:'Ritmo de bienestar',guide:'Tu guía de elementos',do:'Apóyate en',avoid:'Ve con calma con',
+ elNote:['La Madera crece: planificar, aprender y empezar cosas te sienta bien; cuida la energía dispersa.','El Fuego brilla: visibilidad, expresión y calidez son tu combustible; cuida el agotamiento.','La Tierra sostiene: estabilidad, confianza y construir con calma te sienta bien; cuida la preocupación excesiva.','El Metal refina: precisión, estándares y soltar te sienta bien; cuida la rigidez.','El Agua fluye: intuición, adaptación y descanso te sienta bien; cuida la deriva.'],
+ monthNote:'Un mes para moverte con la estación, no contra ella.'},
+fr:{need:"Calculez d'abord votre thème gratuit, puis débloquez un rapport.",pw:"Entrez le mot de passe d'aperçu pour débloquer :",wrong:'Mot de passe incorrect.',unlocked:'Rapport débloqué (aperçu)',dm:'Maître du Jour',balance:'Équilibre des éléments',strong:'Le plus fort',weak:'Le plus silencieux',gods:'Dix Dieux dans votre thème',career:'Carrière et direction',rel:'Relations',year:'Cette année',months:'Guide mois par mois',years3:'Les trois prochaines années',areas:'Quatre domaines de vie',wealth:'Habitudes financières',well:'Rythme de bien-être',guide:'Votre guide des éléments',do:'Appuyez-vous sur',avoid:'Allez doucement avec',
+ elNote:["Le Bois pousse : planifier, apprendre et commencer vous convient ; attention à l'énergie dispersée.","Le Feu brille : visibilité, expression et chaleur sont votre carburant ; attention à l'épuisement.","La Terre tient : stabilité, confiance et construction régulière vous conviennent ; attention à l'inquiétude excessive.","Le Métal raffine : précision, exigences et lâcher-prise vous conviennent ; attention à la rigidité.","L'Eau coule : intuition, adaptation et repos vous conviennent ; attention à la dérive."],
+ monthNote:'Un mois pour avancer avec la saison, pas contre elle.'},
+zh:{need:'先免费排盘，再解锁报告。',pw:'输入预览密码解锁本报告：',wrong:'密码不对。',unlocked:'报告已解锁（预览）',dm:'日主',balance:'五行平衡',strong:'最旺',weak:'最弱',gods:'命盘中的十神',career:'事业与方向',rel:'关系',year:'本年流年',months:'逐月指引',years3:'未来三年',areas:'四领域',wealth:'财运习惯',well:'健康节奏',guide:'个人五行指南',do:'宜借力',avoid:'宜放缓',
+ elNote:['木主生发：规划、学习、开新局适合你；留意精力分散。','火主光明：表达、被看见、热忱是你的燃料；留意透支。','土主承载：稳定、信任、稳步积累适合你；留意过度思虑。','金主收敛：精准、标准、断舍离适合你；留意过刚。','水主流动：洞察、变通、休养适合你；留意漂移无定。'],
+ monthNote:'顺着季节走，不与时令较劲的一个月。'}};
+function yearPillar(yy){const i=((yy-1984)%60+60)%60;return STEMS[i%10]+BR[i%12];}
+function renderReport(tier){
+ const L=R[lang]||R.en, c=lastChart, els=T[lang].els;
+ const max=Math.max(...c.counts), min=Math.min(...c.counts);
+ const strongI=c.counts.indexOf(max), weakI=c.counts.indexOf(min);
+ const dmEl=EL_S[c.dayStem];
+ const gods=c.p.map((x,i)=>i===2?null:GOD[lang][tenGod(c.dayStem,x.s)]).filter(Boolean);
+ let h='<h3>'+L.unlocked+' · '+T[lang]['s'+tier+'t']+'</h3>';
+ h+='<p><b>'+L.dm+':</b> '+STEMS[c.dayStem]+' '+PY_S[c.dayStem]+' ('+els[dmEl]+')<br>'+L.elNote[dmEl]+'</p>';
+ h+='<p><b>'+L.balance+':</b> '+c.counts.map((v,i)=>els[i]+' '+v).join(' · ')+'<br>'+L.strong+': '+els[strongI]+' · '+L.weak+': '+els[weakI]+'</p>';
+ h+='<p><b>'+L.gods+':</b> '+gods.join(' · ')+'</p>';
+ h+='<p><b>'+L.career+':</b> '+L.elNote[strongI]+'</p>';
+ h+='<p><b>'+L.rel+':</b> '+L.elNote[weakI]+'</p>';
+ if(tier>=2){
+  const yy=new Date().getFullYear();
+  h+='<p><b>'+L.year+' '+yy+':</b> '+yearPillar(yy)+' — '+L.monthNote+'</p>';
+  h+='<p><b>'+L.months+':</b><br>'+Array.from({length:12},(_,i)=>{const e=els[(strongI+i)%5];return (i+1)+': '+e;}).join(' · ')+'</p>';
+ }
+ if(tier>=3){
+  const yy=new Date().getFullYear();
+  h+='<p><b>'+L.years3+':</b> '+[0,1,2].map(k=>(yy+k)+' '+yearPillar(yy+k)).join(' · ')+'</p>';
+  h+='<p><b>'+L.areas+'</b><br>'+L.career+': '+L.elNote[strongI]+'<br>'+L.rel+': '+L.elNote[weakI]+'<br>'+L.wealth+': '+L.elNote[(strongI+2)%5]+'<br>'+L.well+': '+L.elNote[(weakI+2)%5]+'</p>';
+  h+='<p><b>'+L.guide+':</b> '+L.do+' '+els[weakI]+' · '+L.avoid+' '+els[strongI]+'</p>';
+ }
+ const box=document.getElementById('report');
+ box.innerHTML=h; box.style.display='block';
+ box.scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.querySelectorAll('[data-buy]').forEach((a,idx)=>{
+ a.onclick=()=>{
+  const L=R[lang]||R.en;
+  if(!lastChart){alert(L.need);document.getElementById('chart').scrollIntoView({behavior:'smooth'});return;}
+  const code=prompt(L.pw);
+  if(code===null)return;
+  if(code.trim()!==REPORT_PW){alert(L.wrong);return;}
+  renderReport(idx+1);
+ };
+});
+
 </script></body></html>
