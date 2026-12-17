@@ -152,6 +152,20 @@ input,select{background:#0f1530;border:1px solid rgba(201,162,75,.42);color:#f3e
 .locked{border-color:rgba(232,200,122,.55);background:radial-gradient(420px 180px at 50% 0%,rgba(255,205,110,.22),transparent 70%),rgba(13,17,32,.4)}
 .funnel span{background:rgba(29,39,72,.8);border-color:rgba(201,162,75,.36);color:#ece1c8}
 footer{background:linear-gradient(160deg,#0b0f1e,#1a1430);border:1px solid rgba(201,162,75,.3)}
+
+/* Editorial redesign: ink painting hero, no AI template */
+.hero{background:url('hero.jpg') center/cover no-repeat;min-height:86vh;display:flex;align-items:center;border:0;padding:80px 6vw}
+.hero>div:first-child{max-width:560px}
+.hero .seal{display:none}
+.hero .kicker{color:#a63a2b}
+.hero h1{color:#171310}
+.hero h1 .shine{background:linear-gradient(100deg,#171310 32%,#a63a2b 50%,#171310 68%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{color:rgba(23,19,16,.82)}
+.hero .cta{background:#171310;color:#f3ead2;box-shadow:none}
+.hero .cta.ghost{background:transparent;color:#171310;border-color:rgba(23,19,16,.5)}
+.hero .note{color:rgba(23,19,16,.62)}
+.hero::after{color:rgba(243,234,210,.5)}
+@media(max-width:760px){.hero{background-position:68% center;padding:56px 22px}.hero>div:first-child{background:rgba(244,236,217,.78);padding:22px;border-radius:4px;backdrop-filter:blur(3px)}}
 </style></head><body>
 <header><div class="wrap nav"><div class="logo">LUMEN <b>CHINA</b> · 光</div>
 <nav><a href="#chart" data-i="n1"></a><a href="#culture" data-i="n2"></a><a href="#services" data-i="n3"></a></nav>
