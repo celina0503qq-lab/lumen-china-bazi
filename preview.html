@@ -208,6 +208,20 @@ h1,h2,h3,.kicker,.price,.pillar b,.card h3,.lock b,.hero .lead,.hero .note,.hero
  background-size:220% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;
  color:transparent!important;-webkit-text-fill-color:transparent!important;animation:gilt 4.5s ease-in-out infinite!important;text-shadow:none!important;filter:none!important}
 .hero h1{background:none!important}
+
+/* Portrait / mobile */
+@media(max-width:760px){
+ .hero{min-height:78vh;padding:44px 20px;background-position:76% center}
+ .hero>div:first-child{background:rgba(244,236,217,.55);padding:18px;border-radius:4px}
+ .hero h1{font-size:44px;line-height:1.15}
+ .hero .lead{font-size:16px}
+ .nav{flex-wrap:wrap;gap:10px}
+ .cards,.pillars{grid-template-columns:1fr 1fr}
+ .card.hot{transform:none}
+ section{padding:44px 20px}
+ form{grid-template-columns:1fr}
+}
+@media(max-width:420px){.hero h1{font-size:38px}.cards{grid-template-columns:1fr}}
 </style></head><body>
 <header><div class="wrap nav"><div class="logo">LUMEN <b>CHINA</b> · 光</div>
 <nav><a href="#chart" data-i="n1"></a><a href="#culture" data-i="n2"></a><a href="#services" data-i="n3"></a></nav>
