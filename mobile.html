@@ -261,9 +261,9 @@ section h2,section h3,.card h3,.price,.pillar b,.lock b{
 
 <section id="culture"><h2 data-i="cult"></h2><p class="sub" data-i="cultsub"></p>
 <div class="cards">
-<div class="card"><div class="zh">五行</div><h3 data-i="c1t"></h3><p data-i="c1"></p></div>
-<div class="card"><div class="zh">节气</div><h3 data-i="c2t"></h3><p data-i="c2"></p></div>
-<div class="card"><div class="zh">干支</div><h3 data-i="c3t"></h3><p data-i="c3"></p></div>
+<div class="card" style="cursor:pointer" onclick="location.hash='intro-wuxing'"><div class="zh">五行</div><h3 data-i="c1t"></h3><p data-i="c1"></p></div>
+<div class="card" style="cursor:pointer" onclick="location.hash='intro-jieqi'"><div class="zh">节气</div><h3 data-i="c2t"></h3><p data-i="c2"></p></div>
+<div class="card" style="cursor:pointer" onclick="location.hash='intro-ganzhi'"><div class="zh">干支</div><h3 data-i="c3t"></h3><p data-i="c3"></p></div>
 </div></section>
 
 <section id="chart"><h2 data-i="chartt"></h2><p class="sub" data-i="chartsub"></p>
@@ -282,6 +282,34 @@ section h2,section h3,.card h3,.price,.pillar b,.lock b{
 <div class="locked"><b data-i="lockedt"></b><br><span data-i="locked"></span><br><a class="cta" href="#services" data-i="unlock"></a></div>
 </div></div></section>
 
+
+<section id="intro-wuxing" class="intro"><h2>五行 · Five Elements</h2>
+<p>木生火、火生土、土生金、金生水、水生木；木克土、土克水、水克火、火克金、金克木。八字不是给人贴标签，而是看五种能量在出生时刻的配比：哪一种过旺、哪一种缺席，性格与人生课题就从失衡处长出来。补缺不是迷信改运，而是提醒你把注意力放到长期被忽略的那一面。</p>
+<table class="report-table"><tr><th>五行</th><th>意象</th><th>过旺</th><th>偏弱</th></tr>
+<tr><td>木 Wood</td><td>生长、仁、东方、青绿</td><td>固执、肝火旺</td><td>优柔、缺决断</td></tr>
+<tr><td>火 Fire</td><td>光热、礼、南方、朱红</td><td>急躁、耗神</td><td>冷淡、缺热情</td></tr>
+<tr><td>土 Earth</td><td>承载、信、中宫、土黄</td><td>迟滞、想太多</td><td>漂浮、缺根基</td></tr>
+<tr><td>金 Metal</td><td>收敛、义、西方、白金</td><td>刚硬、伤人</td><td>散漫、缺边界</td></tr>
+<tr><td>水 Water</td><td>流动、智、北方、玄黑</td><td>多虑、漂泊</td><td>僵化、缺变通</td></tr></table>
+<p><a href="#chart">→ 用你的出生时刻看五行配比</a></p></section>
+<section id="intro-jieqi" class="intro"><h2>节气 · Solar Terms</h2>
+<p>二十四节气是太阳在黄道上的位置刻度，不是农历日期。八字以立春换年、以十二个「节」换月：惊蛰后是卯月、清明后是辰月。差几分钟跨过节气时刻，月柱就完全不同——这就是为什么本站节气精确到分钟、交界五分钟内会警告你核对出生时间。</p>
+<table class="report-table"><tr><th>节</th><th>约在</th><th>月支</th></tr>
+<tr><td>立春</td><td>2月3–5日</td><td>寅</td></tr><tr><td>惊蛰</td><td>3月5–7日</td><td>卯</td></tr>
+<tr><td>清明</td><td>4月4–6日</td><td>辰</td></tr><tr><td>立夏</td><td>5月5–7日</td><td>巳</td></tr>
+<tr><td>芒种</td><td>6月5–7日</td><td>午</td></tr><tr><td>小暑</td><td>7月6–8日</td><td>未</td></tr>
+<tr><td>立秋</td><td>8月7–9日</td><td>申</td></tr><tr><td>白露</td><td>9月7–9日</td><td>酉</td></tr>
+<tr><td>寒露</td><td>10月8–9日</td><td>戌</td></tr><tr><td>立冬</td><td>11月7–8日</td><td>亥</td></tr>
+<tr><td>大雪</td><td>12月6–8日</td><td>子</td></tr><tr><td>小寒</td><td>1月5–7日</td><td>丑</td></tr></table>
+<p><a href="#chart">→ 排盘看你的月柱落在哪个节气</a></p></section>
+<section id="intro-ganzhi" class="intro"><h2>干支 · Stems &amp; Branches</h2>
+<p>十天干（甲乙丙丁戊己庚辛壬癸）配十二地支（子丑寅卯辰巳午未申酉戌亥），六十年一循环，叫六十甲子。年、月、日、时各一柱干支，四柱八字由此得名。日柱的天干是「日主」，代表你自己；其余七个字与日主的生克关系，就是十神——比肩、食神、正财、七杀……读盘读的就是这张关系网。</p>
+<table class="report-table"><tr><th>天干</th><th>五行</th><th>意象</th></tr>
+<tr><td>甲乙</td><td>木</td><td>大树 / 花草</td></tr><tr><td>丙丁</td><td>火</td><td>太阳 / 灯火</td></tr>
+<tr><td>戊己</td><td>土</td><td>高山 / 田园</td></tr><tr><td>庚辛</td><td>金</td><td>刀剑 / 珠玉</td></tr>
+<tr><td>壬癸</td><td>水</td><td>江河 / 雨露</td></tr></table>
+<p>地支藏干：每个地支里还藏着一到三个天干，如寅藏甲丙戊——表面一个字，底下三层，这是八字细读的来源。</p>
+<p><a href="#chart">→ 排盘看你的日主是谁</a></p></section>
 <section id="services"><h2 data-i="servt"></h2><p class="sub" data-i="servsub"></p>
 <div class="cards">
 <div class="card"><h3 data-i="s1t"></h3><div class="price">$0.99</div><p data-i="s1"></p><a class="buy" data-buy data-i="buy"></a></div>
