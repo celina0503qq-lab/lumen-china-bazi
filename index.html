@@ -434,4 +434,30 @@ document.querySelectorAll('[data-buy]').forEach((a,idx)=>{
  };
 });
 
-</script></body></html>
+</script>
+<script type="module">
+import {computeChart} from './js/bazi-engine.js';
+document.getElementById('f').onsubmit=e=>{e.preventDefault();
+ const dob=document.getElementById('dob').value,tob=document.getElementById('tob').value;
+ const gender=document.getElementById('gender').value==='m'?'male':'female';
+ const lng=parseFloat(document.getElementById('lng').value);
+ const input={birthDateTime:dob+' '+tob,gender};
+ if(!isNaN(lng))input.longitude=lng;
+ let c;try{c=computeChart(input)}catch(err){alert(err.message);return}
+ const p=['year','month','day','hour'].map(k=>({s:STEMS.indexOf(c.pillars[k].stem),b:BR.indexOf(c.pillars[k].branch)}));
+ const dayStem=p[2].s,counts=[0,0,0,0,0];
+ p.forEach(x=>{counts[EL_S[x.s]]++;counts[EL_B[x.b]]++;HIDDEN[x.b].forEach(h=>counts[EL_S[h]]+=0.5);});
+ document.getElementById('pillars').innerHTML=p.map((x,i)=>
+ `<div class="pillar"><small>${T[lang].pillars[i]}</small><div class="gz">${STEMS[x.s]}${BR[x.b]}</div>
+ <div class="py">${PY_S[x.s]} ${PY_B[x.b]}</div><div class="god">${i===2?'日主 Day Master':GOD[lang][tenGod(dayStem,x.s)]}</div>
+ <div class="note">${HIDDEN[x.b].map(h=>STEMS[h]).join(' · ')}</div></div>`).join('');
+ const colors=['#4a7c59','#c0392b','#b5893c','#8a8f98','#2e5f7a'],max=Math.max(...counts);
+ document.getElementById('bars').innerHTML=counts.map((v,i)=>
+ `<div class="bar"><span>${T[lang].els[i]}</span><div class="track"><div class="fill" style="width:${max?v/max*100:0}%;background:${colors[i]}"></div></div><span>${v}</span></div>`).join('');
+ lastChart={p:p,counts:counts,dayStem:dayStem,engine:c};
+ const strong=T[lang].els[counts.indexOf(max)],weak=T[lang].els[counts.indexOf(Math.min(...counts))];
+ document.getElementById('advice').innerHTML=T[lang].advice(STEMS[dayStem]+' '+PY_S[dayStem],T[lang].els[EL_S[dayStem]],strong,weak);
+ const r=document.getElementById('result');r.classList.remove('show');void r.offsetWidth;r.classList.add('show');
+ r.scrollIntoView({behavior:'smooth',block:'nearest'});};
+</script>
+</body></html>
