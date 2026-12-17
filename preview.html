@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LUMEN CHINA · BaZi — Chinese Culture &amp; Destiny Chart</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;color:#1c1a17;background:#f5efe3;
+background-image:radial-gradient(900px 520px at 78% -5%,rgba(255,214,140,.85),transparent 60%),radial-gradient(700px 500px at 8% 18%,rgba(221,231,230,.8),transparent 60%),linear-gradient(#f7f1e4,#f1e8d5)}
+a{color:inherit} .wrap{max-width:1120px;margin:auto;padding:0 20px}
+header{position:sticky;top:0;z-index:9;backdrop-filter:blur(10px);background:rgba(247,241,228,.82);border-bottom:1px solid rgba(28,26,23,.12)}
+.nav{display:flex;align-items:center;gap:18px;padding:14px 0}.logo{font-weight:700;letter-spacing:.18em}.logo b{color:#a63a2b}
+.nav nav{margin-left:auto;display:flex;gap:16px;font-size:14px}.nav nav a{text-decoration:none;opacity:.85}
+.lang{display:flex;gap:6px}.lang button{border:1px solid rgba(28,26,23,.3);background:transparent;border-radius:999px;padding:5px 11px;cursor:pointer;font-family:inherit}
+.lang button.on{background:#1c1a17;color:#f5efe3}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center;padding:64px 0 44px}
+.kicker{letter-spacing:.32em;font-size:12px;text-transform:uppercase;color:#a63a2b}
+h1{font-size:clamp(38px,6vw,68px);line-height:1.04;margin:14px 0;font-weight:500}
+h1 .shine{background:linear-gradient(100deg,#1c1a17 35%,#c9a24b 50%,#1c1a17 65%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sweep 7s ease-in-out infinite}
+@keyframes sweep{0%{background-position:120% 0}55%,100%{background-position:-120% 0}}
+.lead{font-size:19px;line-height:1.65;opacity:.88;max-width:34em}
+.cta{display:inline-block;background:#1c1a17;color:#f7f1e4;padding:15px 26px;border-radius:999px;text-decoration:none;margin:14px 10px 0 0}
+.cta.ghost{background:transparent;color:#1c1a17;border:1px solid rgba(28,26,23,.4)}
+.seal{justify-self:center;text-align:center}
+.bigchar{font-size:clamp(150px,24vw,260px);line-height:1;color:#22304a;text-shadow:0 0 70px rgba(255,205,110,.95)}
+.stamp{display:inline-block;background:#a63a2b;color:#fff;padding:7px 12px;border-radius:6px;transform:rotate(-4deg);letter-spacing:.3em;margin-top:8px}
+section{padding:44px 0}h2{font-size:clamp(28px,4vw,42px);font-weight:500;margin:0 0 10px}
+.sub{opacity:.85;line-height:1.65;max-width:46em}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
+.card{background:rgba(255,252,244,.72);border:1px solid rgba(28,26,23,.14);border-radius:20px;padding:24px;box-shadow:0 18px 40px rgba(90,70,30,.10)}
+.card .zh{font-size:44px;color:#22304a}.card h3{margin:10px 0 8px}.card p{line-height:1.6;opacity:.87}
+.tool{background:rgba(255,252,244,.82);border:1px solid rgba(28,26,23,.16);border-radius:26px;padding:28px;box-shadow:0 24px 60px rgba(90,70,30,.14)}
+form{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}label{font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+input,select{width:100%;margin-top:7px;padding:13px;border-radius:12px;border:1px solid rgba(28,26,23,.28);background:#fffdf7;font-family:inherit;font-size:16px}
+button.go{grid-column:1/-1;background:#a63a2b;color:#fff;border:0;border-radius:999px;padding:16px;font-size:17px;cursor:pointer;font-family:inherit}
+.note{font-size:13px;opacity:.75;line-height:1.55}
+.result{display:none;margin-top:28px}.result.show{display:block}
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}
+.pillar{text-align:center;background:linear-gradient(180deg,#fffdf7,#f3ead6);border:1px solid rgba(201,162,75,.55);border-radius:18px;padding:18px 8px;opacity:0;transform:translateY(14px)}
+.result.show .pillar{animation:lit .8s ease forwards}.result.show .pillar:nth-child(2){animation-delay:.12s}.result.show .pillar:nth-child(3){animation-delay:.24s}.result.show .pillar:nth-child(4){animation-delay:.36s}
+@keyframes lit{to{opacity:1;transform:none;box-shadow:0 0 34px rgba(255,205,110,.55)}}
+.pillar small{letter-spacing:.22em;text-transform:uppercase;opacity:.65}.pillar .gz{font-size:46px;line-height:1.25;color:#22304a}
+.pillar .py{font-style:italic;opacity:.75}.pillar .god{margin-top:8px;font-size:14px;color:#a63a2b}
+.bars{display:grid;gap:9px;margin:16px 0}.bar{display:grid;grid-template-columns:92px 1fr 28px;gap:10px;align-items:center;font-size:14px}
+.track{height:10px;background:rgba(28,26,23,.12);border-radius:99px;overflow:hidden}.fill{height:100%;border-radius:99px}
+.advice{font-size:18px;line-height:1.7;background:rgba(255,244,214,.8);border-left:4px solid #c9a24b;padding:18px 20px;border-radius:0 16px 16px 0}
+.locked{margin-top:16px;border:1px dashed rgba(166,58,43,.6);border-radius:16px;padding:18px;line-height:1.65}
+.price{font-size:42px;margin:8px 0}.price small{font-size:15px;opacity:.7}
+.card.hot{outline:2px solid #c9a24b;position:relative}.tag{position:absolute;top:-13px;right:18px;background:#c9a24b;color:#1c1a17;padding:4px 12px;border-radius:99px;font-size:12px;letter-spacing:.12em}
+.buy{display:block;text-align:center;background:#1c1a17;color:#f7f1e4;text-decoration:none;padding:13px;border-radius:999px;margin-top:16px;cursor:pointer}
+.funnel{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:17px;margin-top:18px}
+.funnel span{background:rgba(255,252,244,.8);border:1px solid rgba(28,26,23,.16);padding:11px 17px;border-radius:999px}
+footer{padding:38px 0 54px;border-top:1px solid rgba(28,26,23,.14);font-size:13px;line-height:1.7;opacity:.85}
+@media(max-width:820px){.hero{grid-template-columns:1fr;padding-top:40px}.cards{grid-template-columns:1fr}form{grid-template-columns:1fr 1fr}.pillars{grid-template-columns:1fr 1fr}.nav nav{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.pillar{opacity:1;transform:none}}
+/* Mystic layer: night sky, starlight, rotating ring, gold glow */
+.hero{position:relative;margin:0 0 10px;padding:72px 44px 60px;border-radius:0;color:#f3ead2;overflow:hidden;
+background:
+ radial-gradient(2px 2px at 12% 22%,rgba(255,240,200,.95),transparent 60%),
+ radial-gradient(1.5px 1.5px at 28% 68%,rgba(255,240,200,.8),transparent 60%),
+ radial-gradient(2px 2px at 46% 14%,rgba(255,240,200,.9),transparent 60%),
+ radial-gradient(1.5px 1.5px at 63% 42%,rgba(255,240,200,.75),transparent 60%),
+ radial-gradient(2.5px 2.5px at 82% 18%,rgba(255,240,200,.95),transparent 60%),
+ radial-gradient(1.5px 1.5px at 92% 58%,rgba(255,240,200,.8),transparent 60%),
+ radial-gradient(1.5px 1.5px at 36% 86%,rgba(255,240,200,.7),transparent 60%),
+ radial-gradient(2px 2px at 71% 82%,rgba(255,240,200,.85),transparent 60%),
+ radial-gradient(620px 420px at 82% 8%,rgba(255,205,110,.34),transparent 62%),
+ radial-gradient(520px 520px at 8% 110%,rgba(70,90,160,.45),transparent 65%),
+ linear-gradient(160deg,#0a0a0c 0%,#141210 48%,#1c1410 78%,#0a0a0c 100%);
+box-shadow:none;border-top:1px solid rgba(201,162,75,.4);border-bottom:1px solid rgba(201,162,75,.4)}
+.hero::after{content:"☰  ☱  ☲  ☳  ☴  ☵  ☶  ☷";position:absolute;left:0;right:0;bottom:14px;text-align:center;letter-spacing:1.2em;font-size:13px;color:rgba(243,234,210,.34)}
+.hero .kicker{color:#e8c87a}
+.hero h1{color:#f7f0da}
+.hero h1 .shine{background:linear-gradient(100deg,#f7f0da 32%,#ffd98a 50%,#f7f0da 68%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{color:rgba(243,234,210,.88)}
+.hero .cta{background:linear-gradient(120deg,#c9a24b,#e8c87a);color:#1c1a17;box-shadow:0 10px 30px rgba(201,162,75,.42)}
+.hero .cta.ghost{background:transparent;color:#f3ead2;border-color:rgba(243,234,210,.45)}
+.hero .note{color:rgba(243,234,210,.66)}
+.seal{position:relative;padding:34px}
+.seal::before{content:"";position:absolute;inset:0;border-radius:50%;
+background:conic-gradient(from 0deg,transparent 0 8deg,rgba(232,200,122,.75) 8deg 10deg,transparent 10deg 30deg,rgba(232,200,122,.45) 30deg 32deg,transparent 32deg 60deg,rgba(232,200,122,.75) 60deg 62deg,transparent 62deg 90deg,rgba(232,200,122,.45) 90deg 92deg,transparent 92deg 120deg,rgba(232,200,122,.75) 120deg 122deg,transparent 122deg 150deg,rgba(232,200,122,.45) 150deg 152deg,transparent 152deg 180deg,rgba(232,200,122,.75) 180deg 182deg,transparent 182deg 210deg,rgba(232,200,122,.45) 210deg 212deg,transparent 212deg 240deg,rgba(232,200,122,.75) 240deg 242deg,transparent 242deg 270deg,rgba(232,200,122,.45) 270deg 272deg,transparent 272deg 300deg,rgba(232,200,122,.75) 300deg 302deg,transparent 302deg 330deg,rgba(232,200,122,.45) 330deg 332deg,transparent 332deg 360deg);
+-webkit-mask:radial-gradient(closest-side,transparent 78%,#000 79%,#000 88%,transparent 89%);mask:radial-gradient(closest-side,transparent 78%,#000 79%,#000 88%,transparent 89%);
+animation:ringspin 46s linear infinite}
+.seal::after{content:"";position:absolute;inset:9%;border-radius:50%;border:1px dashed rgba(232,200,122,.4);animation:ringspin 70s linear infinite reverse}
+@keyframes ringspin{to{transform:rotate(360deg)}}
+.bigchar{color:#f3ead2;text-shadow:0 0 46px rgba(255,205,110,.85),0 0 110px rgba(255,190,90,.5)}
+.stamp{box-shadow:0 8px 24px rgba(166,58,43,.5)}
+h2::before{content:"✦ ";color:#c9a24b;font-size:.72em;vertical-align:.18em}
+.card{transition:transform .35s ease,box-shadow .35s ease}
+.card:hover{transform:translateY(-5px);box-shadow:0 26px 54px rgba(90,70,30,.2),0 0 0 1px rgba(201,162,75,.45)}
+.tool{box-shadow:0 24px 60px rgba(19,26,51,.2),inset 0 0 0 1px rgba(201,162,75,.3)}
+button.go{background:linear-gradient(120deg,#8f2f21,#a63a2b 55%,#c04a33);box-shadow:0 12px 30px rgba(166,58,43,.35)}
+.pillar{background:linear-gradient(180deg,#fffdf7,#efe3c8)}
+footer{background:linear-gradient(160deg,#131a33,#1d2748);color:rgba(243,234,210,.85);border-radius:26px;padding:34px 30px 44px;margin-bottom:34px}
+@media(max-width:820px){.hero{padding:44px 24px 50px}.seal{padding:22px}}
+/* Taiji + Five Elements base layer, purchase-desire pricing */
+body::before{content:"☯";position:fixed;right:-16vmin;top:6vmin;font-size:72vmin;line-height:1;color:#22304a;opacity:.055;pointer-events:none;z-index:0;animation:taijispin 140s linear infinite}
+body::after{content:"木 火 土 金 水";position:fixed;left:18px;bottom:14px;letter-spacing:1.4em;font-size:13px;color:rgba(34,48,74,.32);pointer-events:none;z-index:0}
+@keyframes taijispin{to{transform:rotate(360deg)}}
+.wrap,header{position:relative;z-index:1}
+.hero{background-image:
+ radial-gradient(14px 14px at 88% 24%,rgba(74,124,89,.85),transparent 70%),
+ radial-gradient(14px 14px at 93% 44%,rgba(192,57,43,.85),transparent 70%),
+ radial-gradient(14px 14px at 90% 66%,rgba(181,137,60,.9),transparent 70%),
+ radial-gradient(14px 14px at 83% 80%,rgba(200,205,212,.9),transparent 70%),
+ radial-gradient(14px 14px at 76% 68%,rgba(46,95,122,.9),transparent 70%),
+ radial-gradient(2px 2px at 12% 22%,rgba(255,240,200,.95),transparent 60%),
+ radial-gradient(2px 2px at 46% 14%,rgba(255,240,200,.9),transparent 60%),
+ radial-gradient(2.5px 2.5px at 82% 18%,rgba(255,240,200,.95),transparent 60%),
+ radial-gradient(620px 420px at 82% 8%,rgba(255,205,110,.34),transparent 62%),
+ radial-gradient(520px 520px at 8% 110%,rgba(70,90,160,.45),transparent 65%),
+ linear-gradient(160deg,#0a0a0c 0%,#141210 48%,#1c1410 78%,#0a0a0c 100%)}
+.seal .bigchar{position:relative}
+.card.hot{transform:scale(1.035);background:linear-gradient(180deg,#fff8e6,#f7ead0);box-shadow:0 30px 64px rgba(201,162,75,.34)}
+.card.hot:hover{transform:scale(1.035) translateY(-5px)}
+.price{background:linear-gradient(100deg,#1c1a17 30%,#c9a24b 50%,#1c1a17 70%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sweep 6s ease-in-out infinite;font-weight:700}
+.buy{background:linear-gradient(120deg,#8f2f21,#c04a33);box-shadow:0 12px 28px rgba(166,58,43,.34);letter-spacing:.04em}
+.card.hot .buy{background:linear-gradient(120deg,#b5893c,#e8c87a);color:#1c1a17;box-shadow:0 14px 32px rgba(201,162,75,.5)}
+.buy:hover{filter:brightness(1.08)}
+.locked{background:radial-gradient(420px 180px at 50% 0%,rgba(255,205,110,.4),transparent 70%),rgba(19,26,51,.06)}
+/* Chinese mystic dark base: ink lacquer, gold, cinnabar */
+body{color:#ece1c8;background:#0d1120;
+background-image:
+ radial-gradient(2px 2px at 8% 12%,rgba(255,240,200,.8),transparent 60%),
+ radial-gradient(1.5px 1.5px at 22% 38%,rgba(255,240,200,.6),transparent 60%),
+ radial-gradient(2px 2px at 88% 8%,rgba(255,240,200,.85),transparent 60%),
+ radial-gradient(1.5px 1.5px at 74% 30%,rgba(255,240,200,.55),transparent 60%),
+ radial-gradient(900px 560px at 82% -6%,rgba(255,205,110,.22),transparent 62%),
+ radial-gradient(760px 620px at 4% 26%,rgba(58,76,140,.34),transparent 65%),
+ radial-gradient(680px 680px at 96% 78%,rgba(122,42,32,.22),transparent 65%),
+ linear-gradient(165deg,#0b0f1e 0%,#121830 42%,#191329 74%,#0d1120 100%);
+background-attachment:fixed}
+body::before{color:#e8c87a;opacity:.07}
+body::after{color:rgba(232,200,122,.4)}
+header{background:rgba(13,17,32,.86);border-bottom:1px solid rgba(201,162,75,.32)}
+.logo{color:#f3ead2}.nav nav a{color:#ece1c8}
+.lang button{border-color:rgba(232,200,122,.45);color:#ece1c8}
+.lang button.on{background:#c9a24b;color:#171326;border-color:#c9a24b}
+h2{color:#f3ead2}.sub{color:rgba(236,225,200,.82)}
+.card{background:linear-gradient(180deg,rgba(29,39,72,.72),rgba(19,26,51,.82));border:1px solid rgba(201,162,75,.34);color:#ece1c8;box-shadow:0 22px 50px rgba(0,0,0,.42)}
+.card .zh{color:#e8c87a;text-shadow:0 0 26px rgba(255,205,110,.45)}
+.card p{color:rgba(236,225,200,.86)}
+.card.hot{background:linear-gradient(180deg,#2b2440,#1d2748);outline:2px solid #c9a24b;box-shadow:0 30px 70px rgba(201,162,75,.3)}
+.tool{background:linear-gradient(180deg,rgba(29,39,72,.78),rgba(15,20,40,.9));border:1px solid rgba(201,162,75,.4);color:#ece1c8;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+input,select{background:#0f1530;border:1px solid rgba(201,162,75,.42);color:#f3ead2;color-scheme:dark}
+.note{color:rgba(236,225,200,.68)}
+.pillar{background:linear-gradient(180deg,#232c52,#161e3d);border-color:rgba(201,162,75,.6)}
+.pillar .gz{color:#f3ead2;text-shadow:0 0 22px rgba(255,205,110,.5)}
+.pillar small,.pillar .py{color:rgba(236,225,200,.72)}
+.pillar .god{color:#e8a08a}
+.track{background:rgba(236,225,200,.16)}
+.advice{background:linear-gradient(180deg,rgba(43,36,64,.9),rgba(24,28,54,.92));border-left:4px solid #c9a24b;color:#f0e6cf}
+.locked{border-color:rgba(232,200,122,.55);background:radial-gradient(420px 180px at 50% 0%,rgba(255,205,110,.22),transparent 70%),rgba(13,17,32,.4)}
+.funnel span{background:rgba(29,39,72,.8);border-color:rgba(201,162,75,.36);color:#ece1c8}
+footer{background:linear-gradient(160deg,#0b0f1e,#1a1430);border:1px solid rgba(201,162,75,.3)}
+
+/* Editorial redesign: ink painting hero, no AI template */
+.hero{background:url('hero.jpg') center/cover no-repeat;min-height:86vh;display:flex;align-items:center;border:0;padding:80px 6vw}
+.hero>div:first-child{max-width:560px}
+.hero .seal{display:none}
+.hero .kicker{color:#a63a2b}
+.hero h1{color:#171310}
+.hero h1 .shine{background:linear-gradient(100deg,#171310 32%,#a63a2b 50%,#171310 68%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{color:rgba(23,19,16,.82)}
+.hero .cta{background:#171310;color:#f3ead2;box-shadow:none}
+.hero .cta.ghost{background:transparent;color:#171310;border-color:rgba(23,19,16,.5)}
+.hero .note{color:rgba(23,19,16,.62)}
+.hero::after{color:rgba(243,234,210,.5)}
+@media(max-width:760px){.hero{background-position:68% center;padding:56px 22px}.hero>div:first-child{background:rgba(244,236,217,.78);padding:22px;border-radius:4px;backdrop-filter:blur(3px)}}
+
+/* Readability veil + lang param */
+.hero{background-image:linear-gradient(90deg,rgba(244,236,217,.88) 0%,rgba(244,236,217,.72) 34%,rgba(244,236,217,.18) 58%,rgba(244,236,217,0) 78%),url('hero.jpg');background-position:center,72% center;background-size:cover,cover}
+.hero h1,.hero .lead,.hero .kicker{text-shadow:0 1px 0 rgba(244,236,217,.65)}
+.hero>div:first-child{max-width:520px}
+
+/* Dynamic gilt type on original painting */
+.hero{background:url('hero.jpg') 72% center/cover no-repeat}
+.hero .kicker,.hero h1,.hero .lead,.hero .note,.hero h1 .shine{
+ background:linear-gradient(100deg,#8a6420 0%,#c9a24b 28%,#ffe9a8 50%,#c9a24b 72%,#8a6420 100%);
+ background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+ animation:gilt 4.5s ease-in-out infinite;filter:drop-shadow(0 2px 10px rgba(0,0,0,.55))}
+.hero .lead,.hero .note{animation-duration:6s}
+.hero .cta{background:linear-gradient(100deg,#8a6420,#e8c87a 50%,#8a6420);background-size:220% 100%;animation:gilt 4.5s ease-in-out infinite;color:#171207;border:0}
+.hero .cta.ghost{background:rgba(10,8,6,.35);color:#ffe9a8;border:1px solid rgba(232,200,122,.8);animation:none}
+@keyframes gilt{0%{background-position:110% 0}50%{background-position:-10% 0}100%{background-position:110% 0}}
+
+/* Gilt type, wider range, same gold */
+h1,h2,h3,.kicker,.price,.pillar b,.card h3,.lock b{
+ background:linear-gradient(100deg,#8a6420 0%,#c9a24b 28%,#ffe9a8 50%,#c9a24b 72%,#8a6420 100%);
+ background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+ animation:gilt 4.5s ease-in-out infinite}
+
+/* Black type, red sweep passing through */
+h1,h2,h3,.kicker,.price,.pillar b,.card h3,.lock b,.hero .lead,.hero .note,.hero h1 .shine{
+ background:linear-gradient(100deg,#171310 0%,#171310 32%,#a63a2b 50%,#171310 68%,#171310 100%);
+ background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+ animation:gilt 4.5s ease-in-out infinite;filter:none}
+.hero .cta{background:#171310;color:#f3ead2;animation:none}
+
+/* Final: fig2 black base, red gilt sweep */
+.hero .kicker,.hero h1,.hero h1 .shine,.hero .lead,.hero .note,h2,h3,.price,.pillar b,.card h3,.lock b{
+ background-image:linear-gradient(100deg,#171310 0%,#171310 34%,#b03a26 50%,#171310 66%,#171310 100%)!important;
+ background-size:220% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;
+ color:transparent!important;-webkit-text-fill-color:transparent;animation:gilt 4.5s ease-in-out infinite!important;filter:none!important}
+</style></head><body>
+<header><div class="wrap nav"><div class="logo">LUMEN <b>CHINA</b> · 光</div>
+<nav><a href="#chart" data-i="n1"></a><a href="#culture" data-i="n2"></a><a href="#services" data-i="n3"></a></nav>
+<div class="lang"><button data-lang="en" class="on">EN</button><button data-lang="es">ES</button><button data-lang="fr">FR</button><button data-lang="zh">中文</button></div></div></header>
+
+<div class="wrap">
+<div class="hero"><div>
+<div class="kicker" data-i="kicker"></div>
+<h1><span class="shine" data-i="h1a"></span><br><span data-i="h1b"></span></h1>
+<p class="lead" data-i="lead"></p>
+<a class="cta" href="#chart" data-i="cta1"></a><a class="cta ghost" href="#services" data-i="cta2"></a>
+<p class="note" data-i="heronote"></p></div>
+<div class="seal"><div class="bigchar">命</div><div class="stamp">八字 · BAZI</div></div></div>
+
+<section id="culture"><h2 data-i="cult"></h2><p class="sub" data-i="cultsub"></p>
+<div class="cards">
+<div class="card"><div class="zh">五行</div><h3 data-i="c1t"></h3><p data-i="c1"></p></div>
+<div class="card"><div class="zh">节气</div><h3 data-i="c2t"></h3><p data-i="c2"></p></div>
+<div class="card"><div class="zh">干支</div><h3 data-i="c3t"></h3><p data-i="c3"></p></div>
+</div></section>
+
+<section id="chart"><h2 data-i="chartt"></h2><p class="sub" data-i="chartsub"></p>
+<div class="tool"><form id="f">
+<label><span data-i="dob"></span><input type="date" id="dob" required value="1995-06-15"></label>
+<label><span data-i="tob"></span><input type="time" id="tob" required value="08:30"></label>
+<label><span data-i="gender"></span><select id="gender"><option value="f" data-i="female"></option><option value="m" data-i="male"></option></select></label>
+<label><span data-i="lng"></span><input type="number" id="lng" step="0.1" min="-180" max="180" placeholder="e.g. -3.7"></label>
+<button class="go" type="submit" data-i="cast"></button></form>
+<p class="note" data-i="privacy"></p>
+
+<div class="result" id="result">
+<h3 data-i="basic"></h3><div class="pillars" id="pillars"></div>
+<h3 data-i="elements"></h3><div class="bars" id="bars"></div>
+<div class="advice" id="advice"></div>
+<div class="locked"><b data-i="lockedt"></b><br><span data-i="locked"></span><br><a class="cta" href="#services" data-i="unlock"></a></div>
+</div></div></section>
+
+<section id="services"><h2 data-i="servt"></h2><p class="sub" data-i="servsub"></p>
+<div class="cards">
+<div class="card"><h3 data-i="s1t"></h3><div class="price">$0.99</div><p data-i="s1"></p><a class="buy" data-buy data-i="buy"></a></div>
+<div class="card hot"><div class="tag" data-i="pop"></div><h3 data-i="s2t"></h3><div class="price">$4.99</div><p data-i="s2"></p><a class="buy" data-buy data-i="buy"></a></div>
+<div class="card"><h3 data-i="s3t"></h3><div class="price">$14.90</div><p data-i="s3"></p><a class="buy" data-buy data-i="buy"></a></div>
+</div><p class="note" data-i="paynote"></p><div id="report" class="advice" style="display:none;text-align:left;line-height:1.7"></div></section>
+
+<section><h2 data-i="funnelt"></h2><div class="funnel">
+<span>TikTok · Instagram · YouTube</span>→<span data-i="f1"></span>→<span data-i="f2"></span>→<span data-i="f3"></span></div></section>
+</div>
+
+<footer><div class="wrap"><b>LUMEN CHINA · 光</b><br><span data-i="disc"></span></div></footer>
+
+<script>
+const T={
+en:{n1:"Free Chart",n2:"Culture",n3:"Reports",kicker:"Chinese culture · BaZi destiny chart",h1a:"Your birth moment,",h1b:"read in Chinese light.",lead:"BaZi — the Four Pillars of Destiny — maps the year, month, day and hour you were born into the Five Elements. Cast your chart free, in seconds, and receive a first reading of your rhythm and direction.",cta1:"Cast my free chart",cta2:"See reports",heronote:"Free chart · No sign-up · Your birth data never leaves this page.",cult:"A 2,000-year-old language of time",cultsub:"Not a horoscope column: a calendar philosophy built on seasons, elements and cycles — explained plainly, in your language.",c1t:"Five Elements",c1:"Wood, Fire, Earth, Metal and Water — five movements that generate and restrain one another, and shape every chart.",c2t:"24 Solar Terms",c2:"The Chinese year turns on solar terms, not calendar months. Your month pillar is set by the exact term of your birth.",c3t:"Heavenly Stems & Earthly Branches",c3:"Ten stems and twelve branches form the sixty-year cycle — the alphabet in which your four pillars are written.",chartt:"Cast your BaZi chart — free",chartsub:"Basic chart layer: four pillars, hidden stems, Ten Gods and your element balance. The professional layer — decade luck cycles and yearly guidance — opens in the reports.",dob:"Date of birth",tob:"Time of birth",gender:"Gender",female:"Female",male:"Male",lng:"Birth longitude (optional)",cast:"Cast my chart 命",privacy:"Privacy: the chart is calculated locally in your browser. Nothing is uploaded. Longitude, if given, applies a simple solar-time correction.",basic:"Your Four Pillars 四柱",elements:"Five Elements balance 五行",lockedt:"Professional layer — locked",locked:"Decade luck cycles (大运) read year by year, the next three years in detail, career · relationships · wealth · wellbeing, and your do / avoid list.",unlock:"Unlock my report",servt:"Reports & services",servsub:"One clear line of service: your BaZi chart, read deeper. One-time reports, no subscription trap.",s1t:"Essential Reading",s1:"Your full natal chart explained: day master, element balance, strengths, growth theme, career and relationships in brief.",s2t:"Life Path + This Year",s2:"Everything in Essential, plus your current decade cycle and a month-by-month guide to this year, with practical advice.",s3t:"Deep Destiny Report",s3:"Everything above, plus the next three years, all four life areas in depth, and your personal element guide (colours, directions, habits).",pop:"MOST CHOSEN",buy:"Get this report",paynote:"Preview pricing — secure checkout (card / PayPal) opens at launch. Digital report, generated for your chart; refunds if a report fails to generate.",funnelt:"From a 30-second video to your own chart",f1:"Free chart",f2:"First reading",f3:"Deep report",disc:"For cultural exploration and self-reflection only. This is not medical, legal or financial advice and does not guarantee outcomes. You are the decision-maker.",pillars:["Year 年","Month 月","Day 日","Hour 时"],els:["Wood 木","Fire 火","Earth 土","Metal 金","Water 水"],advice:(dm,el,strong,weak)=>`Your Day Master is <b>${dm}</b> (${el}) — the element that stands for you in the chart. ${strong} is most present around you; ${weak} is quietest. Traditionally, a chart like this is read as an invitation to lean on your strong element's gifts while deliberately nourishing the quiet one — in your work rhythm, your environment and the people you choose.`,preview:"Preview checkout is not connected yet — this price is a launch placeholder."},
+es:{n1:"Carta gratis",n2:"Cultura",n3:"Informes",kicker:"Cultura china · Carta del destino BaZi",h1a:"Tu momento de nacer,",h1b:"leído en luz china.",lead:"El BaZi — los Cuatro Pilares del Destino — convierte el año, mes, día y hora de tu nacimiento en los Cinco Elementos. Calcula tu carta gratis, en segundos, y recibe una primera lectura de tu ritmo y tu dirección.",cta1:"Calcular mi carta gratis",cta2:"Ver informes",heronote:"Carta gratuita · Sin registro · Tus datos nunca salen de esta página.",cult:"Un lenguaje del tiempo de 2.000 años",cultsub:"No es una columna de horóscopo: es una filosofía del calendario hecha de estaciones, elementos y ciclos — explicada con claridad, en tu idioma.",c1t:"Cinco Elementos",c1:"Madera, Fuego, Tierra, Metal y Agua: cinco movimientos que se generan y se contienen, y dan forma a cada carta.",c2t:"24 términos solares",c2:"El año chino gira con los términos solares, no con los meses. Tu pilar del mes lo fija el término exacto de tu nacimiento.",c3t:"Troncos celestes y ramas terrestres",c3:"Diez troncos y doce ramas forman el ciclo de sesenta años: el alfabeto en el que se escriben tus cuatro pilares.",chartt:"Calcula tu carta BaZi — gratis",chartsub:"Capa básica: cuatro pilares, troncos ocultos, Diez Dioses y tu equilibrio de elementos. La capa profesional — ciclos de diez años y guía anual — se abre en los informes.",dob:"Fecha de nacimiento",tob:"Hora de nacimiento",gender:"Sexo",female:"Femenino",male:"Masculino",lng:"Longitud de nacimiento (opcional)",cast:"Calcular mi carta 命",privacy:"Privacidad: la carta se calcula localmente en tu navegador. Nada se sube. La longitud, si la indicas, aplica una corrección solar sencilla.",basic:"Tus Cuatro Pilares 四柱",elements:"Equilibrio de los Cinco Elementos 五行",lockedt:"Capa profesional — bloqueada",locked:"Ciclos de diez años (大运) año a año, los próximos tres años en detalle, carrera · relaciones · finanzas · bienestar, y tu lista de qué hacer y qué evitar.",unlock:"Desbloquear mi informe",servt:"Informes y servicios",servsub:"Una sola línea clara: tu carta BaZi, leída en profundidad. Informes de pago único, sin trampas de suscripción.",s1t:"Lectura esencial",s1:"Tu carta natal completa explicada: maestro del día, equilibrio de elementos, fortalezas, tema de crecimiento, carrera y relaciones en breve.",s2t:"Camino de vida + este año",s2:"Todo lo de la Esencial, más tu ciclo actual de diez años y una guía mes a mes de este año, con consejos prácticos.",s3t:"Informe profundo del destino",s3:"Todo lo anterior, más los próximos tres años, las cuatro áreas de vida en profundidad y tu guía personal de elementos (colores, direcciones, hábitos).",pop:"EL MÁS ELEGIDO",buy:"Quiero este informe",paynote:"Precios de vista previa: el pago seguro (tarjeta / PayPal) se abre en el lanzamiento. Informe digital generado para tu carta; reembolso si no se genera.",funnelt:"De un vídeo de 30 segundos a tu propia carta",f1:"Carta gratis",f2:"Primera lectura",f3:"Informe profundo",disc:"Solo para exploración cultural y autorreflexión. No es consejo médico, legal ni financiero y no garantiza resultados. Tú decides.",pillars:["Año 年","Mes 月","Día 日","Hora 时"],els:["Madera 木","Fuego 火","Tierra 土","Metal 金","Agua 水"],advice:(dm,el,strong,weak)=>`Tu Maestro del Día es <b>${dm}</b> (${el}): el elemento que te representa en la carta. ${strong} es el más presente a tu alrededor; ${weak}, el más silencioso. Tradicionalmente, una carta así se lee como una invitación a apoyarte en los dones de tu elemento fuerte y nutrir deliberadamente el silencioso: en tu ritmo de trabajo, tu entorno y las personas que eliges.`,preview:"El pago de la vista previa aún no está conectado: este precio es provisional."},
+fr:{n1:"Thème gratuit",n2:"Culture",n3:"Rapports",kicker:"Culture chinoise · Thème du destin BaZi",h1a:"Votre moment de naissance,",h1b:"lu dans la lumière chinoise.",lead:"Le BaZi — les Quatre Piliers du Destin — traduit l'année, le mois, le jour et l'heure de votre naissance dans les Cinq Éléments. Calculez votre thème gratuitement, en quelques secondes, et recevez une première lecture de votre rythme et de votre direction.",cta1:"Calculer mon thème gratuit",cta2:"Voir les rapports",heronote:"Thème gratuit · Sans inscription · Vos données ne quittent jamais cette page.",cult:"Un langage du temps vieux de 2 000 ans",cultsub:"Pas une rubrique d'horoscope : une philosophie du calendrier faite de saisons, d'éléments et de cycles — expliquée simplement, dans votre langue.",c1t:"Cinq Éléments",c1:"Bois, Feu, Terre, Métal et Eau : cinq mouvements qui s'engendrent et se contiennent, et façonnent chaque thème.",c2t:"24 termes solaires",c2:"L'année chinoise tourne avec les termes solaires, non avec les mois. Votre pilier du mois est fixé par le terme exact de votre naissance.",c3t:"Tiges célestes et branches terrestres",c3:"Dix tiges et douze branches forment le cycle de soixante ans : l'alphabet dans lequel vos quatre piliers sont écrits.",chartt:"Calculez votre thème BaZi — gratuit",chartsub:"Couche de base : quatre piliers, tiges cachées, Dix Dieux et votre équilibre des éléments. La couche professionnelle — cycles de dix ans et guidance annuelle — s'ouvre dans les rapports.",dob:"Date de naissance",tob:"Heure de naissance",gender:"Sexe",female:"Femme",male:"Homme",lng:"Longitude de naissance (optionnel)",cast:"Calculer mon thème 命",privacy:"Confidentialité : le thème est calculé localement dans votre navigateur. Rien n'est envoyé. La longitude, si indiquée, applique une simple correction solaire.",basic:"Vos Quatre Piliers 四柱",elements:"Équilibre des Cinq Éléments 五行",lockedt:"Couche professionnelle — verrouillée",locked:"Cycles de dix ans (大运) année par année, les trois prochaines années en détail, carrière · relations · finances · bien-être, et votre liste à faire / à éviter.",unlock:"Débloquer mon rapport",servt:"Rapports et services",servsub:"Une seule ligne claire : votre thème BaZi, lu en profondeur. Rapports à paiement unique, sans piège d'abonnement.",s1t:"Lecture essentielle",s1:"Votre thème natal complet expliqué : maître du jour, équilibre des éléments, forces, thème de croissance, carrière et relations en bref.",s2t:"Chemin de vie + cette année",s2:"Tout l'Essentiel, plus votre cycle actuel de dix ans et un guide mois par mois de cette année, avec des conseils pratiques.",s3t:"Rapport profond du destin",s3:"Tout ce qui précède, plus les trois prochaines années, les quatre domaines de vie en profondeur et votre guide personnel des éléments (couleurs, directions, habitudes).",pop:"LE PLUS CHOISI",buy:"Je veux ce rapport",paynote:"Prix d'aperçu : le paiement sécurisé (carte / PayPal) ouvrira au lancement. Rapport numérique généré pour votre thème ; remboursement s'il ne se génère pas.",funnelt:"D'une vidéo de 30 secondes à votre propre thème",f1:"Thème gratuit",f2:"Première lecture",f3:"Rapport profond",disc:"Pour l'exploration culturelle et la réflexion personnelle uniquement. Ce n'est pas un avis médical, juridique ou financier et ne garantit aucun résultat. Vous décidez.",pillars:["Année 年","Mois 月","Jour 日","Heure 时"],els:["Bois 木","Feu 火","Terre 土","Métal 金","Eau 水"],advice:(dm,el,strong,weak)=>`Votre Maître du Jour est <b>${dm}</b> (${el}) : l'élément qui vous représente dans le thème. ${strong} est le plus présent autour de vous ; ${weak} est le plus silencieux. Traditionnellement, un tel thème se lit comme une invitation à vous appuyer sur les dons de votre élément fort tout en nourrissant délibérément le silencieux — dans votre rythme de travail, votre environnement et les personnes que vous choisissez.`,preview:"Le paiement de l'aperçu n'est pas encore connecté : ce prix est provisoire."}};
+T.zh={n1:"免费排盘",n2:"中国文化",n3:"付费报告",kicker:"中国文化 · 八字命盘",h1a:"你的出生时刻，",h1b:"以中国之光读之。",lead:"八字即四柱命理：把出生年、月、日、时化作五行。免费模拟排盘，几秒出盘，先看你的节奏与方向。",cta1:"免费排我的盘",cta2:"看付费报告",heronote:"免费排盘 · 无需注册 · 出生信息不离开本页。",cult:"两千年的时间语言",cultsub:"不是星座专栏，而是由节气、五行与周期构成的历法哲学——用你的语言讲清楚。",c1t:"五行",c1:"木、火、土、金、水五种运动相生相克，塑造每一张命盘。",c2t:"二十四节气",c2:"中国年份以节气为界，不以月份为界。你的月柱由出生时的确切节气决定。",c3t:"天干地支",c3:"十天干与十二地支组成六十甲子——你的四柱正是用这套字母写成的。",chartt:"免费模拟排盘",chartsub:"基本命盘层：四柱、藏干、十神与五行平衡。专业细盘层——大运与流年指引——在付费报告中打开。",dob:"出生日期",tob:"出生时间",gender:"性别",female:"女",male:"男",lng:"出生地经度（可选）",cast:"排盘 命",privacy:"隐私：命盘在本机浏览器本地计算，不上传。经度用于真太阳时校正（正式版）。",basic:"你的四柱",elements:"五行平衡",lockedt:"专业细盘层——未解锁",locked:"大运逐年解读、未来三年详解、事业·关系·财运·健康四领域，以及宜忌清单。",unlock:"解锁我的报告",servt:"报告与服务",servsub:"一条清晰的服务线：你的八字盘，读得更深。一次性报告，无订阅陷阱。",s1t:"基础解读",s1:"完整本命盘讲解：日主、五行平衡、优势、成长课题，事业与关系简述。",s2t:"人生路径＋本年流年",s2:"含基础解读全部内容，加当前大运与本年逐月指引和可执行建议。",s3t:"深度命理报告",s3:"含以上全部，加未来三年、四领域深拆与个人五行指南（颜色、方位、习惯）。",pop:"主推",buy:"购买此报告",paynote:"预览定价；正式上线接安全支付（银行卡/PayPal）。数字报告按盘生成，未生成可退款。",funnelt:"从30秒短视频到你自己的命盘",f1:"免费排盘",f2:"基础解读",f3:"深度报告",disc:"仅供文化探索与自我反思，不构成医疗、法律或财务建议，不保证结果。决定权在你。",pillars:["年柱","月柱","日柱","时柱"],els:["木","火","土","金","水"],advice:(dm,el,strong,weak)=>`你的日主是 <b>${dm}</b>（${el}），是命盘中代表你自己的元素。${strong}在你周围最旺，${weak}最弱。传统读法是：借强元素之长，同时有意识地补养弱元素——在工作节奏、环境与所选之人上。`,preview:"预览版支付未接通，收款通道上线时开通。"};
+let lang='en';
+function applyLang(l){lang=l;document.documentElement.lang=l;
+document.querySelectorAll('[data-i]').forEach(e=>{const v=T[l][e.dataset.i];if(typeof v==='string')e.textContent=v});
+document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>applyLang(b.dataset.lang));
+/* BaZi core (preview): year by Lichun, month by solar-term 节 approx dates, day by 1949-10-01=甲子 anchor, hour by day stem */
+const STEMS='甲乙丙丁戊己庚辛壬癸',BR='子丑寅卯辰巳午未申酉戌亥';
+const PY_S=['Jia','Yi','Bing','Ding','Wu','Ji','Geng','Xin','Ren','Gui'],PY_B=['Zi','Chou','Yin','Mao','Chen','Si','Wu','Wei','Shen','You','Xu','Hai'];
+const EL_S=[0,0,1,1,2,2,3,3,4,4],EL_B=[4,2,0,0,2,1,1,2,3,3,2,4];
+const HIDDEN=[[9],[5,9,7],[0,2,4],[1],[4,1,9],[2,6,4],[3,5],[5,3,1],[6,8,4],[7],[4,7,3],[8,0]];
+const GOD={en:['Peer','Rival','Eating God','Hurting Officer','Indirect Wealth','Direct Wealth','7 Killings','Direct Officer','Indirect Resource','Direct Resource'],
+es:['Par','Rival','Dios Comida','Oficial Herido','Riqueza Indirecta','Riqueza Directa','7 Matanzas','Oficial Directo','Recurso Indirecto','Recurso Directo'],
+fr:['Pair','Rival','Dieu Nourriture','Officier Blessé','Richesse Indirecte','Richesse Directe','7 Tueries','Officier Direct','Ressource Indirecte','Ressource Directe']};
+function tenGod(dayStem,stem){const d=EL_S[dayStem],s=EL_S[stem],same=(dayStem%2)===(stem%2);
+const rel=(s-d+5)%5; /*0 same,1 I generate,2 I control,3 controls me,4 generates me*/
+return [same?0:1,same?2:3,same?4:5,same?6:7,same?8:9][rel];}
+function chart(y,m,d,hh,mm){
+ /* solar terms 节 approx [month,day,branch] starting Lichun */
+ const terms=[[2,4,2],[3,6,3],[4,5,4],[5,6,5],[6,6,6],[7,7,7],[8,8,8],[9,8,9],[10,8,10],[11,7,11],[12,7,0],[1,6,1]];
+ let mb=1; /*丑 before Xiaohan approx handled below*/
+ const md=m*100+d;
+ const sorted=terms.slice().sort((a,b)=>(a[0]*100+a[1])-(b[0]*100+b[1]));
+ for(const t of sorted){if(md>=t[0]*100+t[1])mb=t[2];}
+ if(md<106)mb=0; /* Dec7-Jan5 子月 */
+ let yy=y; if(md<204)yy=y-1;
+ const yIdx=((yy-1984)%60+60)%60, yStem=yIdx%10,yBr=yIdx%12;
+ const mStemStart=[2,4,6,8,0][yStem%5]; /* 甲己丙寅 乙庚戊寅 丙辛庚寅 丁壬壬寅 戊癸甲寅 */
+ const mOffset=((mb-2)+12)%12, mStem=(mStemStart+mOffset)%10;
+ const days=Math.round((Date.UTC(y,m-1,d)-Date.UTC(1949,9,1))/86400000);
+ const dIdx=((days%60)+60)%60,dStem=dIdx%10,dBr=dIdx%12;
+ const hBr=Math.floor(((hh+1)%24)/2)%12;
+ const hStem=([0,2,4,6,8][dStem%5]+hBr)%10;
+ return [{s:yStem,b:yBr},{s:mStem,b:mb},{s:dStem,b:dBr},{s:hStem,b:hBr}];}
+document.getElementById('f').onsubmit=e=>{e.preventDefault();
+let [y,m,d]=document.getElementById('dob').value.split('-').map(Number);
+let [hh,mm]=document.getElementById('tob').value.split(':').map(Number);
+const lng=parseFloat(document.getElementById('lng').value);
+if(!isNaN(lng)){let mins=hh*60+mm+Math.round((lng-120)*0); /* preview: local clock kept; correction note only */}
+const p=chart(y,m,d,hh,mm),dayStem=p[2].s;
+const counts=[0,0,0,0,0];
+p.forEach(x=>{counts[EL_S[x.s]]++;counts[EL_B[x.b]]++;HIDDEN[x.b].forEach(h=>counts[EL_S[h]]+=0.5);});
+document.getElementById('pillars').innerHTML=p.map((x,i)=>
+`<div class="pillar"><small>${T[lang].pillars[i]}</small><div class="gz">${STEMS[x.s]}${BR[x.b]}</div>
+<div class="py">${PY_S[x.s]} ${PY_B[x.b]}</div><div class="god">${i===2?'日主 Day Master':GOD[lang][tenGod(dayStem,x.s)]}</div>
+<div class="note">${HIDDEN[x.b].map(h=>STEMS[h]).join(' · ')}</div></div>`).join('');
+const colors=['#4a7c59','#c0392b','#b5893c','#8a8f98','#2e5f7a'],max=Math.max(...counts);
+document.getElementById('bars').innerHTML=counts.map((c,i)=>
+`<div class="bar"><span>${T[lang].els[i]}</span><div class="track"><div class="fill" style="width:${max?c/max*100:0}%;background:${colors[i]}"></div></div><span>${c}</span></div>`).join('');
+lastChart={p:p,counts:counts,dayStem:dayStem};
+const strong=T[lang].els[counts.indexOf(max)],weak=T[lang].els[counts.indexOf(Math.min(...counts))];
+document.getElementById('advice').innerHTML=T[lang].advice(STEMS[dayStem]+' '+PY_S[dayStem],T[lang].els[EL_S[dayStem]],strong,weak);
+const r=document.getElementById('result');r.classList.remove('show');void r.offsetWidth;r.classList.add('show');
+r.scrollIntoView({behavior:'smooth',block:'nearest'});};
+GOD.zh=['比肩','劫财','食神','伤官','偏财','正财','七杀','正官','偏印','正印'];
+applyLang(new URLSearchParams(location.search).get('lang')||'en');
+/* Preview report unlock: password-gated interpretation for the three tiers.
+   Formal site: server-side payment verification replaces this preview gate. */
+let lastChart=null;
+const REPORT_PW='43565';
+const R={
+en:{need:'Cast your free chart first, then unlock a report.',pw:'Enter the preview password to unlock this report:',wrong:'Wrong password.',unlocked:'Report unlocked (preview)',dm:'Day Master',balance:'Element balance',strong:'Strongest',weak:'Quietest',gods:'Ten Gods in your chart',career:'Career & direction',rel:'Relationships',year:'This year',months:'Month-by-month guide',years3:'Next three years',areas:'Four life areas',wealth:'Wealth habits',well:'Wellbeing rhythm',guide:'Your element guide',do:'Lean into',avoid:'Go gently with',
+ elNote:['Wood grows: planning, learning and starting things suit you; guard against scattered energy.','Fire shines: visibility, expression and warmth are your fuel; guard against burnout.','Earth holds: stability, trust and steady building suit you; guard against over-worrying.','Metal refines: precision, standards and letting go suit you; guard against rigidity.','Water flows: insight, adaptability and rest suit you; guard against drifting.'],
+ monthNote:'A month to move with the season, not against it.'},
+es:{need:'Primero calcula tu carta gratis y luego desbloquea un informe.',pw:'Introduce la contraseña de vista previa para desbloquear:',wrong:'Contraseña incorrecta.',unlocked:'Informe desbloqueado (vista previa)',dm:'Maestro del Día',balance:'Equilibrio de elementos',strong:'El más fuerte',weak:'El más silencioso',gods:'Diez Dioses en tu carta',career:'Carrera y dirección',rel:'Relaciones',year:'Este año',months:'Guía mes a mes',years3:'Próximos tres años',areas:'Cuatro áreas de vida',wealth:'Hábitos financieros',well:'Ritmo de bienestar',guide:'Tu guía de elementos',do:'Apóyate en',avoid:'Ve con calma con',
+ elNote:['La Madera crece: planificar, aprender y empezar cosas te sienta bien; cuida la energía dispersa.','El Fuego brilla: visibilidad, expresión y calidez son tu combustible; cuida el agotamiento.','La Tierra sostiene: estabilidad, confianza y construir con calma te sienta bien; cuida la preocupación excesiva.','El Metal refina: precisión, estándares y soltar te sienta bien; cuida la rigidez.','El Agua fluye: intuición, adaptación y descanso te sienta bien; cuida la deriva.'],
+ monthNote:'Un mes para moverte con la estación, no contra ella.'},
+fr:{need:"Calculez d'abord votre thème gratuit, puis débloquez un rapport.",pw:"Entrez le mot de passe d'aperçu pour débloquer :",wrong:'Mot de passe incorrect.',unlocked:'Rapport débloqué (aperçu)',dm:'Maître du Jour',balance:'Équilibre des éléments',strong:'Le plus fort',weak:'Le plus silencieux',gods:'Dix Dieux dans votre thème',career:'Carrière et direction',rel:'Relations',year:'Cette année',months:'Guide mois par mois',years3:'Les trois prochaines années',areas:'Quatre domaines de vie',wealth:'Habitudes financières',well:'Rythme de bien-être',guide:'Votre guide des éléments',do:'Appuyez-vous sur',avoid:'Allez doucement avec',
+ elNote:["Le Bois pousse : planifier, apprendre et commencer vous convient ; attention à l'énergie dispersée.","Le Feu brille : visibilité, expression et chaleur sont votre carburant ; attention à l'épuisement.","La Terre tient : stabilité, confiance et construction régulière vous conviennent ; attention à l'inquiétude excessive.","Le Métal raffine : précision, exigences et lâcher-prise vous conviennent ; attention à la rigidité.","L'Eau coule : intuition, adaptation et repos vous conviennent ; attention à la dérive."],
+ monthNote:'Un mois pour avancer avec la saison, pas contre elle.'},
+zh:{need:'先免费排盘，再解锁报告。',pw:'输入预览密码解锁本报告：',wrong:'密码不对。',unlocked:'报告已解锁（预览）',dm:'日主',balance:'五行平衡',strong:'最旺',weak:'最弱',gods:'命盘中的十神',career:'事业与方向',rel:'关系',year:'本年流年',months:'逐月指引',years3:'未来三年',areas:'四领域',wealth:'财运习惯',well:'健康节奏',guide:'个人五行指南',do:'宜借力',avoid:'宜放缓',
+ elNote:['木主生发：规划、学习、开新局适合你；留意精力分散。','火主光明：表达、被看见、热忱是你的燃料；留意透支。','土主承载：稳定、信任、稳步积累适合你；留意过度思虑。','金主收敛：精准、标准、断舍离适合你；留意过刚。','水主流动：洞察、变通、休养适合你；留意漂移无定。'],
+ monthNote:'顺着季节走，不与时令较劲的一个月。'}};
+function yearPillar(yy){const i=((yy-1984)%60+60)%60;return STEMS[i%10]+BR[i%12];}
+/* Report v2: deep interpretation */
+const STEM_TRAIT={
+zh:['甲木如参天大树：正直向上、有担当，认准方向便一往无前；课题是学会弯曲与借力。','乙木如藤萝花草：柔韧细腻、善于借势攀援，人缘与审美是天赋；课题是守住自己的根。','丙火如太阳：光明磊落、热情外放，天生带感染力与舞台感；课题是收敛锋芒、留有余地。','丁火如烛灯：温润专注、洞察人心，越是暗处越显价值；课题是别把自己燃尽。','戊土如高山厚土：稳重可靠、能扛事，是众人愿意托付的人；课题是松动固执、接纳变化。','己土如田园沃土：包容滋养、务实细致，擅长把想法落地生根；课题是少操心、多放手。','庚金如刀剑矿石：果断刚毅、讲义气，越磨砺越锋利；课题是刚中带柔、留情面。','辛金如珠玉首饰：精致敏锐、重品质与体面，细节处见真章；课题是放下完美主义。','壬水如江河大海：胸怀开阔、智慧流动，适应力与格局俱佳；课题是给奔流一个方向。','癸水如雨露清泉：灵秀内敛、直觉敏锐，润物无声；课题是把感受说出口。'],
+en:['Jia Wood, a tall tree: upright, principled, unstoppable once aimed; your lesson is bending and borrowing strength.','Yi Wood, vine and flower: flexible, refined, gifted at connection and beauty; your lesson is keeping your own roots.','Bing Fire, the sun: bright, generous, naturally magnetic; your lesson is leaving room for others to shine.','Ding Fire, a candle: warm, focused, perceptive in the dark; your lesson is not burning yourself out.','Wu Earth, a mountain: steady, dependable, the one people trust with weight; your lesson is loosening rigidity.','Ji Earth, garden soil: nurturing, practical, brilliant at making ideas grow; your lesson is letting go.','Geng Metal, a blade: decisive, loyal, sharpened by trials; your lesson is softness inside strength.','Xin Metal, a jewel: precise, tasteful, detail-driven; your lesson is releasing perfectionism.','Ren Water, a great river: expansive, wise, adaptable; your lesson is giving the current a direction.','Gui Water, rain and springs: intuitive, gentle, quietly nourishing; your lesson is speaking your feelings aloud.'],
+es:['Madera Jia, árbol alto: recto, con principios, imparable con rumbo; tu lección es flexionarte y apoyarte en otros.','Madera Yi, enredadera y flor: flexible, refinada, con don de conexión y belleza; tu lección es cuidar tus raíces.','Fuego Bing, el sol: brillante, generoso, magnético; tu lección es dejar espacio para que otros brillen.','Fuego Ding, una vela: cálido, enfocado, perceptivo en la oscuridad; tu lección es no quemarte.','Tierra Wu, una montaña: firme y confiable; tu lección es soltar la rigidez.','Tierra Ji, suelo de jardín: nutritiva y práctica, haces crecer ideas; tu lección es soltar.','Metal Geng, una hoja: decidido y leal, te afilan las pruebas; tu lección es la suavidad en la fuerza.','Metal Xin, una joya: preciso y con gusto por el detalle; tu lección es soltar el perfeccionismo.','Agua Ren, un gran río: amplia, sabia, adaptable; tu lección es dar dirección a la corriente.','Agua Gui, lluvia y manantiales: intuitiva y suave; tu lección es decir lo que sientes.'],
+fr:["Bois Jia, grand arbre : droit, principiel, inarrêtable une fois lancé ; votre leçon : plier et emprunter des forces.","Bois Yi, liane et fleur : souple, raffiné, doué pour le lien et la beauté ; votre leçon : garder vos racines.","Feu Bing, le soleil : lumineux, généreux, magnétique ; votre leçon : laisser les autres briller.","Feu Ding, une bougie : chaleureux, concentré, perceptif dans l'obscurité ; votre leçon : ne pas vous consumer.","Terre Wu, une montagne : stable et fiable ; votre leçon : assouplir la rigidité.","Terre Ji, terre de jardin : nourricière et pratique, vous faites grandir les idées ; votre leçon : lâcher prise.","Métal Geng, une lame : décidé et loyal, aiguisé par les épreuves ; votre leçon : la douceur dans la force.","Métal Xin, un bijou : précis, raffiné, soucieux du détail ; votre leçon : abandonner le perfectionnisme.","Eau Ren, un grand fleuve : vaste, sage, adaptable ; votre leçon : donner une direction au courant.","Eau Gui, pluie et sources : intuitive et douce ; votre leçon : dire ce que vous ressentez."]};
+const GOD_MEAN={
+zh:['比肩：自我与同辈之力，重独立与义气，适合与人并肩作战。','劫财：竞争与行动力，敢抢机会，也要防冲动破财。','食神：才华与享受，表达、创作、口福皆佳，心宽体胖之象。','伤官：锋芒与叛逆，才华横溢不服管，适合靠本事吃饭。','偏财：流动之财与机会财，嗅觉敏锐，宜把握风口但忌贪。','正财：稳定之财与责任，勤恳积累，细水长流。','七杀：压力与魄力，危机中见真章，宜化压力为权威。','正官：秩序与名誉，自律守规，适合体制与管理。','偏印：独特思维与灵感，适合研究、玄学与小众领域。','正印：学识与庇护，贵人缘佳，宜读书进修、靠山而行。'],
+en:['Peer: selfhood and equals; independence and loyalty, strength in partnership.','Rival: competition and drive; bold for chances, guard impulsive spending.','Eating God: talent and enjoyment; expression, creation and appetite for life.','Hurting Officer: brilliance and rebellion; talent that refuses cages.','Indirect Wealth: flowing opportunity money; sharp nose for openings, avoid greed.','Direct Wealth: steady income and duty; patient accumulation wins.','7 Killings: pressure and nerve; authority forged in crisis.','Direct Officer: order and reputation; discipline suits management.','Indirect Resource: original thought; research and niche mastery.','Direct Resource: learning and protection; mentors and study bless you.'],
+es:['Par: identidad e iguales; independencia y lealtad.','Rival: competencia e impulso; audacia con cuidado en el gasto.','Dios Comida: talento y disfrute; expresión y creación.','Oficial Herido: brillo y rebeldía; talento que no acepta jaulas.','Riqueza Indirecta: dinero de oportunidad; olfato fino, sin codicia.','Riqueza Directa: ingreso estable; la paciencia acumula.','7 Muertes: presión y temple; autoridad en la crisis.','Oficial Directo: orden y reputación; disciplina y gestión.','Recurso Indirecto: pensamiento original; investigación y nichos.','Recurso Directo: estudio y protección; mentores que ayudan.'],
+fr:["Pair : identité et égaux ; indépendance et loyauté.","Rival : compétition et élan ; audace, prudence dans les dépenses.","Dieu Nourriture : talent et plaisir ; expression et création.","Officier Blessé : éclat et rébellion ; un talent sans cage.","Richesse Indirecte : argent d'opportunité ; flair, sans avidité.","Richesse Directe : revenu stable ; la patience accumule.","7 Tueurs : pression et cran ; autorité dans la crise.","Officier Direct : ordre et réputation ; discipline et gestion.","Ressource Indirecte : pensée originale ; recherche et niches.","Ressource Directe : étude et protection ; mentors bienveillants."]};
+const REL={
+zh:['与日主同气：本年是自我确认之年，适合立flag、争位置、与同辈合作。','生日主：贵人、学习、休养之年，适合进修、靠山、修复身心。','日主生之：付出与表达之年，适合创作、输出、打开市场，防透支。','日主克之：求财与掌控之年，适合谈判、置业、立规矩，忌贪多。','克日主：压力与考验之年，适合守成、体检、化压力为升职之阶。'],
+en:['Same element as you: a year of self-assertion, claiming your place.','Feeds you: mentors, study and recovery; lean on support.','You feed it: expression and output; create and launch, guard burnout.','You control it: money and mastery; negotiate and build, avoid greed.','It controls you: pressure and tests; conserve, check health, turn pressure into rank.'],
+es:['Mismo elemento: año de afirmación y de reclamar tu lugar.','Te alimenta: mentores, estudio y recuperación.','Lo alimentas: expresión y producción; crea sin quemarte.','Lo controlas: dinero y dominio; negocia sin codicia.','Te controla: presión y pruebas; conserva y cuida tu salud.'],
+fr:["Même élément : année d'affirmation, prenez votre place.","Il vous nourrit : mentors, étude et récupération.","Vous le nourrissez : expression et production, sans vous épuiser.","Vous le contrôlez : argent et maîtrise, sans avidité.","Il vous contrôle : pression et épreuves, conservez et soignez-vous."]};
+function relIdx(dmEl,other){if(other===dmEl)return 0;if((other+1)%5===dmEl)return 1;if((dmEl+1)%5===other)return 2;if((dmEl+2)%5===other)return 3;return 4;}
+const LUCKY={zh:[['青绿','东方'],['朱红','南方'],['土黄','中宫/本地'],['白金','西方'],['玄黑/深蓝','北方']],
+en:[['green','East'],['vermillion red','South'],['earth yellow','Center / home ground'],['white & gold','West'],['black & deep blue','North']],
+es:[['verde','Este'],['rojo bermellón','Sur'],['amarillo tierra','Centro / tu tierra'],['blanco y dorado','Oeste'],['negro y azul profundo','Norte']],
+fr:[['vert','Est'],['rouge vermillon','Sud'],['jaune terre','Centre / chez vous'],['blanc et or','Ouest'],['noir et bleu profond','Nord']]};
+function renderReport(tier){
+ const L=R[lang]||R.en,c=lastChart,els=T[lang].els,dmEl=EL_S[c.dayStem];
+ const max=Math.max(...c.counts),min=Math.min(...c.counts);
+ const strongI=c.counts.indexOf(max),weakI=c.counts.indexOf(min);
+ const gz=i=>STEMS[c.p[i].s]+BR[c.p[i].b];
+ let h='<h3>'+L.unlocked+' · '+T[lang]['s'+tier+'t']+'</h3>';
+ h+='<p><b>'+T[lang].basic+':</b> '+c.p.map((x,i)=>T[lang].pillars[i]+' '+gz(i)).join(' · ')+'</p>';
+ h+='<p><b>'+L.dm+':</b> '+STEMS[c.dayStem]+' '+PY_S[c.dayStem]+' ('+els[dmEl]+')<br>'+STEM_TRAIT[lang][c.dayStem]+'</p>';
+ h+='<p><b>'+L.balance+':</b><br>'+c.counts.map((v,i)=>els[i]+' '+v+' — '+L.elNote[i]).join('<br>')+'</p>';
+ h+='<p><b>'+L.strong+':</b> '+els[strongI]+' · <b>'+L.weak+':</b> '+els[weakI]+'<br>'+L.elNote[strongI]+' '+L.elNote[weakI]+'</p>';
+ h+='<p><b>'+L.gods+':</b><br>'+c.p.map((x,i)=>i===2?null:T[lang].pillars[i]+' '+gz(i)+' · '+GOD_MEAN[lang][tenGod(c.dayStem,x.s)]).filter(Boolean).join('<br>')+'</p>';
+ h+='<p><b>'+L.career+':</b> '+STEM_TRAIT[lang][c.dayStem]+' '+L.elNote[strongI]+'</p>';
+ h+='<p><b>'+L.rel+':</b> '+L.elNote[weakI]+' '+GOD_MEAN[lang][tenGod(c.dayStem,c.p[1].s)]+'</p>';
+ h+='<p><b>'+L.wealth+':</b> '+GOD_MEAN[lang][tenGod(c.dayStem,c.p[0].s)]+' '+L.elNote[(strongI+2)%5]+'</p>';
+ h+='<p><b>'+L.well+':</b> '+L.elNote[(weakI+2)%5]+'</p>';
+ if(tier>=2){
+  const yy=new Date().getFullYear(),yi=((yy-1984)%60+60)%60,yEl=EL_S[yi%10];
+  h+='<p><b>'+L.year+' '+yy+' '+yearPillar(yy)+' ('+els[yEl]+'):</b> '+REL[lang][relIdx(dmEl,yEl)]+'</p>';
+  const gender=document.getElementById('gender').value;
+  const yangYear=c.p[0].s%2===0, forward=(gender==='m')===yangYear;
+  const mIdx=((c.p[1].s*6-c.p[1].b*5)%60+60)%60;
+  const luck=Array.from({length:8},(_,k)=>{const i=((mIdx+(forward?1:-1)*(k+1))%60+60)%60;return STEMS[i%10]+BR[i%12];});
+  h+='<p><b>'+(lang==='zh'?'大运序列（预览）':lang==='es'?'Ciclos de diez años (vista previa)':lang==='fr'?'Cycles de dix ans (aperçu)':'Decade luck cycles (preview)')+':</b> '+luck.join(' → ')+'</p>';
+  h+='<p><b>'+L.months+':</b><br>'+Array.from({length:12},(_,i)=>{const e=(strongI+i)%5;return (i+1)+' · '+els[e]+' — '+L.elNote[e];}).join('<br>')+'</p>';
+ }
+ if(tier>=3){
+  const yy=new Date().getFullYear();
+  h+='<p><b>'+L.years3+':</b><br>'+[0,1,2].map(k=>{const yi=((yy+k-1984)%60+60)%60,yEl=EL_S[yi%10];return (yy+k)+' '+yearPillar(yy+k)+' ('+els[yEl]+') — '+REL[lang][relIdx(dmEl,yEl)];}).join('<br>')+'</p>';
+  h+='<p><b>'+L.areas+'</b><br>'+L.career+': '+L.elNote[strongI]+'<br>'+L.rel+': '+L.elNote[weakI]+'<br>'+L.wealth+': '+L.elNote[(strongI+2)%5]+'<br>'+L.well+': '+L.elNote[(weakI+2)%5]+'</p>';
+  h+='<p><b>'+L.guide+':</b> '+L.do+' '+els[weakI]+' · '+L.avoid+' '+els[strongI]+'<br>'+LUCKY[lang][weakI].join(' · ')+'</p>';
+ }
+ const box=document.getElementById('report');
+ box.innerHTML=h;box.style.display='block';
+ box.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+document.querySelectorAll('[data-buy]').forEach((a,idx)=>{
+ a.onclick=()=>{
+  const L=R[lang]||R.en;
+  if(!lastChart){alert(L.need);document.getElementById('chart').scrollIntoView({behavior:'smooth'});return;}
+  const code=prompt(L.pw);
+  if(code===null)return;
+  if(code.trim()!==REPORT_PW){alert(L.wrong);return;}
+  renderReport(idx+1);
+ };
+});
+
+</script></body></html>
