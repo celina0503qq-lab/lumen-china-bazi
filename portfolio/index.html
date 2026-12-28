@@ -1200,6 +1200,15 @@ h2,h3{text-wrap:balance}
 .r811-gif-fallback[hidden]{display:none}
 </style>
 <style id="r812-fix">.r812-hanfu .r81-jade-imgs{grid-template-columns:minmax(0,320px);justify-content:center}.r812-hanfu .r81-jade-imgs img{aspect-ratio:auto;max-height:400px;object-fit:contain;background:transparent}.r812-courseware{margin:18px 0 0}.r812-courseware>figcaption{margin-top:9px;font-size:12px;line-height:1.6;color:var(--muted);letter-spacing:.03em}</style>
+<style id="r813-fix">
+/* R8.13 iPhone 框贴合竖图内容：窄屏基线规则（≤740px）以更高优先级把图册图强设固定高 385px＋contain，
+   竖图被塞进高盒上下留空、figure 又以 space-between 把图注顶到底，框被撑高、屏内大片空置（正式站实拍报障）。
+   本层以更高优先级夺回自然高，并按 R8.10 口径让舞台高只随当前帧、图注紧贴图底，框高=图＋注＋控件，无空块。
+   iPhone 框本就比 Mac 框矮，不向 Mac 齐高拉长。 */
+.device-composition .reel5.phone-reel .stage5>figure img{height:auto!important}
+.phone-reel .stage5>figure{position:absolute;inset:0;justify-content:flex-start}
+.phone-reel .stage5>figure.on5{position:relative}
+</style>
 </head>
 <body>
 <div class="r8-progress" aria-hidden="true"><i></i></div><div class="r8-rail" aria-hidden="true"></div><div class="r8-intro" id="r8-intro" role="presentation"><div class="r8-intro-in"><span class="r8-intro-k">PORTFOLIO · 2026</span><strong data-r8i18n="introTitle">语言 × AI</strong><span class="r8-intro-skip" data-r8i18n="introSkip">点击任意处跳过</span></div></div><a class="skip-link" href="#main" data-i18n="k0">跳至正文</a>
