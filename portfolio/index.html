@@ -1078,6 +1078,18 @@ h2,h3{text-wrap:balance}
  .topline{background:linear-gradient(90deg,rgba(251,224,232,.92),rgba(254,246,238,.92) 52%,rgba(230,246,236,.90))}
 }
 </style>
+<style id="r85-fix">
+/* ============ R8.5 横屏满幅（2026-12-28 站长 17:10 看正式站横屏亲批：「左右有点空，能不能铺满」） ============
+   仅 >820px 横屏：整站容器由居中定宽（--max 1360px／max-width 1440px＋gutter 最大 96px）
+   改为近满幅——左右只留约 2.5vw 安全边；封面左右两栏随容器向两边展开，
+   封面光晕（.r8-hero-bg 贴 #cover 两边）与 body 固定光晕层随之抵近屏幕四边；各章节同口径。
+   构图、色系、字号、元素一概不动，只改横向尺度。竖屏（≤820px）零触碰。
+   本条为站长对横屏的新裁，覆盖 R8.3「横屏与原图逐像素一致」锁定（仅限横向尺度一项）。 */
+@media(min-width:821px){
+ :root{--gutter:clamp(20px,2.5vw,48px)}
+ .book{width:100%;max-width:none;margin:0;padding:0 var(--gutter)}
+}
+</style>
 </head>
 <body>
 <div class="r8-progress" aria-hidden="true"><i></i></div><div class="r8-rail" aria-hidden="true"></div><div class="r8-intro" id="r8-intro" role="presentation"><div class="r8-intro-in"><span class="r8-intro-k">PORTFOLIO · 2026</span><strong data-r8i18n="introTitle">语言 × AI</strong><span class="r8-intro-skip" data-r8i18n="introSkip">点击任意处跳过</span></div></div><a class="skip-link" href="#main" data-i18n="k0">跳至正文</a>
