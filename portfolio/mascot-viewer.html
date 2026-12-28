@@ -1,0 +1,261 @@
+<!doctype html><html lang="zh-CN" translate="no" class="notranslate"><head><meta name="google" content="notranslate"><meta name="referrer" content="no-referrer"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Ánimo 十二款可旋转真3D吉祥物，独立设计选型。"><title>Ánimo · Blender 3D 展项</title><style>
+:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Microsoft YaHei",sans-serif;color:#47362e;background:#fff8ef;--ink:#47362e;--muted:#8e7567;--red:#bf5844;--line:#ecdcd0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0,#ffd9bf80,transparent 42%),radial-gradient(ellipse at 92% 60%,#f4c4d680,transparent 43%),linear-gradient(135deg,#FFF7ED,#FFFDF9 58%,#fff);min-height:100vh}button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}button:focus-visible,canvas:focus-visible{outline:3px solid #c97555;outline-offset:3px}button[aria-pressed=true]{border-color:#cb7456;background:#fff0e5;color:#913d2a;box-shadow:0 2px 12px #eebb9b35}header{max-width:1240px;margin:auto;padding:25px 30px 12px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:11px;font-weight:750;font-size:20px;letter-spacing:-.5px}.brandmark{display:grid;place-items:center;width:42px;height:42px;border-radius:15px;background:linear-gradient(150deg,#dc7c5c,#b64839);color:#fff5dc;font:700 24px Georgia,serif;box-shadow:0 6px 16px #b84e3c25}.tag{font-size:13px;letter-spacing:.04em;color:#956d58;border:1px solid #e6cfbe;background:#ffffffac;padding:7px 12px;border-radius:99px}.heading{max-width:1240px;margin:auto;padding:10px 30px 22px}.kicker{font-size:12px;font-weight:700;color:#ab6651;letter-spacing:.18em}.heading h1{font:600 clamp(30px,5vw,55px)/1.08 Georgia,"Microsoft YaHei",serif;margin:8px 0 9px;letter-spacing:-.06em}.heading h1 span{color:#bc614c}.heading p{margin:0;color:#806c60;line-height:1.65;font-size:15px}.layout{max-width:1240px;margin:auto;padding:0 30px 32px;display:grid;grid-template-columns:minmax(0,1.47fr) minmax(0,1fr);gap:20px;align-items:start}.viewer,.selection{background:#fffdfaeb;border:1px solid #eadbd1;border-radius:28px;box-shadow:0 13px 44px #b6896a13;overflow:hidden}.viewer{padding:16px}.viewer-top{display:flex;align-items:center;justify-content:space-between;padding:1px 5px 12px;gap:7px}.viewer-top .live{font-size:12px;font-weight:700;color:#98765f;letter-spacing:.06em}.dot{display:inline-block;width:8px;height:8px;background:#82a989;border-radius:50%;margin-right:6px}.badge{background:#f9dfcc;color:#965333;border-radius:99px;padding:6px 11px;font-size:13px;font-weight:600}.stage{position:relative;isolation:isolate;background:radial-gradient(ellipse at 49% 26%,#ffffff 0,#fff8ec 45%,#f4d9cf 100%);border-radius:22px;overflow:hidden;height:clamp(365px,44vw,510px);border:1px solid #efdfd3}.stage:before{content:"";position:absolute;inset:0;background:linear-gradient(170deg,#ffffff80 0%,transparent 65%);pointer-events:none}.stage canvas{width:100%;height:100%;display:block;position:relative;z-index:1;touch-action:none;cursor:grab;outline-offset:-4px}.stage canvas.grabbing{cursor:grabbing}.stage-label{position:absolute;z-index:2;left:17px;top:16px;pointer-events:none;font-size:11px;line-height:1.5;letter-spacing:.09em;color:#9b7c67}.stage-hint{position:absolute;bottom:12px;left:0;right:0;text-align:center;pointer-events:none;color:#987966;font-size:12px;z-index:2}.no-webgl:after{position:absolute;inset:25%;content:'需要 WebGL / 硬件加速';display:grid;place-items:center;color:#a33220}.controls{display:flex;flex-wrap:wrap;gap:7px;padding:12px 0 0}.controls button{background:#fff;border:1px solid #ead8c8;border-radius:12px;padding:9px 12px;font-size:13px;font-weight:600}.controls button:hover{background:#fff1e8}.controls .primary{background:#bd5b45;color:#fff;border-color:#bd5b45;flex:1}.controls .primary:hover{background:#a74735}.footline{padding:12px 4px 0;font-size:12px;color:#937b6b;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.selection{padding:22px}.profile{display:flex;align-items:center;gap:13px;margin:0 0 17px}.swatch{width:50px;height:50px;border-radius:17px;box-shadow:inset 0 2px 8px #fff7,0 3px 9px #a56d3f22;border:1px solid #ffffffa0;flex:none}.profile h2{font:600 32px Georgia,serif;color:#593c30;line-height:1;margin:0 0 4px}.profile p{margin:0;color:#9c7461;font-size:13px}.greeting{border-radius:17px;background:#f9f1e7;padding:14px 16px;margin-bottom:20px}.greeting strong{font:600 21px Georgia,serif;color:#b34e3b}.greeting p{margin:6px 0 0;font-size:13px;color:#795f52;line-height:1.5}.bar{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #eadbd0;padding-top:17px;margin-bottom:10px;font-size:14px;font-weight:700}.bar span{font-size:12px;color:#a58a78;font-weight:500}.picker{display:grid;grid-template-columns:1fr 1fr;gap:8px}.picker button{padding:9px 8px;display:flex;gap:8px;align-items:center;text-align:left;min-width:0;border:1px solid #eddfd6;border-radius:13px;background:#fffdfa;transition:background .2s}.picker button:hover{background:#fff5ed}.picker .chip{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:10px;background:var(--chip);font-size:10px;color:#4c382c;border:1px solid #ffffffad;box-shadow:inset 0 1px 7px #fff7}.picker b{display:block;font:600 16px Georgia,serif}.picker small{display:block;font-size:11px;color:#987d6c;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.picker button span:last-child{min-width:0}.export{margin-top:18px;padding:12px 14px;width:100%;border-radius:14px;background:#fffdfb;border:1px solid #e0c5b8;color:#9d513d;font-weight:650;font-size:14px}.export:hover{background:#fff0e7}.disclaimer{margin:13px 0 0;color:#a48876;font-size:12px;line-height:1.6}footer{max-width:1240px;margin:0 auto;padding:0 30px 26px;color:#a58977;font-size:12px}
+@media(max-width:780px){header{padding:16px 16px 8px}.brand{font-size:17px}.brandmark{width:36px;height:36px}.tag{font-size:11px;padding:6px 9px}.heading{padding:10px 16px 15px}.heading p{font-size:13px}.layout{grid-template-columns:1fr;padding:0 12px 20px;gap:12px}.viewer{padding:11px;border-radius:22px}.stage{height:clamp(330px,88vw,422px);border-radius:17px}.selection{padding:17px;border-radius:22px}.picker{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.picker button{padding:8px 5px;gap:5px}.picker .chip{width:23px;height:27px;font-size:9px}.picker b{font-size:14px}.picker small{font-size:10px}.controls button{padding:10px 9px;font-size:12px}.footline{font-size:11px}footer{padding:0 16px 20px}.heading h1{font-size:34px}.greeting{margin-bottom:15px}}@media(max-width:355px){.picker{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{height:310px}.controls button{padding:8px 7px}.tag{display:none}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style><style id="r7-viewer-style">
+html{background:#fff}body{background:#fff!important;color:#1c201d;min-height:100vh}
+header,.heading,.layout,footer{max-width:1360px}
+header{padding-top:18px;padding-bottom:14px}
+.brandmark{width:34px;height:34px;border-radius:2px;background:#233b31;box-shadow:none}
+.viewer-head-actions{display:flex;align-items:center;gap:16px}
+.tag{border:0;border-left:1px solid #dedbd2;border-radius:0;background:transparent;padding:4px 0 4px 14px;color:#666c67}
+.viewer-lang{display:flex;align-items:center;gap:0;border-bottom:1px solid #d6d2c9}
+.viewer-lang button{border:0;background:transparent;border-radius:0;padding:7px 8px;color:#687069;font:11px var(--sans)}
+.viewer-lang button[aria-pressed=true]{color:#1f4635;border-bottom:2px solid #b78337}
+.heading{padding-top:28px;padding-bottom:24px}
+.heading h1{font-size:clamp(42px,6.7vw,82px);font-weight:520;letter-spacing:-.06em;color:#1d211e;margin:14px 0 13px}
+.heading h1 span:last-child{color:#41604b}
+.heading p{max-width:680px;color:#525954}
+.layout{grid-template-columns:minmax(0,1.35fr) minmax(290px,.85fr);gap:clamp(24px,4vw,64px);padding-bottom:42px}
+.viewer,.selection{border:0;border-radius:0;box-shadow:none;background:transparent;overflow:visible;padding:0}
+.viewer-top{border-bottom:1px solid #e5e2da;padding:0 0 11px;margin-bottom:12px}
+.viewer-top .live{font-size:10px;color:#57635a;letter-spacing:.1em}
+.dot{width:6px;height:6px;background:#718d72}
+.badge{border-radius:0;padding:0;background:transparent;color:#8b632b;font-size:11px}
+.stage{height:clamp(370px,42vw,590px);border:1px solid #e5e1d8;border-radius:0;background:radial-gradient(ellipse at 50% 28%,#fff 0,#f8f7f3 58%,#efede7 100%)}
+.stage:before{background:linear-gradient(170deg,#ffffffab 0%,transparent 65%)}
+.stage-label{left:18px;top:16px;color:#777e78;font-size:10px}
+.stage canvas{z-index:2}
+#stage-poster{position:absolute;inset:7% 10% 6%;z-index:1;width:80%;height:87%;object-fit:contain;display:block;mix-blend-mode:multiply}
+#stage-poster[hidden]{display:none}
+.stage-load{position:absolute;z-index:4;left:50%;bottom:18px;transform:translateX(-50%);border:1px solid #263c30;border-radius:0;background:#fff;color:#243d31;padding:9px 15px;font-size:12px;box-shadow:0 4px 14px #292a2420}
+.stage-load:hover{background:#f4f2ec}
+.stage-hint{color:#777d77;font-size:11px;bottom:14px;left:12px;right:auto;text-align:left;max-width:55%}
+.controls{display:flex;align-items:center;gap:8px 16px;padding-top:10px;border-top:1px solid #e5e2da}
+.controls button{border:0;border-bottom:1px solid #b8b7ae;border-radius:0;background:transparent;padding:8px 2px;font-size:12px;font-weight:500;color:#3d4e42}
+.controls button:hover{background:transparent;color:#a17631;border-color:#a17631}
+.controls .primary{flex:0 0 auto;background:transparent;color:#3d4e42;border-color:#b8b7ae}
+.footline{border-top:1px solid #e5e2da;margin-top:8px;padding-top:10px;color:#687069}
+.selection{border-top:1px solid #e5e2da;padding-top:15px}
+.profile{padding-bottom:11px;border-bottom:1px solid #e5e2da}
+.swatch{width:42px;height:42px;border-radius:2px;box-shadow:none;border:0}
+.profile h2{font:500 27px Georgia,serif;color:#1e2520}
+.profile p{font-size:12px;color:#687069}
+.greeting{border-radius:0;background:transparent;border-left:2px solid #c7a05d;padding:9px 14px;margin-bottom:20px}
+.greeting strong{font:500 19px Georgia,serif;color:#865d2b}
+.greeting p{color:#59615b}
+.bar{border-top:1px solid #e5e2da;padding-top:14px;color:#283f32}
+.picker{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.picker button{border:0;border-bottom:1px solid #ece9e2;border-radius:0;background:transparent;padding:10px 0;transition:background .25s}
+.picker button:hover{background:#f7f6f1}
+.picker button[aria-pressed=true]{background:#f5f3ec;border-color:#d9c9a8}
+.picker .chip{width:28px;height:28px;border:0;border-radius:2px;box-shadow:none;font:10px var(--mono)}
+.picker b{font-size:15px;font-weight:500}
+.picker small{font-size:11px;color:#737a74}
+.export{border:0;border-bottom:1px solid #263c30;border-radius:0;background:transparent;color:#233c30;padding:9px 0;text-align:left}
+.export:hover{background:transparent;color:#9a6d29}
+.export[disabled]{opacity:.42}
+.disclaimer{border-top:1px solid #e5e2da;padding-top:10px;color:#6f756f}
+footer{border-top:1px solid #e5e2da;padding-top:14px}
+@media(max-width:780px){.viewer-head-actions{gap:9px}.tag{display:none}.layout{grid-template-columns:1fr;padding:0 16px 24px}header{padding-inline:16px}.heading{padding-inline:16px}.stage{height:clamp(330px,88vw,430px)}.selection{padding-top:12px}.picker{grid-template-columns:repeat(3,minmax(0,1fr))}.picker button{padding:8px 4px}.picker small{font-size:10px}}
+@media(max-width:390px){.picker{grid-template-columns:repeat(2,minmax(0,1fr))}.stage-hint{max-width:68%}.controls{gap:6px 10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><style id="r8-viewer-style">
+/* R8: picker 改图鉴网格（缩略块＋名＋类目一行）；类目标签不再折字 */
+.picker{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(104px,1fr))!important;gap:10px!important}
+.picker button{flex-direction:column!important;align-items:center!important;text-align:center!important;gap:5px!important;padding:10px 6px 9px!important}
+.picker .chip{width:44px!important;height:44px!important;border-radius:12px!important}
+.picker b{font-size:14.5px!important;line-height:1.25!important;white-space:nowrap}
+.picker small{font-size:11px!important;white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;margin-top:0!important}
+@media(max-width:560px){.picker{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))!important}}
+</style></head><body><header><div class="brand"><div class="brandmark">Ñ</div>Ánimo <span id="studio-label" style="font-weight:400;color:#a78c7b">· Studio</span></div><div class="viewer-head-actions"><div class="tag"><span data-vkey="tag">Blender 4.3 · 原生精修</span></div><nav class="viewer-lang" aria-label="选择语言"><button type="button" data-v-lang="zh" aria-pressed="true">中</button><button type="button" data-v-lang="es" aria-pressed="false">ES</button><button type="button" data-v-lang="en" aria-pressed="false">EN</button></nav></div></header><section class="heading"><div class="kicker" data-vkey="kicker">TU COMPAÑERO EN 3D</div><h1><span data-vkey="titleA">遇见你的</span><span data-vkey="titleB">西语伙伴</span></h1><p data-vkey="intro">十二款真实 Blender 模型。可旋转查看；选择后才加载对应 GLB。</p></section><main class="layout"><section class="viewer"><div class="viewer-top"><span class="live"><i class="dot"></i><span data-vkey="live">真实模型 · WebGL 3D</span></span><span class="badge" id="badge">品牌总推荐</span></div><div class="stage" data-model=""><span class="stage-label">ÁNIMO<br><span id="collection-label">BLENDER COLLECTION</span></span><img id="stage-poster" src="assets/mascot-tomas-studio.jpg" alt="Tomás · Blender 渲染静帧"><canvas id="sculpt" tabindex="0" aria-label="真实 3D 吉祥物模型，可拖动或使用方向键旋转；加减键缩放"></canvas><button id="load-model" class="stage-load">加载此款 3D 模型</button><span class="stage-hint" data-vkey="stageHint">拖动或方向键旋转 · + / − 缩放</span></div><div class="controls"><button data-angle="0" data-vkey="front">正面</button><button data-angle="90" data-vkey="side">侧面</button><button data-angle="180" data-vkey="back">背面</button><button id="zoom-out" data-vkey="zoomOut">缩小</button><button id="zoom-in" data-vkey="zoomIn">放大</button><button id="auto">自动旋转</button><button id="reset-view" data-vkey="reset">重置视角</button></div><div class="footline"><span id="status" aria-live="polite">等待加载模型。静帧会先显示。</span><span id="geometry"></span></div></section><section class="selection"><div class="profile"><span id="swatch" class="swatch"></span><div><h2 id="name">Tomás</h2><p id="sub">红领小牛 · 勇气派</p></div></div><div class="greeting"><strong id="greet">¡Ánimo!</strong><p id="note">奶油棕、红金领巾、弯角与棕斑</p></div><div class="bar"><span data-vkey="allModels">全部伙伴</span> <span data-vkey="modelCount">12 款 · 6 类动物</span></div><div class="picker" aria-label="选择吉祥物"></div><button id="download" class="export" disabled>下载当前 Blender 模型 · GLB</button><div class="greeting" style="margin:12px 0 0"><b style="font-size:13px;color:#987966" data-vkey="renderLabel">BLENDER · 实际渲染参考</b><a id="heroLink" target="_blank" rel="noopener" title="打开高清原尺寸渲染图"><img id="hero" alt="当前吉祥物 Blender 离线实渲参考" style="display:block;width:100%;max-height:410px;object-fit:contain;border-radius:12px;margin-top:8px"></a><p style="font-size:12px;color:#987966;margin:6px 0 0" data-vkey="renderHelp">点击打开高清原尺寸图 · 实时视窗与离线光照不同</p></div><p class="disclaimer" data-vkey="disclaimer">选择后只读取一个真实 GLB；未点击时只显示原始渲染静帧。</p></section></main><footer data-vkey="footer">Ánimo · Academia de Español / 真实 3D 模型候选</footer><script>const CATALOG=[
+['toro','Tomás','红领小牛','牛','勇气派','¡Ánimo!','#F8D7A3','奶油棕、红金领巾、弯角与棕斑'],
+['toro2','Nube','云朵奶牛','牛','温柔派','¡Tranquilo!','#FAF8F1','白奶牛、灰紫斑、蓝蝴蝶结和金铃'],
+['toro3','Bruno','橘棕山牛','牛','坚定派','¡Adelante!','#C88455','山牛橘棕毛、宽角、青灰领饰'],
+['loro','Paco','青羽鹦鹉','鹦鹉','口语派','¡Habla!','#77B29A','青羽、奶白眼面、红冠、金喙、红色 Ñ 徽章'],
+['loro2','Sol','红金金刚','鹦鹉','热情派','¡Hola, mundo!','#D85D4D','珊瑚红、金蓝翼尾、象牙黑尖喙、蓝徽章'],
+['loro3','Milo','柠檬玄凤','鹦鹉','好奇派','¡Escucha!','#F7E6A2','浅黄羽冠、灰白翼尾、橙颊、橄榄徽章'],
+['gaviota','Brisa','海风小鸥','海鸥','自由派','¡Buen viaje!','#FCFAF2','白羽灰翼、长金喙、浅蓝领巾'],
+['gaviota2','Mar','港口水手','海鸥','机灵派','¡Hola, capitán!','#F9F6EE','海军蓝水手帽、金徽、海军蓝领巾'],
+['gaviota3','Nerea','展开翅膀','海鸥','勇敢派','¡A volar!','#F8F6EC','展开的灰翼、深色翼尖、珊瑚领巾'],
+['gato','Luna','阅读猫','猫','专注派','¡Hola!','#CCC2DE','淡紫猫、粉耳、浅眼框、紫色书本'],
+['conejo','Pipo','跳跳兔','兔','活力派','¡Vamos!','#F8F0E3','奶白兔、蓝围巾、长粉耳和黄色铅笔'],
+['llama','Lola','旅行羊驼','羊驼','探索派','¡Buen viaje!','#F5E8CD','奶油羊毛、长耳、红金鞍毯及流苏']
+].map(([id,name,label,group,person,greet,color,note])=>({id,name,label,group,person,greet,color,note}));
+const PI=Math.PI, TAU=2*PI, V=(x,y,z)=>[x,y,z], add=(a,b)=>a.map((v,i)=>v+b[i]), sub=(a,b)=>a.map((v,i)=>v-b[i]), mul=(a,s)=>a.map(v=>v*s), dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0), cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]], norm=a=>mul(a,1/(Math.hypot(...a)||1));
+const col=h=>h.replace('#','').match(/../g).map(x=>parseInt(x,16)/255);
+const rotZ=(p,a)=>[p[0]*Math.cos(a)-p[1]*Math.sin(a),p[0]*Math.sin(a)+p[1]*Math.cos(a),p[2]];
+const rotY=(p,a)=>[p[0]*Math.cos(a)+p[2]*Math.sin(a),p[1],-p[0]*Math.sin(a)+p[2]*Math.cos(a)];
+const rotX=(p,a)=>[p[0],p[1]*Math.cos(a)-p[2]*Math.sin(a),p[1]*Math.sin(a)+p[2]*Math.cos(a)];
+const mix=(a,b,t)=>a.map((x,i)=>x+(b[i]-x)*t);
+
+// Standard glTF 2.0 / GLB reader, no SVG proxy. Asset selection loads Blender exports.
+const ASSETS={toro:'Tomás.glb',toro2:'Nube.glb',toro3:'Bruno.glb',loro:'Paco.glb',loro2:'Sol.glb',loro3:'Milo.glb',gaviota:'Brisa.glb',gaviota2:'Mar.glb',gaviota3:'Nerea.glb',gato:'Luna.glb',conejo:'Pipo.glb',llama:'Lola.glb'};
+const matrixIdentity=()=>[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
+function matmul(a,b){const r=new Array(16).fill(0);for(let j=0;j<4;j++)for(let i=0;i<4;i++)for(let k=0;k<4;k++)r[j*4+i]+=a[k*4+i]*b[j*4+k];return r;}
+function matNode(n){if(n.matrix)return n.matrix;let [x,y,z,w]=n.rotation||[0,0,0,1],[a,b,c]=n.scale||[1,1,1],[u,v,t]=n.translation||[0,0,0];return [(1-2*(y*y+z*z))*a,2*(x*y+z*w)*a,2*(x*z-y*w)*a,0,2*(x*y-z*w)*b,(1-2*(x*x+z*z))*b,2*(y*z+x*w)*b,0,2*(x*z+y*w)*c,2*(y*z-x*w)*c,(1-2*(x*x+y*y))*c,0,u,v,t,1];}
+const pApply=(m,p)=>[m[0]*p[0]+m[4]*p[1]+m[8]*p[2]+m[12],m[1]*p[0]+m[5]*p[1]+m[9]*p[2]+m[13],m[2]*p[0]+m[6]*p[1]+m[10]*p[2]+m[14]];
+function nApply(m,p){let a=[m[0],m[1],m[2]],b=[m[4],m[5],m[6]],c=[m[8],m[9],m[10]],v=add(add(mul(cross(b,c),p[0]),mul(cross(c,a),p[1])),mul(cross(a,b),p[2]));return norm(dot(a,cross(b,c))<0?mul(v,-1):v);}
+function decodeGlb(buf){
+ const dv=new DataView(buf);if(dv.getUint32(0,true)!==0x46546c67||dv.getUint32(4,true)!==2||dv.getUint32(8,true)!==buf.byteLength)throw Error('GLB header invalid');
+ let json,bin;for(let off=12;off<buf.byteLength;){const size=dv.getUint32(off,true),type=dv.getUint32(off+4,true);if(type===0x4e4f534a)json=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,off+8,size)));if(type===0x004e4942)bin=new DataView(buf,off+8,size);off+=8+size;}
+ if(!json||!bin)throw Error('GLB missing chunks');
+ const cbytes={5120:1,5121:1,5122:2,5123:2,5125:4,5126:4},cc={SCALAR:1,VEC2:2,VEC3:3,VEC4:4},read=(byte,t)=>t===5120?bin.getInt8(byte):t===5121?bin.getUint8(byte):t===5122?bin.getInt16(byte,true):t===5123?bin.getUint16(byte,true):t===5125?bin.getUint32(byte,true):bin.getFloat32(byte,true);
+ function accessor(i){const ac=json.accessors[i],bv=json.bufferViews[ac.bufferView];if(!bv||ac.sparse)throw Error('Sparse or absent buffer view not supported');const n=cc[ac.type],sz=cbytes[ac.componentType],stride=bv.byteStride||n*sz,start=(bv.byteOffset||0)+(ac.byteOffset||0),out=new Float32Array(ac.count*n);for(let j=0;j<ac.count;j++)for(let k=0;k<n;k++){let val=read(start+j*stride+k*sz,ac.componentType);if(ac.normalized){const div={5120:127,5121:255,5122:32767,5123:65535,5125:4294967295}[ac.componentType];if(div)val=Math.max(-1,val/div);}out[j*n+k]=val;}return {data:out,n,count:ac.count};}
+ const data=[];let min=Infinity,max=-Infinity,rad=0,parts=0,bounds=[Infinity,Infinity,-Infinity,-Infinity];
+ function walk(ni,parent){const nd=json.nodes[ni],m=matmul(parent,matNode(nd));if(nd.mesh!==undefined){for(const pr of json.meshes[nd.mesh].primitives){if(pr.mode!==undefined&&pr.mode!==4)continue;parts++;const pos=accessor(pr.attributes.POSITION),nor=pr.attributes.NORMAL!==undefined?accessor(pr.attributes.NORMAL):null,idx=pr.indices!==undefined?accessor(pr.indices).data:null,cc=pr.attributes.COLOR_0!==undefined?accessor(pr.attributes.COLOR_0):null,mat=json.materials?.[pr.material]?.pbrMetallicRoughness||{},co=mat.baseColorFactor||[.8,.8,.8,1],rough=mat.roughnessFactor??.56,count=idx?.length??pos.count;
+ const pp=[],np=[];
+ for(let k=0;k<pos.count;k++){let p=pApply(m,[pos.data[k*3],pos.data[k*3+1],pos.data[k*3+2]]);pp.push(p);np.push(nor?nApply(m,[nor.data[k*3],nor.data[k*3+1],nor.data[k*3+2]]):[0,1,0]);}
+ for(let k=0;k<count;k+=3){const is=[idx?idx[k]:k,idx?idx[k+1]:k+1,idx?idx[k+2]:k+2],face=norm(cross(sub(pp[is[1]],pp[is[0]]),sub(pp[is[2]],pp[is[0]])));for(const i of is){const p=pp[i],n=nor?np[i]:face,cl=[0,1,2].map(j=>Math.pow(Math.max(0,co[j]*(cc?cc.data[i*cc.n+j]:1)),1/2.2));data.push(...p,...n,...cl,rough);min=Math.min(min,p[1]);max=Math.max(max,p[1]);bounds[0]=Math.min(bounds[0],p[0]);bounds[1]=Math.min(bounds[1],p[2]);bounds[2]=Math.max(bounds[2],p[0]);bounds[3]=Math.max(bounds[3],p[2]);}}
+ }}for(const child of nd.children||[])walk(child,m);}
+ const sc=json.scenes[json.scene??0];for(const node of sc.nodes||[])walk(node,matrixIdentity());if(!data.length)throw Error('No triangles in asset');
+ // Center and size normalize to viewer; actual relative proportions and geometry remain unchanged.
+ const cx=(bounds[0]+bounds[2])/2,cz=(bounds[1]+bounds[3])/2,sz=2.75/(max-min||1);for(let i=0;i<data.length;i+=10){data[i]=(data[i]-cx)*sz;data[i+1]=(data[i+1]-min)*sz;data[i+2]=(data[i+2]-cz)*sz;rad=Math.max(rad,Math.hypot(data[i],data[i+2]));}
+ return {vertices:new Float32Array(data),parts,min:0,max:2.75,rad};
+}
+const loadModel=async(id,signal)=>{let res=await fetch('assets/mascots/'+encodeURIComponent(ASSETS[id]),{signal});if(!res.ok)throw Error('HTTP '+res.status);return decodeGlb(await res.arrayBuffer());};
+
+// Raw WebGL renderer: actual triangle positions, normals, material colors, depth buffer.
+// Static/no network, no textures, no SVG or external engine. Per-model GLB export.
+const canvas=document.querySelector('#sculpt'), stage=document.querySelector('.stage'), status=document.querySelector('#status'), picker=document.querySelector('.picker'), out=document.querySelector('#geometry'), motion=matchMedia('(prefers-reduced-motion: reduce)');
+const gl=canvas.getContext('webgl',{alpha:true,antialias:true,preserveDrawingBuffer:true});
+const cpu=!gl, ctx=cpu?canvas.getContext('2d',{alpha:true}):null; if(cpu){document.querySelector('.live').innerHTML='<i class="dot"></i>LIVE · Blender GLB / Software';stage.dataset.renderer='software';}else {stage.dataset.renderer='webgl';document.querySelector('.live').innerHTML='<i class="dot"></i>LIVE · Blender GLB / WebGL';}
+const compile=(kind,src)=>{let s=gl.createShader(kind);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;};
+function prog(v,f){let p=gl.createProgram();gl.attachShader(p,compile(gl.VERTEX_SHADER,v));gl.attachShader(p,compile(gl.FRAGMENT_SHADER,f));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));return p;}
+const shared='uniform float yaw,tilt,center,scaleY,scaleX,jump,base,aspect,zoom; vec3 camera(vec3 p){ float c=cos(tilt),s=sin(tilt); return vec3(p.x,c*p.y-s*p.z,s*p.y+c*p.z); } vec3 rotateY(vec3 p){float c=cos(yaw),s=sin(yaw);return vec3(c*p.x+s*p.z,p.y,-s*p.x+c*p.z);} vec4 project(vec3 p){p.y-=center;vec3 q=camera(p);return vec4(q.x*zoom/aspect,q.y*zoom,-q.z*.12,1.0);}';
+const meshProgram=gl?prog('precision highp float; attribute vec3 pos,nor,color; attribute float rough; varying vec3 N,C,P; varying float R,H; '+shared+' void main(){vec3 p=pos;p.y=(p.y-base)*scaleY+base+jump;p.xz*=scaleX;p=rotateY(p);N=normalize(camera(rotateY(nor/vec3(scaleX,scaleY,scaleX))));C=color;R=rough;H=pos.y-base;P=camera(p);gl_Position=project(p);}', 'precision mediump float; varying vec3 N,C,P; varying float R,H; void main(){vec3 n=normalize(N);vec3 l=normalize(vec3(-.48,.72,.60));vec3 fill=normalize(vec3(.8,.22,.56));float d=max(dot(n,l),0.);float f=max(dot(n,fill),0.);float top=max(n.y,0.);float rim=pow(1.-max(n.z,0.),2.)*.13;float h=pow(max(dot(n,normalize(l+vec3(0.,0.,1.))),0.),mix(58.,18.,R));vec3 linear=pow(C,vec3(2.2));vec3 lit=linear*(vec3(.48,.45,.43)+vec3(.74,.70,.62)*d+vec3(.24,.26,.30)*f+vec3(.10)*top+vec3(.12)*rim);lit*=mix(.78,1.,smoothstep(0.,.65,H));lit+=vec3(.93,.91,.85)*h*(.18+.24*(1.-R));vec3 outc=pow(max(lit,vec3(0.)),vec3(1./2.2));gl_FragColor=vec4(clamp(outc,0.,1.),1.);}'):null;
+const shadowProgram=gl?prog('precision highp float;attribute vec2 pos;varying vec2 uv; uniform float radius;'+shared+' void main(){uv=pos;vec3 q=vec3(pos.x*radius,base-.01,pos.y*radius*.63);gl_Position=project(q);}', 'precision mediump float; varying vec2 uv;uniform float alpha;void main(){float d=dot(uv,uv);gl_FragColor=vec4(.33,.19,.15,alpha*exp(-4.7*d)*(1.-smoothstep(.70,1.,d)));}'):null;
+let meshBuffer=gl?gl.createBuffer():null,shadowBuffer=gl?gl.createBuffer():null;
+if(gl){gl.bindBuffer(gl.ARRAY_BUFFER,shadowBuffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,1,1,-1,-1,1,1,-1,1]),gl.STATIC_DRAW);}
+let chosen,model,yaw=.27,tilt=.13,jumpStart=-1,pending=0,jumpCount=0,auto=false,dirty=true,last=performance.now(),height=0,shadowRadius=1.12,drag=null,animFrame=0,zoomFactor=1,loadController=null;
+const attrs={pos:[3,0],nor:[3,12],color:[3,24],rough:[1,36]};
+function uni(p,name,val){const loc=gl.getUniformLocation(p,name);if(loc)gl.uniform1f(loc,val);}
+function common(p,j,sx,sy){const a=canvas.width/canvas.height;const viewH=Math.max(height+1.26,(model.rad*2+.68)/a);for(const [k,v] of Object.entries({yaw,tilt,center:(model.min+model.max)/2+.19,scaleY:sy,scaleX:sx,jump:j,base:model.min,aspect:a,zoom:2/viewH*zoomFactor}))uni(p,k,v);}
+function updateSize(){const b=canvas.getBoundingClientRect(),d=cpu?Math.min(2,(drag||jumpStart>=0||auto?440:760)/Math.max(b.width,b.height)):Math.min(devicePixelRatio||1,2);const w=Math.max(1,Math.round(b.width*d)),h=Math.max(1,Math.round(b.height*d));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;dirty=true;}}
+
+// CPU fallback uses the same volumetric mesh and a per-pixel depth buffer, with
+// barycentric interpolation of normals/colors. This is not a sprite or SVG.
+let lastCPU=0;
+function software(jump,sx,sy){
+ const w=canvas.width,h=canvas.height,a=w/h,viewH=Math.max(height+1.26,(model.rad*2+.68)/a),k=h/viewH,center=(model.min+model.max)/2+.19,
+ cy=Math.cos(yaw),ss=Math.sin(yaw),ct=Math.cos(tilt),st=Math.sin(tilt),v=model.vertices,nn=v.length/10;
+ const projected=new Float32Array(nn*6),depth=new Float32Array(w*h);depth.fill(-Infinity);const img=ctx.createImageData(w,h),pixels=img.data;
+ const light=norm([-.48,.72,.60]),fill=norm([.8,.22,.56]),half=norm(add(light,[0,0,1]));
+ for(let i=0,o=0,q=0;i<nn;i++,o+=10,q+=6){
+  const px=v[o]*sx,py=(v[o+1]-model.min)*sy+model.min+jump-center,pz=v[o+2]*sx,rx=cy*px+ss*pz,rz=-ss*px+cy*pz;
+  projected[q]=w*.5+rx*k;projected[q+1]=h*.5-(ct*py-st*rz)*k;projected[q+2]=st*py+ct*rz;
+  let nx=v[o+3]/sx,ny=v[o+4]/sy,nz=v[o+5]/sx,nxx=cy*nx+ss*nz,nzz=-ss*nx+cy*nz,nyy=ct*ny-st*nzz,nzzz=st*ny+ct*nzz,L=Math.hypot(nxx,nyy,nzzz)||1;nxx/=L;nyy/=L;nzzz/=L;
+  const d=Math.max(0,nxx*light[0]+nyy*light[1]+nzzz*light[2]),f=Math.max(0,nxx*fill[0]+nyy*fill[1]+nzzz*fill[2]),top=Math.max(nyy,0),rim=(1-Math.max(nzzz,0))**2*.13,rough=v[o+9],spec=Math.pow(Math.max(0,nxx*half[0]+nyy*half[1]+nzzz*half[2]),58-40*rough)*(.18+.24*(1-rough)),ao=.78+.22*Math.min(1,Math.max(0,(v[o+1]-model.min)/.65));
+  for(let c=0;c<3;c++){const intensity=([.48,.45,.43][c]+[.74,.70,.62][c]*d+[.24,.26,.30][c]*f+.10*top+.12*rim)*ao;projected[q+3+c]=Math.min(255,Math.pow(Math.pow(v[o+6+c],2.2)*intensity+[.93,.91,.85][c]*spec,1/2.2)*255);}
+ }
+ for(let i=0;i<projected.length;i+=18){
+  const ax=projected[i],ay=projected[i+1],az=projected[i+2],bx=projected[i+6],by=projected[i+7],bz=projected[i+8],cx=projected[i+12],cyy=projected[i+13],cz=projected[i+14];
+  const den=(by-cyy)*(ax-cx)+(cx-bx)*(ay-cyy);if(Math.abs(den)<.005)continue;
+  const x0=Math.max(0,Math.floor(Math.min(ax,bx,cx))),x1=Math.min(w-1,Math.ceil(Math.max(ax,bx,cx))),y0=Math.max(0,Math.floor(Math.min(ay,by,cyy))),y1=Math.min(h-1,Math.ceil(Math.max(ay,by,cyy)));
+  const inv=1/den;
+  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
+   const U=((by-cyy)*(x+.5-cx)+(cx-bx)*(y+.5-cyy))*inv,W=((cyy-ay)*(x+.5-cx)+(ax-cx)*(y+.5-cyy))*inv,T=1-U-W;if(U<0||W<0||T<0)continue;let z=U*az+W*bz+T*cz,idx=y*w+x;if(z<=depth[idx])continue;depth[idx]=z;const pi=idx*4;
+   pixels[pi]=U*projected[i+3]+W*projected[i+9]+T*projected[i+15];pixels[pi+1]=U*projected[i+4]+W*projected[i+10]+T*projected[i+16];pixels[pi+2]=U*projected[i+5]+W*projected[i+11]+T*projected[i+17];pixels[pi+3]=255;
+  }
+ }
+ ctx.clearRect(0,0,w,h);ctx.putImageData(img,0,0);ctx.save();ctx.globalCompositeOperation='destination-over';let by=h*.5-ct*(model.min-center)*k,rad=shadowRadius*k*(1+.34*jump);ctx.translate(w*.5,by);ctx.scale(1,Math.max(.16,Math.sin(tilt)*.9+.13));let g=ctx.createRadialGradient(0,0,0,0,0,rad);g.addColorStop(0,'rgba(93,52,35,'+(.36*(1-.7*jump))+')');g.addColorStop(.5,'rgba(93,52,35,.12)');g.addColorStop(1,'rgba(93,52,35,0)');ctx.fillStyle=g;ctx.fillRect(-rad,-rad,rad*2,rad*2);ctx.restore();
+}
+
+function render(t){
+ if(!model||document.hidden){animFrame=0;return;}
+ animFrame=requestAnimationFrame(render);
+ let dt=Math.min(.045,(t-last)/1000);last=t;updateSize();
+ if(auto&&!motion.matches&&!drag){yaw+=dt*.60;dirty=true;}
+ let j=0,sx=1,sy=1;
+ if(jumpStart>=0){const elapsed=t-jumpStart,part=elapsed/660;
+  if(part>=1){jumpStart=-1;dirty=true;if(pending){pending--;jumpStart=t;onJump();}}
+  else{const interp=(a,b,v)=>a+(b-a)*v;const frames=[[0,0,1,1],[.12,0,1.10,.88],[.44,.44,.94,1.065],[.69,.27,.98,1.02],[.87,0,1.09,.89],[1,0,1,1]];let k=frames.findIndex(f=>f[0]>=part);k=Math.max(1,k);const a=frames[k-1],b=frames[k],f=(part-a[0])/(b[0]-a[0]),e=f*f*(3-2*f);j=interp(a[1],b[1],e);sx=interp(a[2],b[2],e);sy=interp(a[3],b[3],e);dirty=true;}
+ }else if(!cpu&&!motion.matches){sy=1+Math.sin(t*.0021)*.009;sx=1-Math.sin(t*.0021)*.004;dirty=true;}
+ if(!dirty)return;if(cpu&&t-lastCPU<32)return;dirty=false;
+ if(cpu){lastCPU=t;software(j,sx,sy);stage.dataset.angle=String(Math.round(((yaw*180/PI)%360+360)%360));stage.dataset.jumps=String(jumpCount);stage.dataset.height=j.toFixed(3);return;}
+ gl.viewport(0,0,canvas.width,canvas.height);gl.clearColor(0,0,0,0);gl.clearDepth(1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ gl.disable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+ gl.useProgram(shadowProgram);gl.bindBuffer(gl.ARRAY_BUFFER,shadowBuffer);let loc=gl.getAttribLocation(shadowProgram,'pos');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,8,0);common(shadowProgram,0,1,1);uni(shadowProgram,'radius',shadowRadius*(1+j*.34));uni(shadowProgram,'alpha',.42*(1-j*.8));gl.drawArrays(gl.TRIANGLES,0,6);gl.disableVertexAttribArray(loc);
+ gl.disable(gl.BLEND);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.useProgram(meshProgram);gl.bindBuffer(gl.ARRAY_BUFFER,meshBuffer);
+ for(const [n,[sz,off]] of Object.entries(attrs)){let a=gl.getAttribLocation(meshProgram,n);gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,sz,gl.FLOAT,false,40,off);}
+ common(meshProgram,j,sx,sy);gl.drawArrays(gl.TRIANGLES,0,model.vertices.length/10);
+ for(const n of Object.keys(attrs))gl.disableVertexAttribArray(gl.getAttribLocation(meshProgram,n));
+ stage.dataset.angle=String(Math.round(((yaw*180/PI)%360+360)%360));stage.dataset.jumps=String(jumpCount);stage.dataset.height=j.toFixed(3);
+}
+function onJump(){jumpCount++;const phrases=['¡Muy bien!','¡Tú puedes!','¡Vamos!'];status.textContent=phrases[(jumpCount-1)%3]+' · 第 '+jumpCount+' 次弹跳';stage.dataset.jumps=String(jumpCount);}
+function hop(){if(!model)return;if(motion.matches){onJump();status.textContent+=' · 已减少动态';return;}if(jumpStart>=0){pending=Math.min(2,pending+1);return;}jumpStart=performance.now();onJump();dirty=true;}
+const CATALOG_I18N={
+ toro:{en:['Red-collared calf','Cow','Brave','Cream brown, red-gold scarf, curved horns and brown spots'],es:['Ternero de collar rojo','Vaca','Valiente','Crema y marrón, pañuelo rojo y dorado, cuernos curvos y manchas']},
+ toro2:{en:['Cloud cow','Cow','Gentle','White cow, lilac-grey spots, blue bow and gold bell'],es:['Vaca nube','Vaca','Serena','Vaca blanca, manchas gris lila, lazo azul y campana dorada']},
+ toro3:{en:['Amber mountain bull','Cow','Steady','Warm brown coat, broad horns and blue-grey collar'],es:['Toro de montaña ámbar','Vaca','Firme','Pelaje marrón cálido, cuernos anchos y collar azul gris']},
+ loro:{en:['Teal parrot','Parrot','Conversation','Teal feathers, ivory face, red crest, gold beak and red Ñ badge'],es:['Loro turquesa','Loro','Conversación','Plumas turquesa, cara marfil, cresta roja, pico dorado y emblema Ñ']},
+ loro2:{en:['Scarlet macaw','Parrot','Warmth','Coral, gold and blue wings, ivory-black beak and blue badge'],es:['Guacamayo escarlata','Loro','Entusiasmo','Alas coral, oro y azul, pico marfil y negro, emblema azul']},
+ loro3:{en:['Lemon cockatiel','Parrot','Curious','Pale crest, grey-white wings, orange cheeks and olive badge'],es:['Cacatúa limón','Loro','Curiosidad','Cresta clara, alas gris y blanco, mejillas naranjas y emblema oliva']},
+ gaviota:{en:['Breeze gull','Gull','Free','White feathers, grey wings, long gold beak and pale blue scarf'],es:['Gaviota de brisa','Gaviota','Libre','Plumas blancas, alas grises, pico dorado largo y pañuelo azul claro']},
+ gaviota2:{en:['Harbor sailor','Gull','Quick','Navy sailor cap, gold badge and navy scarf'],es:['Marinera del puerto','Gaviota','Ágil','Gorro marinero azul marino, insignia dorada y pañuelo azul marino']},
+ gaviota3:{en:['Wings open','Gull','Bold','Spread grey wings, dark tips and coral scarf'],es:['Alas abiertas','Gaviota','Valiente','Alas grises extendidas, puntas oscuras y pañuelo coral']},
+ gato:{en:['Reader cat','Cat','Focused','Lilac cat, pink ears, pale eye rings and a purple book'],es:['Gata lectora','Gata','Concentrada','Gata lila, orejas rosas, contorno claro y libro morado']},
+ conejo:{en:['Leaping rabbit','Rabbit','Lively','Cream rabbit, blue scarf, long pink ears and yellow pencil'],es:['Conejo saltarín','Conejo','Vital','Conejo crema, pañuelo azul, orejas largas rosas y lápiz amarillo']},
+ llama:{en:['Travel llama','Llama','Curious','Cream wool, long ears and red-gold saddle blanket with tassels'],es:['Llama viajera','Llama','Exploradora','Lana crema, orejas largas y manta roja y dorada con flecos']}
+};
+const VIEW_TEXT={
+ zh:{tag:'Blender 4.3 · 原生精修',kicker:'西班牙语学习伙伴 · 3D',collectionLabel:'三维角色图集',titleA:'遇见你的',titleB:'西语伙伴',intro:'十二款真实 Blender 模型。可旋转查看；选择后才加载对应 GLB。',live:'真实模型 · WebGL 3D',stageHint:'拖动或方向键旋转 · + / − 缩放',front:'正面',side:'侧面',back:'背面',zoomOut:'缩小',zoomIn:'放大',auto:'自动旋转',reset:'重置视角',load:'加载此款 3D 模型',retry:'重试加载模型',waiting:'等待加载模型。静帧会先显示。',loading:'正在读取此款 GLB…',failed:'模型加载失败。可继续查看静帧或重试。',rotating:'拖动或方向键旋转 · + / − 缩放',reduced:'已开启减少动效；仍可手动拖动。',allModels:'全部伙伴',modelCount:'12 款 · 6 类动物',download:'下载当前 Blender 模型 · GLB',renderLabel:'BLENDER · 实际渲染参考',renderHelp:'点击打开高清原尺寸图 · 实时视窗与离线光照不同',disclaimer:'选择后只读取一个真实 GLB；未点击时只显示原始渲染静帧。',footer:'Ánimo · 西班牙语学习平台 / 真实 3D 模型候选',studio:'· 工作室',language:'选择语言',pickMascot:'选择吉祥物',components:'个立体部件',triangles:'个三角面',badgeBrand:'品牌总推荐',badgeVoice:'口语主形象推荐',badgeTravel:'旅行情景推荐',badgeShape:'造型候选'},
+ en:{tag:'Blender 4.3 · Original sculpt',kicker:'YOUR SPANISH COMPANION',collectionLabel:'3D CHARACTER COLLECTION',titleA:'Meet your',titleB:'Spanish companions',intro:'Twelve original Blender models. Rotate to inspect; a GLB loads only after selection.',live:'Real model · WebGL 3D',stageHint:'Drag or use arrow keys · + / − to zoom',front:'Front',side:'Side',back:'Back',zoomOut:'Zoom out',zoomIn:'Zoom in',auto:'Auto-rotate',reset:'Reset view',load:'Load this 3D model',retry:'Retry model load',waiting:'Model is not loaded. The still image stays visible.',loading:'Loading this GLB…',failed:'Model could not load. View the still or retry.',rotating:'Drag or use arrow keys · + / − to zoom',reduced:'Reduced motion is on; manual rotation is available.',allModels:'The collection',modelCount:'12 models · 6 animal groups',download:'Download current Blender model · GLB',renderLabel:'BLENDER · Original render',renderHelp:'Open the full-size render · realtime and offline lighting differ',disclaimer:'Only one original GLB loads after selection; the render is shown before that.',footer:'Ánimo · Spanish learning platform / Original 3D model candidate',studio:'· Studio',language:'Choose language',pickMascot:'Choose a mascot',components:'parts',triangles:'triangles',badgeBrand:'Brand lead',badgeVoice:'Voice companion',badgeTravel:'Travel scenario',badgeShape:'Model study'},
+ es:{tag:'Blender 4.3 · Escultura original',kicker:'TU COMPAÑERO DE ESPAÑOL',collectionLabel:'COLECCIÓN DE PERSONAJES 3D',titleA:'Conoce a tu',titleB:'compañero de español',intro:'Doce modelos originales de Blender. Gira para verlos; el GLB se carga solo al elegirlo.',live:'Modelo real · WebGL 3D',stageHint:'Arrastra o usa las flechas · + / − para ampliar',front:'Frontal',side:'Lateral',back:'Trasera',zoomOut:'Alejar',zoomIn:'Acercar',auto:'Giro automático',reset:'Restablecer vista',load:'Cargar este modelo 3D',retry:'Reintentar carga',waiting:'El modelo no está cargado. Se muestra la imagen fija.',loading:'Cargando este GLB…',failed:'No se pudo cargar. Puedes ver la imagen fija o reintentar.',rotating:'Arrastra o usa las flechas · + / − para ampliar',reduced:'El movimiento reducido está activo; puedes girar manualmente.',allModels:'La colección',modelCount:'12 modelos · 6 grupos de animales',download:'Descargar modelo Blender actual · GLB',renderLabel:'BLENDER · Render original',renderHelp:'Abrir el render completo · la luz en tiempo real es distinta',disclaimer:'Al elegirlo se carga un solo GLB original; antes solo se muestra el render.',footer:'Ánimo · Plataforma de aprendizaje de español / Candidatura de modelos 3D originales',studio:'· Estudio',language:'Elegir idioma',pickMascot:'Elegir mascota',components:'piezas',triangles:'triángulos',badgeBrand:'Modelo principal',badgeVoice:'Compañero de conversación',badgeTravel:'Escena de viaje',badgeShape:'Estudio de forma'}
+};
+let viewLang='zh',loadNonce=0;
+const RENDER_ASSETS={toro:'mascot-tomas-studio.jpg',toro2:'mascot-nube-studio.jpg',toro3:'mascot-bruno-studio.jpg',loro:'mascot-paco-studio.jpg',loro2:'mascot-sol-studio.jpg',loro3:'mascot-milo-studio.jpg',gaviota:'mascot-brisa-studio.jpg',gaviota2:'mascot-mar-studio.jpg',gaviota3:'mascot-nerea-studio.jpg',gato:'mascot-luna-studio.jpg',conejo:'mascot-pipo-studio.jpg',llama:'mascot-lola-studio.jpg'};
+const t=k=>(VIEW_TEXT[viewLang]&&VIEW_TEXT[viewLang][k])||VIEW_TEXT.zh[k]||k;
+function localized(c){if(viewLang==='zh')return{label:c.label,group:c.group,person:c.person,note:c.note};const q=CATALOG_I18N[c.id][viewLang];return{label:q[0],group:q[1],person:q[2],note:q[3]};}
+function badgeKey(c){return c.id==='toro'?'badgeBrand':c.id==='loro'?'badgeVoice':c.id==='gaviota3'?'badgeTravel':'badgeShape';}
+function renderPicker(){picker.replaceChildren();for(const c of CATALOG){const q=localized(c),b=document.createElement('button');b.dataset.id=c.id;b.type='button';b.setAttribute('aria-pressed',String(chosen&&chosen.id===c.id));b.setAttribute('aria-label',c.name+' · '+q.label);b.innerHTML='<span class="chip" style="--chip:'+c.color+'">'+q.group+'</span><span><b>'+c.name+'</b><small>'+q.label+'</small></span>';b.addEventListener('click',()=>select(c.id));picker.append(b);}}
+function setViewerLang(lang){
+ viewLang=['zh','es','en'].includes(lang)?lang:'zh';document.documentElement.lang=viewLang==='zh'?'zh-CN':viewLang;
+ document.title=viewLang==='zh'?'Ánimo · Blender 3D 展项':viewLang==='es'?'Ánimo · Muestra 3D Blender':'Ánimo · Blender 3D showcase';const meta=document.querySelector('meta[name=description]');if(meta)meta.content=t('intro');document.querySelector('#collection-label').textContent=t('collectionLabel');
+ document.querySelectorAll('[data-vkey]').forEach(el=>{const key=el.dataset.vkey;if(t(key))el.textContent=t(key)});
+ document.querySelectorAll('[data-v-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.vLang===viewLang)));
+ document.querySelector('.viewer-lang').setAttribute('aria-label',t('language'));
+ document.querySelector('.picker').setAttribute('aria-label',t('pickMascot'));
+ document.querySelector('#sculpt').setAttribute('aria-label',viewLang==='zh'?'真实 3D 吉祥物模型，可拖动或使用方向键旋转；加减键缩放':viewLang==='es'?'Modelo 3D real; gira con el ratón o las flechas y amplía con + / −':'Original 3D mascot model; drag or use arrow keys to rotate, + / − to zoom');
+ document.querySelector('#auto').textContent=t('auto');document.querySelector('#download').textContent=t('download');document.querySelector('#studio-label').textContent=t('studio');
+ if(chosen){const q=localized(chosen);document.querySelector('#name').textContent=chosen.name;document.querySelector('#sub').textContent=q.label+' · '+q.person;document.querySelector('#note').textContent=q.note;document.querySelector('#greet').textContent=chosen.greet;document.querySelector('#badge').textContent=t(badgeKey(chosen));document.querySelector('#swatch').style.background=chosen.color;
+  const hero=document.querySelector('#hero'),poster=document.querySelector('#stage-poster');hero.alt=viewLang==='zh'?chosen.name+' · Blender 离线实渲':viewLang==='es'?chosen.name+' · render original de Blender':chosen.name+' · original Blender render';poster.alt=viewLang==='zh'?chosen.name+' · Blender 渲染静帧':viewLang==='es'?chosen.name+' · render fijo de Blender':chosen.name+' · Blender still render';document.querySelector('#heroLink').title=viewLang==='zh'?'打开高清原尺寸渲染图':viewLang==='es'?'Abrir el render original a tamaño completo':'Open the original full-size render';
+ }
+ document.querySelector('#load-model').textContent=stage.dataset.model==='error'?t('retry'):t('load');
+ if(model)document.querySelector('#geometry').textContent=model.parts+' '+t('components')+' · '+Math.round(model.vertices.length/30).toLocaleString()+' '+t('triangles');
+ document.querySelector('#status').textContent=stage.dataset.model==='loading'?t('loading'):stage.dataset.model==='error'?t('failed'):model?t('rotating'):t('waiting');
+ renderPicker();
+}
+async function select(id){
+ chosen=CATALOG.find(c=>c.id===id)||CATALOG[0];
+ if(loadController)loadController.abort();
+ const ctl=new AbortController();loadController=ctl;const nonce=++loadNonce;
+ model=null;stage.dataset.model='loading';document.querySelector('#stage-poster').hidden=false;document.querySelector('#load-model').hidden=true;document.querySelector('#status').textContent=t('loading');document.querySelector('#download').disabled=true;document.querySelector('#geometry').textContent='';
+ const hero=document.querySelector('#hero');hero.src='assets/'+RENDER_ASSETS[chosen.id];document.querySelector('#heroLink').href=hero.src;renderPicker();location.hash=chosen.id;
+ try{const result=await loadModel(chosen.id,ctl.signal);if(nonce!==loadNonce)return;model=result;loadController=null;document.querySelector('#download').disabled=false;}
+ catch(e){if(nonce===loadNonce){stage.dataset.model='error';document.querySelector('#status').textContent=t('failed');document.querySelector('#load-model').textContent=t('retry');document.querySelector('#load-model').hidden=false;}return;}
+ height=model.max-model.min;shadowRadius=Math.min(1.45,Math.max(.85,model.rad*.94));
+ if(gl){gl.bindBuffer(gl.ARRAY_BUFFER,meshBuffer);gl.bufferData(gl.ARRAY_BUFFER,model.vertices,gl.STATIC_DRAW);}
+ jumpStart=-1;pending=0;jumpCount=0;dirty=true;yaw=.27;tilt=.13;zoomFactor=1;
+ const q=localized(chosen);document.querySelector('#name').textContent=chosen.name;document.querySelector('#sub').textContent=q.label+' · '+q.person;document.querySelector('#greet').textContent=chosen.greet;document.querySelector('#note').textContent=q.note;document.querySelector('#badge').textContent=t(badgeKey(chosen));document.querySelector('#swatch').style.background=chosen.color;
+ document.querySelector('#geometry').textContent=model.parts+' '+t('components')+' · '+Math.round(model.vertices.length/30).toLocaleString()+' '+t('triangles');document.querySelector('#status').textContent=t('rotating');
+ document.querySelector('#stage-poster').hidden=true;stage.dataset.model=chosen.id;document.querySelector('#load-model').hidden=true;
+ renderPicker();if(!animFrame&&!document.hidden)animFrame=requestAnimationFrame(render);
+}
+function prepare(id){chosen=CATALOG.find(c=>c.id===id)||CATALOG[0];const hero=document.querySelector('#hero'),poster=document.querySelector('#stage-poster');hero.src='assets/'+RENDER_ASSETS[chosen.id];document.querySelector('#heroLink').href=hero.src;poster.src=hero.src;stage.dataset.model='';model=null;document.querySelector('#geometry').textContent='';document.querySelector('#status').textContent=t('waiting');document.querySelector('#stage-poster').hidden=false;document.querySelector('#load-model').hidden=false;document.querySelector('#download').disabled=true;setViewerLang(viewLang);}
+function setZoom(x){zoomFactor=Math.max(.68,Math.min(1.8,x));dirty=true;}
+renderPicker();
+canvas.addEventListener('pointerdown',e=>{if(e.button!==0)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,ox:e.clientX,oy:e.clientY,moved:false};canvas.setPointerCapture(e.pointerId);canvas.classList.add('grabbing');auto=false;document.querySelector('#auto').setAttribute('aria-pressed','false');});
+canvas.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;let dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(e.clientX-drag.ox,e.clientY-drag.oy)>5)drag.moved=true;if(drag.moved){yaw+=dx*.012;tilt=Math.max(-.28,Math.min(.50,tilt+dy*.006));dirty=true;}drag.x=e.clientX;drag.y=e.clientY;});
+function finish(e,normal){if(!drag||drag.id!==e.pointerId)return;drag=null;canvas.classList.remove('grabbing');}
+canvas.addEventListener('pointerup',e=>finish(e,true));canvas.addEventListener('pointercancel',e=>finish(e,false));canvas.addEventListener('lostpointercapture',e=>finish(e,false));
+canvas.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();if(e.key==='ArrowLeft')yaw-=.20;if(e.key==='ArrowRight')yaw+=.20;if(e.key==='ArrowUp')tilt=Math.min(.5,tilt+.07);if(e.key==='ArrowDown')tilt=Math.max(-.28,tilt-.07);dirty=true;}else if(e.key==='+'||e.key==='='){e.preventDefault();setZoom(zoomFactor*1.12);}else if(e.key==='-'){e.preventDefault();setZoom(zoomFactor/1.12);}});
+document.querySelector('#load-model').onclick=()=>select(chosen.id);document.querySelectorAll('[data-angle]').forEach(b=>{b.onclick=()=>{yaw=Number(b.dataset.angle)*PI/180;tilt=.13;dirty=true;};});document.querySelector('#zoom-in').onclick=()=>setZoom(zoomFactor*1.12);document.querySelector('#zoom-out').onclick=()=>setZoom(zoomFactor/1.12);document.querySelector('#reset-view').onclick=()=>{yaw=.27;tilt=.13;setZoom(1);auto=false;document.querySelector('#auto').setAttribute('aria-pressed','false');};
+document.querySelector('#auto').onclick=e=>{if(motion.matches){status.textContent=t('reduced');return;}auto=!auto;e.currentTarget.setAttribute('aria-pressed',String(auto));dirty=true;};
+motion.addEventListener?.('change',()=>{auto=false;jumpStart=-1;pending=0;dirty=true;document.querySelector('#auto').setAttribute('aria-pressed','false');});
+document.querySelector('#download').onclick=()=>{if(!model)return;const a=document.createElement('a');a.href='assets/mascots/'+encodeURIComponent(ASSETS[chosen.id]);a.download='Animo-'+ASSETS[chosen.id];a.click();};
+canvas.addEventListener('wheel',e=>{e.preventDefault();setZoom(zoomFactor*Math.exp(-e.deltaY*.001));},{passive:false});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(animFrame)cancelAnimationFrame(animFrame);animFrame=0;}else if(model&&!animFrame)animFrame=requestAnimationFrame(render);});
+viewLang=(()=>{try{return localStorage.getItem('portfolio.lang')||'zh'}catch(_){return 'zh'}})();if(!['zh','es','en'].includes(viewLang))viewLang='zh';chosen=CATALOG.find(c=>c.id===location.hash.slice(1))||CATALOG[0];setViewerLang(viewLang);prepare(chosen.id);
+document.querySelectorAll('[data-v-lang]').forEach(b=>b.addEventListener('click',()=>{setViewerLang(b.dataset.vLang);try{localStorage.setItem('portfolio.lang',viewLang)}catch(_){}}));
+</script></body></html>
