@@ -1506,6 +1506,29 @@ h2,h3{text-wrap:balance}
 .r7-video-frame video{box-sizing:border-box;max-width:100%;min-width:0}
 .sheet video{max-width:100%}
 </style>
+
+<style id="r830-fix">
+/* R8.30 圆点条窄屏溢出（站长点名修 R8.29 登记项）：
+   真因——.switch5 行对非 phone 轮播是 flex-wrap:nowrap，.r8-dots 又 flex:none、圆点定宽，
+   颗数多的图册整行超宽：360 下 #yiqiao 8 颗右缘 383.4（scrollW 383）、390 下 #animo
+   12 颗右缘 441.0——历批所称「#animo 441 既有基线」实为这条 12 颗圆点条：实测隐藏
+   #animo 全部 .r8-dots 后 scrollW 441→390、360 下 381→360；五步条元素都在
+   .r7-assembly-path 自带横滚容器内，不撑文档宽，与圆点条无关。
+   修法（v2）：圆点与计数保持原尺寸不压缩；≤820px 时 .switch5 恢复换行，塞不下时圆点条
+   整条换到下一行独占整行宽（12 颗 265px 在 360 档内容宽内绰绰有余）；≤400px 间距收 5px。
+   宽屏布局与尺寸一律不动。（v1 曾试圆点弹性收缩，因开关行在 460px 窄列里天生接近塞满、
+   圆点成了整行减震器被压至 4px，废弃。） */
+.r8-dots{max-width:100%}
+.ws-dots{flex-wrap:wrap;max-width:100%}
+.yq-dots{max-width:100%}
+@media(max-width:820px){
+ .reel5:not(.phone-reel) .switch5{flex-wrap:wrap}
+}
+@media(max-width:400px){
+ .r8-dots{gap:5px}
+ .switch5 .r8-dots{gap:5px}
+}
+</style>
 </head>
 <body>
 <div class="r8-progress" aria-hidden="true"><i></i></div><div class="r8-rail" aria-hidden="true"></div><div class="r8-intro" id="r8-intro" role="presentation"><div class="r8-intro-in"><span class="r8-intro-k">PORTFOLIO · 2026</span><strong data-r8i18n="introTitle">语言 × AI</strong><span class="r8-intro-skip" data-r8i18n="introSkip">点击任意处跳过</span></div></div><a class="skip-link" href="#main" data-i18n="k0">跳至正文</a>
@@ -1911,7 +1934,7 @@ h2,h3{text-wrap:balance}
   <p data-r8i18n="cr5">测试、验收与迭代 · 本人</p>
   <p data-r8i18n="cr6">素材按来源逐张标注 · 未存档不以生成图替代</p>
   <p class="r8-credits-sign"><span class="r89-sign-main" data-r8i18n="cr7">语言 × AI · 作品选集</span><span class="r89-sign-sub" data-r8i18n="cr7b">沈 Serena · 2026</span></p>
-  <p class="r8-version">版本 R8.29 · Version R8.29</p>
+  <p class="r8-version">版本 R8.30 · Version R8.30</p>
 </section>
 </main>
 <script id="portfolio-i18n">
