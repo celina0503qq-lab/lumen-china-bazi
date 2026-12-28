@@ -1305,6 +1305,14 @@ h2,h3{text-wrap:balance}
 .r821-posters .stage5 figcaption{justify-content:center;text-align:center}
 @media(max-width:820px){.r821-posters .reel5:not(.portrait5) .stage5 figure img{height:auto!important}}
 </style>
+<style id="r822-fix">
+/* R8.22 海报图册去灰垫（站长 21:57 两令：「左右不要灰色空太多」「不喜欢垫底太多灰色」）：
+   舞台底色改透明、与页面纸色基底融为一体，灰垫不再成块；
+   横屏（≥821px）图册宽度按图高×1184/2096 收拢到贴合海报本身并居中，图高与图注、巡航机制不动；
+   竖屏本来贴合，只同步底色、几何不改 */
+.r821-posters .stage5{background:transparent}
+@media(min-width:821px){.r821-posters .reel5{width:calc(min(640px,78vh)*1184/2096);max-width:100%;margin-inline:auto}}
+</style>
 <style id="r818-fix">
 /* R8.18 译桥双框封面文字层：按线上站现行封面叠加复刻（字标/标语/导航/按钮常驻，地名随帧） */
 .yq-stack{container-type:inline-size}
