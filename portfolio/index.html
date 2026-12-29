@@ -1617,6 +1617,36 @@ h2,h3{text-wrap:balance}
 #cover .portrait5 .stage5 figure img{transform:scale(.735) translateY(2px)!important;transform-origin:50% 100%}
 </style>
 <noscript><style>.r834-cover-portrait.r837-pre{opacity:1;translate:none}</style></noscript>
+<style id="r839-fix">
+/* ============ R8.39 轮播 Morph＋章节 Push＋三处贴纸（2026-12-29 站长点选并批） ============
+   ① 轮播帧间 Morph（读片线供数定版）：.reel5 家族（皮肤/海报/封面吉祥物/情景区等
+      等尺寸帧图册）切帧走共享元素补间——主实现 View Transitions（舞台同名标记
+      r839morph，全页同一时刻只许一个，脚本侧全局串行），360ms cubic-bezier(.2,0,0,1)；
+      过渡期间关掉帧自身的 opacity 过渡（.r839-vt）防双重淡化；不支持 VT 的浏览器
+      退化为新帧 scale/translate 独立属性补间（r839-script 内 WAAPI）；reduced-motion
+      直接换帧。板材分片帘幕是独立招牌，不在本层范围。
+   ② 章节 Push：WAAPI 实现（r839-script），无静态样式。
+   ③ 三处贴纸：章节标题贴纸（JS 按章注入 .r839-sticker，复用 #r835-sticker-outline
+      真轮廓白描边＋暖调柔影，与封面同款工艺）；报告节岛卡贴纸 .r839-island-sticker；
+      译桥白素贞 .r839-bai（抠图分层压 Hero，白描边＋落影，口径＝项目 AI 定妆视觉）。
+   回退点：删本样式层＋#r839-script、白素贞 div 与 yqBaiNote 注记、页脚回 R8.38、
+   四处重同步即整批回退（新增 5 张抠图素材可留仓不引用）。 */
+::view-transition-group(r839morph){animation-duration:.36s;animation-timing-function:cubic-bezier(.2,0,0,1)}
+::view-transition-old(r839morph),::view-transition-new(r839morph){animation-duration:.36s;animation-timing-function:cubic-bezier(.2,0,0,1)}
+.reel5.r839-vt .stage5>figure{transition:none!important}
+.r839-has-sticker{position:relative}
+.title-logo-row .r839-sticker{top:-16px}
+.r839-sticker{position:absolute;left:-12px;top:-25px;height:58px;width:auto;z-index:4;pointer-events:none;transform:rotate(-8deg);filter:url(#r839-sticker-outline) drop-shadow(0 8px 12px rgba(101,67,33,.22))}
+@media(max-width:820px){.r839-sticker{height:44px;left:-6px;top:-19px}}
+#animo .r825-island{position:relative}
+.r839-island-sticker{position:absolute;top:-30px;right:-18px;height:62px;width:auto;z-index:3;pointer-events:none;transform:rotate(7deg);filter:url(#r839-sticker-outline) drop-shadow(0 8px 12px rgba(101,67,33,.22))}
+@media(max-width:820px){.r839-island-sticker{height:54px;right:-8px;top:-24px}}
+#yiqiao .mac-figure{position:relative}
+.r839-bai{position:absolute;right:-8px;bottom:40px;height:clamp(150px,20vw,272px);z-index:5;pointer-events:none}
+.r839-bai img{height:100%;width:auto;display:block;filter:url(#r839-sticker-outline) drop-shadow(0 16px 20px rgba(31,42,38,.28))}
+@media(max-width:820px){.r839-bai{right:-4px;bottom:36px;height:clamp(118px,36vw,168px)}}
+.yq-bai-note{margin:6px 0 0;font-size:12.5px;color:var(--muted);line-height:1.6}
+</style>
 </head>
 <body>
 <div class="r8-progress" aria-hidden="true"><i></i></div><div class="r8-rail" aria-hidden="true"></div><div class="r8-intro" id="r8-intro" role="presentation"><div class="r8-intro-in"><span class="r8-intro-k">PORTFOLIO · 2026</span><strong data-r8i18n="introTitle">语言 × AI</strong><span class="r8-intro-skip" data-r8i18n="introSkip">点击任意处跳过</span></div></div><a class="skip-link" href="#main" data-i18n="k0">跳至正文</a>
@@ -1809,7 +1839,7 @@ h2,h3{text-wrap:balance}
 <div class="yq-banner"><span class="yq-banner-t"><strong>新上线预览：</strong>狮子庭院 3D 漫游——走进阿尔罕布拉宫，点开喷泉听讲解<i>Nuevo: paseo 3D por el Patio de los Leones</i></span><span class="yq-banner-x">收起 ×</span></div>
 <div class="yq-hero-meta"><span class="yq-chip"><span class="yq-ov-count">01 / 11</span></span><div class="yq-loc"><strong class="yq-ov-zh">西湖 · 雷峰塔</strong><span class="yq-ov-es">El Lago del Oeste · Pagoda Leifeng</span></div></div>
 <div class="yq-hero-copy"><p class="yq-brand">Puente de Herencias</p><p class="yq-slogan">一对遗产，互为译本</p><p class="yq-slogan-es">Patrimonios emparejados, culturas traducidas</p><p class="yq-cta"><span class="yq-btn-main">进入译桥 <em>→</em></span><span class="yq-btn-sub">先看短片</span></p></div>
-</div></div></div><div class="mac-base" aria-hidden="true"></div><figcaption data-r8i18n="yqHeroMac">线上站首页 Hero 轮播 · 横版封面（含封面文字）</figcaption></figure>
+</div></div></div><div class="mac-base" aria-hidden="true"></div><figcaption data-r8i18n="yqHeroMac">线上站首页 Hero 轮播 · 横版封面（含封面文字）</figcaption><div class="r839-bai" aria-hidden="false"><img src="assets/yiqiao-baisuzhen-cutout.png" alt="白素贞 · 译桥项目 AI 定妆视觉（抠图分层呈现，非实拍）" loading="lazy"></div></figure>
  <figure class="phone-figure"><div class="phone-case"><div class="yq-stack" data-yq-stack><img class="on" src="assets/yiqiao-hero-s01-port.jpg" alt="译桥线上站首页轮播原图 · 西湖 · 雷峰塔" loading="eager"><img src="assets/yiqiao-hero-s02-port.jpg" alt="译桥线上站首页轮播原图 · 断桥" loading="lazy" aria-hidden="true"><img src="assets/yiqiao-hero-s03-port.jpg" alt="译桥线上站首页轮播原图 · 曲院风荷 · 玉带桥" loading="lazy" aria-hidden="true"><img src="assets/yiqiao-hero-s04-port.jpg" alt="译桥线上站首页轮播原图 · 平湖秋月" loading="lazy" aria-hidden="true"><img src="assets/yiqiao-hero-s05-port.jpg" alt="译桥线上站首页轮播原图 · 苏州 · 拙政园" loading="lazy" aria-hidden="true"><img src="assets/yiqiao-hero-s06-port.jpg" alt="译桥线上站首页轮播原图 · 苏州 · 狮子林" loading="lazy" aria-hidden="true"><img src="assets/yiqiao-hero-s07-port.jpg" alt="译桥线上站首页轮播原图 · 阿尔罕布拉宫 · 狮子庭院" loading="lazy" aria-hidden="true"><img src="assets/yiqiao-hero-s08-port.jpg" alt="译桥线上站首页轮播原图 · 狮子庭院 · 夜" loading="lazy" aria-hidden="true"><img src="assets/yiqiao-hero-s09-port.jpg" alt="译桥线上站首页轮播原图 · 狮子庭院 · 黄昏" loading="lazy" aria-hidden="true"><img src="assets/yiqiao-hero-s10-port.jpg" alt="译桥线上站首页轮播原图 · 赫内拉利费 · 水渠庭院" loading="lazy" aria-hidden="true"><img src="assets/yiqiao-hero-s11-port.jpg" alt="译桥线上站首页轮播原图 · 马尼拉湾" loading="lazy" aria-hidden="true"><div class="yq-cover yq-cover-port" aria-hidden="true">
 <div class="yq-hero-meta"><span class="yq-chip"><span class="yq-ov-count">01 / 11</span></span><div class="yq-loc"><strong class="yq-ov-zh">西湖 · 雷峰塔</strong><span class="yq-ov-es">El Lago del Oeste · Pagoda Leifeng</span></div></div>
 <div class="yq-hero-copy"><p class="yq-brand">Puente de Herencias</p><p class="yq-slogan">一对遗产，互为译本</p><p class="yq-slogan-es">Patrimonios emparejados, culturas traducidas</p><p class="yq-cta"><span class="yq-btn-main">进入译桥 <em>→</em></span><span class="yq-btn-sub">先看短片</span></p><div class="yq-dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
@@ -1817,6 +1847,7 @@ h2,h3{text-wrap:balance}
  </div>
  <div class="yq-hero-bar"><output class="yq-hero-count" aria-live="polite">01 / 11</output><span class="yq-hero-loc"><strong class="yq-loc-zh">西湖 · 雷峰塔</strong><span class="yq-loc-es">El Lago del Oeste · Pagoda Leifeng</span></span><span class="rule5"><i style="width:9.0909%"></i></span><button type="button" class="yq-prev" aria-label="上一幅">←</button><button type="button" class="yq-next" aria-label="下一幅">→</button></div>
  <p class="yq-hero-note" data-r8i18n="yqHeroNote">图源：译桥线上站首页 Hero 轮播原图（11 景 · 横竖双裁切），两框同步轮播。</p>
+ <p class="yq-bai-note" data-r8i18n="yqBaiNote">白素贞立像：译桥项目 AI 定妆视觉（FLUX 生成），抠图分层压于 Hero 之上，非实拍。</p>
         <figure class="real-shot wide-shot">
           <img src="assets/yiqiao-pair-westlake-alhambra.jpg" alt="西湖与阿尔罕布拉宫遗产配对画面" loading="lazy" data-key-alt="k178">
           <figcaption><strong data-i18n="k179">遗产配对画面</strong><span data-i18n="k180">西湖 × 阿尔罕布拉宫</span></figcaption>
@@ -2024,7 +2055,7 @@ h2,h3{text-wrap:balance}
   <p data-r8i18n="cr5">测试、验收与迭代 · 本人</p>
   <p data-r8i18n="cr6">素材按来源逐张标注 · 未存档不以生成图替代</p>
   <p class="r8-credits-sign"><span class="r89-sign-main" data-r8i18n="cr7">语言 × AI · 作品选集</span><span class="r89-sign-sub" data-r8i18n="cr7b">沈 Serena · 2026</span></p>
-  <p class="r8-version">版本 R8.38 · Version R8.38</p>
+  <p class="r8-version">版本 R8.39 · Version R8.39</p>
 </section>
 </main>
 <script id="portfolio-i18n">
@@ -2365,9 +2396,9 @@ var SAVE=!!(navigator.connection&&navigator.connection.saveData);
 var FINE=window.matchMedia("(pointer: fine)").matches;
 /* ---------- R8 新增文案三语 ---------- */
 var T={
-zh:{yqHeroMac:"线上站首页 Hero 轮播 · 横版封面（含封面文字）",yqHeroPhone:"同一组图 · 竖版封面（含封面文字）",yqHeroNote:"图源：译桥线上站首页 Hero 轮播原图（11 景 · 横竖双裁切），两框同步轮播；封面字标、双语标语、导航与按钮按线上站现行封面叠加复刻，地名随帧切换。",stageLink:"打开 3D 角色展台 · 拖拽旋转",byline:"沈 Serena",introTitle:"语言 × AI",introSkip:"点击任意处跳过",reportTitle:"口语单项模考报告 · 详细页",reportNote:"2026.12.23 单项模考评分明细：本地引擎评分与 API 参考评分两套分数均按 PDF 原件照录，以文字呈现；右栏配图为报告原件页的分数版面裁切（不含姓名等个人信息），水印按原件保留。非全模块总报告、非官方证书。",scItem:"项目",scLocal:"本地引擎",scApi:"API 参考",scTotal:"总分（/250）",scGap:"距 B1（125 分）",rp1:"原件第 1 页 · 带水印照录",rp2:"原件第 2 页 · 带水印照录",rp9:"原件第 9 页 · 带水印照录",rp13:"原件第 13 页 · 带水印照录",rp19:"原件第 19 页 · 带水印照录",rp26:"原件第 26 页 · 带水印照录",rp27:"原件第 27 页 · 带水印照录",candLiangzhu:"候选图待站长点选 · 良渚公开素材（CC0）",jadeCap:"良渚文化玉琮 · 玉璧 · 公开素材（CC0 · Wikimedia Commons）",candCrest:"候选图待站长点选 · 萨拉戈萨大学校徽（CC0）",woodSlot:"木纹图册 · 全部为 CC0 纹理素材（Poly Haven），仅作装饰，非展厅现场影像。",woodOakT:"暖橡木",woodWalnutT:"美国胡桃",woodAshT:"白蜡木",woodMapleT:"白枫木",woodCherryT:"樱桃木",woodPhotoN:"真实木纹照片 · CC0 · Poly Haven",woodTexN:"木纹贴图 · CC0 · Poly Haven",cr1:"策划与需求 · 本人",cr2:"产品与界面设计 · 本人",cr3:"开发实现 · AI 辅助编码，本人负责架构决策",cr4:"内容与双语审校 · 本人",cr5:"测试、验收与迭代 · 本人",cr6:"素材按来源逐张标注 · 未存档不以生成图替代",skinStd:"标准模式",skinMin:"简洁模式",skinFocus:"专注模式",skinJournal:"手账风",skinJournalNote:"仪表盘 · 手账风 · v105.101 真站直拍 · Miky1011 真实数据",skinJournalPortraitNote:"竖屏仪表盘 · 现行版真站直拍 · Miky1011 真实数据",skinPending:"待补拍",skinPendingNote:"实拍待补 · 暂以标准模式同机位占位",rpCrop1:"原件第 1 页 · 总分与分项条（版面裁切 · 无个人信息）",rpCrop2:"原件第 1 页 · 本地引擎五维（版面裁切）",rpCrop3:"原件第 2 页 · 逐题评分与解析（版面裁切）",sceneFullT:"阿根廷情景区 · 全景",sceneFullN:"国家地图与城市点亮状态",sceneGifSlot:"情景区动图 · 待补 —— 实录 GIF / 短视频补拍中，到货后接入此位。",skinShotNote:"仪表盘 · v105.89 真站直拍 · Miky1011 真实数据",skinPortraitCap:"四款皮肤 · 竖屏实拍",skinPortraitNote:"竖屏实拍待补 · 到货后接入此位",skinPortraitShotNote:"竖屏仪表盘 · v105.89 真站直拍 · Miky1011 真实数据",sceneCityMenT:"门多萨 · 城市资料卡",sceneCityBarT:"巴里洛切 · 城市资料卡",sceneCityLockN:"未解锁城市卡面 · 完成上一城后解锁",sceneEndT:"中文开关 · 终态",sceneEndN:"互动短录终帧 · 门多萨中文资料卡",sceneEsMapT:"西班牙 · 国家地图",sceneEsMapN:"八城点位 · 格拉纳达已点亮",sceneEsMadT:"马德里 · 城市资料卡",sceneEsMadN:"城市卡打开态 · 西语原文",sceneVidT:"情景区实录 · 互动短录",sceneVidN:"约 10 秒 · 点选城市 → 资料卡弹出 → 切换中文开关 · MP4 主源，失败自动切 GIF",liveGifSlot:"多 AI 协作动图 · 待补 —— 线上版实录 GIF / 短视频到货后接入此位。",seatCluster:"协作席位",seatNote:"席位分两版：部署版只跑 API 席位（DeepSeek／GLM／豆包）；Space 版另含 GPT／Gemini 网页席。",slotTag:"待补",liveGifT:"线上实录 · 单席快答一轮",liveGifN:"约 10 秒 · 线上真站第 26 场：办公室工位 → DeepSeek 思考占位 → 回复落定 → 主持人小结（2026-12-28 实录）",liveGifBtn:"启动线上实录动图 ↗",liveGifStatus:"海报已就绪 · 点击后加载 GIF。",cr7:"语言 × AI · 作品选集",cr7b:"沈 Serena · 2026",islandOpen:"展开分项明细",islandClose:"收起分项明细"},
-en:{yqHeroMac:"Live-site homepage hero carousel · landscape cover (with cover text)",yqHeroPhone:"The same set · portrait cover (with cover text)",yqHeroNote:"Images: the Yiqiao live site\u2019s homepage hero originals (11 scenes, landscape + portrait crops), playing in sync in both frames; the cover wordmark, bilingual slogan, navigation and buttons are overlaid in replica of the live cover, with place names changing per frame.",stageLink:"Open the 3D character stage · drag to rotate",byline:"Serena",introTitle:"Language × AI",introSkip:"Click anywhere to skip",reportTitle:"Oral mock report · detailed pages",reportNote:"Score detail from the single-skill oral mock of 23 Dec 2026: local-engine and API reference scores reproduced exactly as printed in the PDF original, presented as text; the side images are crops of score layouts from the original report pages (no personal details), watermarks kept as printed. Not a full-module report, not an official certificate.",scItem:"Item",scLocal:"Local engine",scApi:"API reference",scTotal:"Total (/250)",scGap:"Gap to B1 (125)",rp1:"Original page 1 · watermarked, as printed",rp2:"Original page 2 · watermarked, as printed",rp9:"Original page 9 · watermarked, as printed",rp13:"Original page 13 · watermarked, as printed",rp19:"Original page 19 · watermarked, as printed",rp26:"Original page 26 · watermarked, as printed",rp27:"Original page 27 · watermarked, as printed",candLiangzhu:"Candidate pending approval · Liangzhu public material (CC0)",jadeCap:"Liangzhu-culture jade cong and bi disc · public material (CC0 · Wikimedia Commons)",candCrest:"Candidate pending approval · University of Zaragoza crest (CC0)",woodSlot:"Wood grain gallery · all CC0 textures (Poly Haven), decoration only — not showroom photographs.",woodOakT:"Warm oak",woodWalnutT:"American walnut",woodAshT:"Ash",woodMapleT:"White maple",woodCherryT:"Cherry",woodPhotoN:"Real wood photograph · CC0 · Poly Haven",woodTexN:"Wood texture · CC0 · Poly Haven",cr1:"Planning & requirements · the author",cr2:"Product & interface design · the author",cr3:"Build · AI-assisted coding; architecture decisions by the author",cr4:"Content & bilingual proofreading · the author",cr5:"Testing, validation & iteration · the author",cr6:"Assets credited per source · nothing unarchived is replaced with generated images",skinStd:"Standard mode",skinMin:"Minimal mode",skinFocus:"Focus mode",skinJournal:"Journal style",skinJournalNote:"Dashboard · Journal skin · v105.101 live capture · Miky1011, real data",skinJournalPortraitNote:"Portrait dashboard · live capture of the current build · Miky1011, real data",skinPending:"Photo pending",skinPendingNote:"Live capture pending · standard-mode frame as placeholder",rpCrop1:"Original page 1 · total & task bars (layout crop · no personal details)",rpCrop2:"Original page 1 · local-engine five dimensions (layout crop)",rpCrop3:"Original page 2 · per-task scores & analysis (layout crop)",sceneFullT:"Argentina scene area · overview",sceneFullN:"Country map & lit-up city states",sceneGifSlot:"Scene-area motion · pending — live-capture GIF / short video in production; this slot is reserved for it.",skinShotNote:"Dashboard · v105.89 live capture · Miky1011, real data",skinPortraitCap:"Four skins · portrait live captures",skinPortraitNote:"Portrait capture pending · this slot is reserved",skinPortraitShotNote:"Portrait dashboard · v105.89 live capture · Miky1011, real data",sceneCityMenT:"Mendoza · city card",sceneCityBarT:"Bariloche · city card",sceneCityLockN:"Locked city card · unlocks after the previous city",sceneEndT:"Chinese toggle · final state",sceneEndN:"Final frame of the interaction clip · Mendoza card in Chinese",sceneEsMapT:"Spain · country map",sceneEsMapN:"Eight city points · Granada lit",sceneEsMadT:"Madrid · city card",sceneEsMadN:"City card open · Spanish original",sceneVidT:"Scene area live capture · interaction clip",sceneVidN:"≈10 s · tap a city → card pops up → Chinese toggle on · MP4 primary, GIF fallback",liveGifSlot:"Multi-AI motion · pending — online live-capture GIF / short video will be placed here on arrival.",seatCluster:"Collaboration seats",seatNote:"Two builds: the deployed build runs API seats only (DeepSeek / GLM / Doubao); the Space build also includes the GPT / Gemini web seats.",slotTag:"Pending",liveGifT:"Live capture · one seat, one quick round",liveGifN:"≈10 s · online session 26: office desks → DeepSeek thinking → reply lands → host summary · recorded 2026-12-28",liveGifBtn:"Play the live-capture GIF ↗",liveGifStatus:"Poster ready · the GIF loads on click.",cr7:"Language × AI · Selected Works",cr7b:"Serena · 2026",islandOpen:"Show task breakdown",islandClose:"Hide task breakdown"},
-es:{yqHeroMac:"Carrusel principal del sitio en vivo · portada horizontal (con textos de portada)",yqHeroPhone:"El mismo conjunto · portada vertical (con textos de portada)",yqHeroNote:"Imágenes: originales del carrusel principal de la portada de Yiqiao (11 escenas, cortes horizontal y vertical), en reproducción sincronizada en ambos marcos; la marca, el lema bilingüe, la navegación y los botones se superponen replicando la portada en vivo, con los topónimos cambiando por fotograma.",stageLink:"Abrir el escenario 3D · arrastra para girar",byline:"Serena",introTitle:"Lengua × IA",introSkip:"Toca en cualquier parte para saltar",reportTitle:"Informe oral de simulacro · páginas detalladas",reportNote:"Detalle de puntuación del simulacro oral del 23.12.2026: las puntuaciones del motor local y de referencia API se reproducen tal como figuran en el PDF original, en formato de texto; las imágenes laterales son recortes de las tablas de puntuación de las páginas originales (sin datos personales), con la marca de agua tal cual. No es un informe completo de módulos ni un certificado oficial.",scItem:"Elemento",scLocal:"Motor local",scApi:"Referencia API",scTotal:"Total (/250)",scGap:"Distancia a B1 (125)",rp1:"Página original 1 · con marca de agua, tal cual",rp2:"Página original 2 · con marca de agua, tal cual",rp9:"Página original 9 · con marca de agua, tal cual",rp13:"Página original 13 · con marca de agua, tal cual",rp19:"Página original 19 · con marca de agua, tal cual",rp26:"Página original 26 · con marca de agua, tal cual",rp27:"Página original 27 · con marca de agua, tal cual",candLiangzhu:"Candidata pendiente de aprobación · material público de Liangzhu (CC0)",jadeCap:"Cong y disco bi de jade de la cultura Liangzhu · material público (CC0 · Wikimedia Commons)",candCrest:"Candidata pendiente de aprobación · escudo de la Universidad de Zaragoza (CC0)",woodSlot:"Galería de vetas · todas texturas CC0 (Poly Haven), solo decorativas; no son imágenes del showroom.",woodOakT:"Roble cálido",woodWalnutT:"Nogal americano",woodAshT:"Fresno",woodMapleT:"Arce blanco",woodCherryT:"Cerezo",woodPhotoN:"Fotografía real de madera · CC0 · Poly Haven",woodTexN:"Textura de madera · CC0 · Poly Haven",cr1:"Planificación y requisitos · la autora",cr2:"Diseño de producto e interfaz · la autora",cr3:"Desarrollo · programación asistida por IA; decisiones de arquitectura de la autora",cr4:"Contenido y corrección bilingüe · la autora",cr5:"Pruebas, validación e iteración · la autora",cr6:"Materiales citados por fuente · nada sin archivar se sustituye por imágenes generadas",skinStd:"Modo estándar",skinMin:"Modo minimalista",skinFocus:"Modo concentración",skinJournal:"Estilo diario",skinJournalNote:"Panel · tema diario · captura real de la v105.101 · Miky1011, datos reales",skinJournalPortraitNote:"Panel vertical · captura real de la versión actual · Miky1011, datos reales",skinPending:"Foto pendiente",skinPendingNote:"Captura real pendiente · marco del modo estándar como marcador",rpCrop1:"Página original 1 · total y barras por tarea (recorte · sin datos personales)",rpCrop2:"Página original 1 · cinco dimensiones del motor local (recorte)",rpCrop3:"Página original 2 · puntuación y análisis por tarea (recorte)",sceneFullT:"Zona escénica de Argentina · vista general",sceneFullN:"Mapa del país y ciudades iluminadas",sceneGifSlot:"Movimiento de la zona escénica · pendiente — GIF / vídeo corto en captura; este espacio queda reservado.",skinShotNote:"Panel · captura real de la v105.89 · Miky1011, datos reales",skinPortraitCap:"Cuatro temas · capturas verticales reales",skinPortraitNote:"Captura vertical pendiente · espacio reservado",skinPortraitShotNote:"Panel vertical · captura real de la v105.89 · Miky1011, datos reales",sceneCityMenT:"Mendoza · ficha de ciudad",sceneCityBarT:"Bariloche · ficha de ciudad",sceneCityLockN:"Ficha bloqueada · se desbloquea al completar la ciudad anterior",sceneEndT:"Interruptor de chino · estado final",sceneEndN:"Fotograma final del clip · ficha de Mendoza en chino",sceneEsMapT:"España · mapa del país",sceneEsMapN:"Ocho ciudades · Granada iluminada",sceneEsMadT:"Madrid · ficha de ciudad",sceneEsMadN:"Ficha abierta · texto en español",sceneVidT:"Zona escénica · clip de interacción",sceneVidN:"≈10 s · tocar una ciudad → ficha emergente → chino activado · MP4 principal, GIF de reserva",liveGifSlot:"Movimiento multi-IA · pendiente — el GIF / vídeo corto en línea se colocará aquí al llegar.",seatCluster:"Puestos de colaboración",seatNote:"Dos versiones: la desplegada solo usa asientos API (DeepSeek / GLM / Doubao); la versión Space suma los asientos web de GPT / Gemini.",slotTag:"Pendiente",liveGifT:"Captura en línea · un puesto, una ronda rápida",liveGifN:"≈10 s · sesión en línea 26: puestos de oficina → DeepSeek pensando → respuesta → resumen de la anfitriona · grabado el 28-12-2026",liveGifBtn:"Reproducir el GIF en línea ↗",liveGifStatus:"Póster listo · el GIF se carga al hacer clic.",cr7:"Lengua × IA · Obras seleccionadas",cr7b:"Serena · 2026",islandOpen:"Ver el detalle por tareas",islandClose:"Ocultar el detalle por tareas"}};
+zh:{yqHeroMac:"线上站首页 Hero 轮播 · 横版封面（含封面文字）",yqHeroPhone:"同一组图 · 竖版封面（含封面文字）",yqHeroNote:"图源：译桥线上站首页 Hero 轮播原图（11 景 · 横竖双裁切），两框同步轮播；封面字标、双语标语、导航与按钮按线上站现行封面叠加复刻，地名随帧切换。",yqBaiNote:"白素贞立像：译桥项目 AI 定妆视觉（FLUX 生成），抠图分层压于 Hero 之上，非实拍。",stageLink:"打开 3D 角色展台 · 拖拽旋转",byline:"沈 Serena",introTitle:"语言 × AI",introSkip:"点击任意处跳过",reportTitle:"口语单项模考报告 · 详细页",reportNote:"2026.12.23 单项模考评分明细：本地引擎评分与 API 参考评分两套分数均按 PDF 原件照录，以文字呈现；右栏配图为报告原件页的分数版面裁切（不含姓名等个人信息），水印按原件保留。非全模块总报告、非官方证书。",scItem:"项目",scLocal:"本地引擎",scApi:"API 参考",scTotal:"总分（/250）",scGap:"距 B1（125 分）",rp1:"原件第 1 页 · 带水印照录",rp2:"原件第 2 页 · 带水印照录",rp9:"原件第 9 页 · 带水印照录",rp13:"原件第 13 页 · 带水印照录",rp19:"原件第 19 页 · 带水印照录",rp26:"原件第 26 页 · 带水印照录",rp27:"原件第 27 页 · 带水印照录",candLiangzhu:"候选图待站长点选 · 良渚公开素材（CC0）",jadeCap:"良渚文化玉琮 · 玉璧 · 公开素材（CC0 · Wikimedia Commons）",candCrest:"候选图待站长点选 · 萨拉戈萨大学校徽（CC0）",woodSlot:"木纹图册 · 全部为 CC0 纹理素材（Poly Haven），仅作装饰，非展厅现场影像。",woodOakT:"暖橡木",woodWalnutT:"美国胡桃",woodAshT:"白蜡木",woodMapleT:"白枫木",woodCherryT:"樱桃木",woodPhotoN:"真实木纹照片 · CC0 · Poly Haven",woodTexN:"木纹贴图 · CC0 · Poly Haven",cr1:"策划与需求 · 本人",cr2:"产品与界面设计 · 本人",cr3:"开发实现 · AI 辅助编码，本人负责架构决策",cr4:"内容与双语审校 · 本人",cr5:"测试、验收与迭代 · 本人",cr6:"素材按来源逐张标注 · 未存档不以生成图替代",skinStd:"标准模式",skinMin:"简洁模式",skinFocus:"专注模式",skinJournal:"手账风",skinJournalNote:"仪表盘 · 手账风 · v105.101 真站直拍 · Miky1011 真实数据",skinJournalPortraitNote:"竖屏仪表盘 · 现行版真站直拍 · Miky1011 真实数据",skinPending:"待补拍",skinPendingNote:"实拍待补 · 暂以标准模式同机位占位",rpCrop1:"原件第 1 页 · 总分与分项条（版面裁切 · 无个人信息）",rpCrop2:"原件第 1 页 · 本地引擎五维（版面裁切）",rpCrop3:"原件第 2 页 · 逐题评分与解析（版面裁切）",sceneFullT:"阿根廷情景区 · 全景",sceneFullN:"国家地图与城市点亮状态",sceneGifSlot:"情景区动图 · 待补 —— 实录 GIF / 短视频补拍中，到货后接入此位。",skinShotNote:"仪表盘 · v105.89 真站直拍 · Miky1011 真实数据",skinPortraitCap:"四款皮肤 · 竖屏实拍",skinPortraitNote:"竖屏实拍待补 · 到货后接入此位",skinPortraitShotNote:"竖屏仪表盘 · v105.89 真站直拍 · Miky1011 真实数据",sceneCityMenT:"门多萨 · 城市资料卡",sceneCityBarT:"巴里洛切 · 城市资料卡",sceneCityLockN:"未解锁城市卡面 · 完成上一城后解锁",sceneEndT:"中文开关 · 终态",sceneEndN:"互动短录终帧 · 门多萨中文资料卡",sceneEsMapT:"西班牙 · 国家地图",sceneEsMapN:"八城点位 · 格拉纳达已点亮",sceneEsMadT:"马德里 · 城市资料卡",sceneEsMadN:"城市卡打开态 · 西语原文",sceneVidT:"情景区实录 · 互动短录",sceneVidN:"约 10 秒 · 点选城市 → 资料卡弹出 → 切换中文开关 · MP4 主源，失败自动切 GIF",liveGifSlot:"多 AI 协作动图 · 待补 —— 线上版实录 GIF / 短视频到货后接入此位。",seatCluster:"协作席位",seatNote:"席位分两版：部署版只跑 API 席位（DeepSeek／GLM／豆包）；Space 版另含 GPT／Gemini 网页席。",slotTag:"待补",liveGifT:"线上实录 · 单席快答一轮",liveGifN:"约 10 秒 · 线上真站第 26 场：办公室工位 → DeepSeek 思考占位 → 回复落定 → 主持人小结（2026-12-28 实录）",liveGifBtn:"启动线上实录动图 ↗",liveGifStatus:"海报已就绪 · 点击后加载 GIF。",cr7:"语言 × AI · 作品选集",cr7b:"沈 Serena · 2026",islandOpen:"展开分项明细",islandClose:"收起分项明细"},
+en:{yqHeroMac:"Live-site homepage hero carousel · landscape cover (with cover text)",yqHeroPhone:"The same set · portrait cover (with cover text)",yqHeroNote:"Images: the Yiqiao live site\u2019s homepage hero originals (11 scenes, landscape + portrait crops), playing in sync in both frames; the cover wordmark, bilingual slogan, navigation and buttons are overlaid in replica of the live cover, with place names changing per frame.",yqBaiNote:"Bai Suzhen figure: an AI character-design visual from the Yiqiao project (FLUX-generated), layered as a cut-out over the hero — not a photograph.",stageLink:"Open the 3D character stage · drag to rotate",byline:"Serena",introTitle:"Language × AI",introSkip:"Click anywhere to skip",reportTitle:"Oral mock report · detailed pages",reportNote:"Score detail from the single-skill oral mock of 23 Dec 2026: local-engine and API reference scores reproduced exactly as printed in the PDF original, presented as text; the side images are crops of score layouts from the original report pages (no personal details), watermarks kept as printed. Not a full-module report, not an official certificate.",scItem:"Item",scLocal:"Local engine",scApi:"API reference",scTotal:"Total (/250)",scGap:"Gap to B1 (125)",rp1:"Original page 1 · watermarked, as printed",rp2:"Original page 2 · watermarked, as printed",rp9:"Original page 9 · watermarked, as printed",rp13:"Original page 13 · watermarked, as printed",rp19:"Original page 19 · watermarked, as printed",rp26:"Original page 26 · watermarked, as printed",rp27:"Original page 27 · watermarked, as printed",candLiangzhu:"Candidate pending approval · Liangzhu public material (CC0)",jadeCap:"Liangzhu-culture jade cong and bi disc · public material (CC0 · Wikimedia Commons)",candCrest:"Candidate pending approval · University of Zaragoza crest (CC0)",woodSlot:"Wood grain gallery · all CC0 textures (Poly Haven), decoration only — not showroom photographs.",woodOakT:"Warm oak",woodWalnutT:"American walnut",woodAshT:"Ash",woodMapleT:"White maple",woodCherryT:"Cherry",woodPhotoN:"Real wood photograph · CC0 · Poly Haven",woodTexN:"Wood texture · CC0 · Poly Haven",cr1:"Planning & requirements · the author",cr2:"Product & interface design · the author",cr3:"Build · AI-assisted coding; architecture decisions by the author",cr4:"Content & bilingual proofreading · the author",cr5:"Testing, validation & iteration · the author",cr6:"Assets credited per source · nothing unarchived is replaced with generated images",skinStd:"Standard mode",skinMin:"Minimal mode",skinFocus:"Focus mode",skinJournal:"Journal style",skinJournalNote:"Dashboard · Journal skin · v105.101 live capture · Miky1011, real data",skinJournalPortraitNote:"Portrait dashboard · live capture of the current build · Miky1011, real data",skinPending:"Photo pending",skinPendingNote:"Live capture pending · standard-mode frame as placeholder",rpCrop1:"Original page 1 · total & task bars (layout crop · no personal details)",rpCrop2:"Original page 1 · local-engine five dimensions (layout crop)",rpCrop3:"Original page 2 · per-task scores & analysis (layout crop)",sceneFullT:"Argentina scene area · overview",sceneFullN:"Country map & lit-up city states",sceneGifSlot:"Scene-area motion · pending — live-capture GIF / short video in production; this slot is reserved for it.",skinShotNote:"Dashboard · v105.89 live capture · Miky1011, real data",skinPortraitCap:"Four skins · portrait live captures",skinPortraitNote:"Portrait capture pending · this slot is reserved",skinPortraitShotNote:"Portrait dashboard · v105.89 live capture · Miky1011, real data",sceneCityMenT:"Mendoza · city card",sceneCityBarT:"Bariloche · city card",sceneCityLockN:"Locked city card · unlocks after the previous city",sceneEndT:"Chinese toggle · final state",sceneEndN:"Final frame of the interaction clip · Mendoza card in Chinese",sceneEsMapT:"Spain · country map",sceneEsMapN:"Eight city points · Granada lit",sceneEsMadT:"Madrid · city card",sceneEsMadN:"City card open · Spanish original",sceneVidT:"Scene area live capture · interaction clip",sceneVidN:"≈10 s · tap a city → card pops up → Chinese toggle on · MP4 primary, GIF fallback",liveGifSlot:"Multi-AI motion · pending — online live-capture GIF / short video will be placed here on arrival.",seatCluster:"Collaboration seats",seatNote:"Two builds: the deployed build runs API seats only (DeepSeek / GLM / Doubao); the Space build also includes the GPT / Gemini web seats.",slotTag:"Pending",liveGifT:"Live capture · one seat, one quick round",liveGifN:"≈10 s · online session 26: office desks → DeepSeek thinking → reply lands → host summary · recorded 2026-12-28",liveGifBtn:"Play the live-capture GIF ↗",liveGifStatus:"Poster ready · the GIF loads on click.",cr7:"Language × AI · Selected Works",cr7b:"Serena · 2026",islandOpen:"Show task breakdown",islandClose:"Hide task breakdown"},
+es:{yqHeroMac:"Carrusel principal del sitio en vivo · portada horizontal (con textos de portada)",yqHeroPhone:"El mismo conjunto · portada vertical (con textos de portada)",yqHeroNote:"Imágenes: originales del carrusel principal de la portada de Yiqiao (11 escenas, cortes horizontal y vertical), en reproducción sincronizada en ambos marcos; la marca, el lema bilingüe, la navegación y los botones se superponen replicando la portada en vivo, con los topónimos cambiando por fotograma.",yqBaiNote:"Figura de Bai Suzhen: visual de diseño de personaje con IA del proyecto Yiqiao (generado con FLUX), superpuesta como recorte sobre el héroe; no es una fotografía.",stageLink:"Abrir el escenario 3D · arrastra para girar",byline:"Serena",introTitle:"Lengua × IA",introSkip:"Toca en cualquier parte para saltar",reportTitle:"Informe oral de simulacro · páginas detalladas",reportNote:"Detalle de puntuación del simulacro oral del 23.12.2026: las puntuaciones del motor local y de referencia API se reproducen tal como figuran en el PDF original, en formato de texto; las imágenes laterales son recortes de las tablas de puntuación de las páginas originales (sin datos personales), con la marca de agua tal cual. No es un informe completo de módulos ni un certificado oficial.",scItem:"Elemento",scLocal:"Motor local",scApi:"Referencia API",scTotal:"Total (/250)",scGap:"Distancia a B1 (125)",rp1:"Página original 1 · con marca de agua, tal cual",rp2:"Página original 2 · con marca de agua, tal cual",rp9:"Página original 9 · con marca de agua, tal cual",rp13:"Página original 13 · con marca de agua, tal cual",rp19:"Página original 19 · con marca de agua, tal cual",rp26:"Página original 26 · con marca de agua, tal cual",rp27:"Página original 27 · con marca de agua, tal cual",candLiangzhu:"Candidata pendiente de aprobación · material público de Liangzhu (CC0)",jadeCap:"Cong y disco bi de jade de la cultura Liangzhu · material público (CC0 · Wikimedia Commons)",candCrest:"Candidata pendiente de aprobación · escudo de la Universidad de Zaragoza (CC0)",woodSlot:"Galería de vetas · todas texturas CC0 (Poly Haven), solo decorativas; no son imágenes del showroom.",woodOakT:"Roble cálido",woodWalnutT:"Nogal americano",woodAshT:"Fresno",woodMapleT:"Arce blanco",woodCherryT:"Cerezo",woodPhotoN:"Fotografía real de madera · CC0 · Poly Haven",woodTexN:"Textura de madera · CC0 · Poly Haven",cr1:"Planificación y requisitos · la autora",cr2:"Diseño de producto e interfaz · la autora",cr3:"Desarrollo · programación asistida por IA; decisiones de arquitectura de la autora",cr4:"Contenido y corrección bilingüe · la autora",cr5:"Pruebas, validación e iteración · la autora",cr6:"Materiales citados por fuente · nada sin archivar se sustituye por imágenes generadas",skinStd:"Modo estándar",skinMin:"Modo minimalista",skinFocus:"Modo concentración",skinJournal:"Estilo diario",skinJournalNote:"Panel · tema diario · captura real de la v105.101 · Miky1011, datos reales",skinJournalPortraitNote:"Panel vertical · captura real de la versión actual · Miky1011, datos reales",skinPending:"Foto pendiente",skinPendingNote:"Captura real pendiente · marco del modo estándar como marcador",rpCrop1:"Página original 1 · total y barras por tarea (recorte · sin datos personales)",rpCrop2:"Página original 1 · cinco dimensiones del motor local (recorte)",rpCrop3:"Página original 2 · puntuación y análisis por tarea (recorte)",sceneFullT:"Zona escénica de Argentina · vista general",sceneFullN:"Mapa del país y ciudades iluminadas",sceneGifSlot:"Movimiento de la zona escénica · pendiente — GIF / vídeo corto en captura; este espacio queda reservado.",skinShotNote:"Panel · captura real de la v105.89 · Miky1011, datos reales",skinPortraitCap:"Cuatro temas · capturas verticales reales",skinPortraitNote:"Captura vertical pendiente · espacio reservado",skinPortraitShotNote:"Panel vertical · captura real de la v105.89 · Miky1011, datos reales",sceneCityMenT:"Mendoza · ficha de ciudad",sceneCityBarT:"Bariloche · ficha de ciudad",sceneCityLockN:"Ficha bloqueada · se desbloquea al completar la ciudad anterior",sceneEndT:"Interruptor de chino · estado final",sceneEndN:"Fotograma final del clip · ficha de Mendoza en chino",sceneEsMapT:"España · mapa del país",sceneEsMapN:"Ocho ciudades · Granada iluminada",sceneEsMadT:"Madrid · ficha de ciudad",sceneEsMadN:"Ficha abierta · texto en español",sceneVidT:"Zona escénica · clip de interacción",sceneVidN:"≈10 s · tocar una ciudad → ficha emergente → chino activado · MP4 principal, GIF de reserva",liveGifSlot:"Movimiento multi-IA · pendiente — el GIF / vídeo corto en línea se colocará aquí al llegar.",seatCluster:"Puestos de colaboración",seatNote:"Dos versiones: la desplegada solo usa asientos API (DeepSeek / GLM / Doubao); la versión Space suma los asientos web de GPT / Gemini.",slotTag:"Pendiente",liveGifT:"Captura en línea · un puesto, una ronda rápida",liveGifN:"≈10 s · sesión en línea 26: puestos de oficina → DeepSeek pensando → respuesta → resumen de la anfitriona · grabado el 28-12-2026",liveGifBtn:"Reproducir el GIF en línea ↗",liveGifStatus:"Póster listo · el GIF se carga al hacer clic.",cr7:"Lengua × IA · Obras seleccionadas",cr7b:"Serena · 2026",islandOpen:"Ver el detalle por tareas",islandClose:"Ocultar el detalle por tareas"}};
 function curLang(){var l=(document.documentElement.lang||"zh").toLowerCase();if(l.indexOf("en")===0)return "en";if(l.indexOf("es")===0)return "es";return "zh";}
 function applyI18n(){var d=T[curLang()];document.querySelectorAll("[data-r8i18n]").forEach(function(el){var k=el.getAttribute("data-r8i18n");if(d[k])el.textContent=d[k];});}
 applyI18n();
@@ -2838,6 +2869,144 @@ io.observe(mac);
     mo.observe(document.body,{childList:true});
     setTimeout(function(){if(!armed){armed=true;mo.disconnect();arm();}},3000);
   }else arm();
+})();
+</script>
+<script id="r839-script">
+(function(){
+"use strict";
+var RM=window.matchMedia("(prefers-reduced-motion: reduce)");
+
+/* 描边滤镜自备 defs：封面那份 defs 藏在 #cover sheet 里，项目路由下 sheet 被 hidden
+   时引用失效、描边变黑块——故在 body 顶层另置一份永不隐藏的同款滤镜 r839-sticker-outline */
+(function(){
+ if(document.getElementById("r839-defs"))return;
+ var svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+ svg.id="r839-defs";svg.setAttribute("width","0");svg.setAttribute("height","0");
+ svg.setAttribute("style","position:absolute");svg.setAttribute("aria-hidden","true");
+ svg.innerHTML='<defs><filter id="r839-sticker-outline" x="-30%" y="-30%" width="160%" height="160%"><feMorphology in="SourceAlpha" operator="dilate" radius="6" result="r839d"/><feFlood flood-color="#ffffff" result="r839f"/><feComposite in="r839f" in2="r839d" operator="in" result="r839o"/><feMerge><feMergeNode in="r839o"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>';
+ document.body.insertBefore(svg,document.body.firstChild);
+})();
+
+/* ---------- ③a 章节标题贴纸系统（每章一只，现有吉祥物抠图，不新造图） ---------- */
+var STICKERS={index:"sol",animo:"bruno",yiqiao:"lola",multiai:"tomas",practice:"nube",business:"milo",appendix:"pipo"};
+Object.keys(STICKERS).forEach(function(id){
+ var sheet=document.getElementById(id);if(!sheet)return;
+ var h=sheet.querySelector("h2");if(!h||h.querySelector(".r839-sticker"))return;
+ h.classList.add("r839-has-sticker");
+ var img=document.createElement("img");
+ img.className="r839-sticker";img.src="assets/mascot-"+STICKERS[id]+"-cutout.png";
+ img.alt="";img.setAttribute("aria-hidden","true");img.draggable=false;img.loading="lazy";
+ h.appendChild(img);
+});
+/* ---------- ③b 报告节：Paco 鹦鹉贴纸压岛卡一角 ---------- */
+var isl=document.querySelector("#animo .r825-island");
+if(isl&&!isl.querySelector(".r839-island-sticker")){
+ var pim=document.createElement("img");
+ pim.className="r839-island-sticker";pim.src="assets/mascot-paco-cutout.png";
+ pim.alt="";pim.setAttribute("aria-hidden","true");pim.draggable=false;pim.loading="lazy";
+ isl.appendChild(pim);
+}
+
+/* ---------- ② 章节转场 Push（标题先行，章体随后同向推入） ---------- */
+var lastPush={};
+function pushSheet(sheet){
+ if(!sheet||RM.matches)return;
+ var now=Date.now();if(lastPush[sheet.id]&&now-lastPush[sheet.id]<600)return;
+ lastPush[sheet.id]=now;
+ var ease="cubic-bezier(.22,1,.36,1)";
+ var title=sheet.querySelector("h2");
+ if(title)title.animate(
+  [{opacity:"0",translate:"0 14px"},{opacity:"1",translate:"0 0"}],
+  {duration:150,easing:ease});
+ var bands=sheet.querySelectorAll(".folio-head,.r8-chapter,.project-hero,.grid");
+ for(var i=0;i<Math.min(bands.length,3);i++){
+  (function(el){
+   el.animate(
+    [{translate:"0 26px"},{translate:"0 0"}],
+    {duration:280,delay:25,easing:ease});
+  })(bands[i]);
+ }
+}
+var ioSheets=new IntersectionObserver(function(es){
+ es.forEach(function(e){if(e.isIntersecting)pushSheet(e.target);});
+},{rootMargin:"0px 0px -8% 0px",threshold:0});
+document.querySelectorAll("main>.sheet").forEach(function(sh){
+ if(sh.id&&sh.id!=="cover")ioSheets.observe(sh);
+});
+window.addEventListener("hashchange",function(){
+ setTimeout(function(){
+  var id=location.hash.slice(1);if(!id)return;
+  var sh=document.getElementById(id);
+  if(sh&&sh.classList.contains("sheet")){delete lastPush[sh.id];pushSheet(sh);}
+ },40);
+});
+
+/* ---------- ① 轮播帧间 Morph（View Transitions 主实现＋WAAPI 退化） ---------- */
+var hasVT=("startViewTransition" in document);
+var vtBusy=false;
+function morphVT(stage){
+ if(vtBusy)return;
+ vtBusy=true;
+ stage.style.viewTransitionName="r839morph";
+ stage.classList.add("r839-vt");
+ var done=false,fin=false;
+ function finish(){
+  if(fin)return;fin=true;
+  stage.style.viewTransitionName="";stage.classList.remove("r839-vt");vtBusy=false;
+ }
+ setTimeout(finish,1200);/* 兜底：finished 万一不达，锁最迟 1.2s 必释放，不吞后续触发 */
+ try{
+  var vt=document.startViewTransition(function(){
+   return new Promise(function(res){
+    var to=setTimeout(function(){if(!done){done=true;res();}},480);
+    var mo=new MutationObserver(function(){
+     clearTimeout(to);mo.disconnect();
+     setTimeout(function(){if(!done){done=true;res();}},30);
+    });
+    mo.observe(stage,{attributes:true,attributeFilter:["class"],subtree:true});
+   });
+  });
+  if(vt&&vt.finished&&vt.finished.then)vt.finished.then(finish,finish);
+  else setTimeout(finish,600);
+ }catch(err){finish();}
+}
+/* 退化路径：MutationObserver 察觉 on5 迁移后给新帧一个 scale/translate 补间 */
+function morphFallback(stage){
+ var figs=Array.prototype.slice.call(stage.querySelectorAll("figure"));
+ var cur=-1;
+ figs.forEach(function(f,i){if(f.classList.contains("on5"))cur=i;});
+ new MutationObserver(function(){
+  var n=-1;figs.forEach(function(f,i){if(f.classList.contains("on5"))n=i;});
+  if(n<0||n===cur)return;
+  var dir=(n>cur)?1:-1;cur=n;
+  var fig=figs[n];
+  try{fig.animate(
+   [{scale:"1.035",translate:(dir*12)+"px 0px"},{scale:"1",translate:"0px 0px"}],
+   {duration:350,easing:"cubic-bezier(.2,0,0,1)"});}catch(err){}
+ }).observe(stage,{attributes:true,attributeFilter:["class"],subtree:true});
+}
+document.querySelectorAll(".reel5").forEach(function(reel){
+ var stage=reel.querySelector(".stage5");if(!stage)return;
+ if(RM.matches)return;
+ if(!hasVT){morphFallback(stage);return;}
+ /* 捕获相位抢在站内 show() 之前：箭头/圆点点击、键盘、滑动三类触发全覆盖；
+    自动巡航走 next.click()，同归点击路径 */
+ reel.addEventListener("click",function(e){
+  if(e.target.closest&&e.target.closest(".switch5 button"))morphVT(stage);
+ },true);
+ reel.addEventListener("keydown",function(e){
+  if(["ArrowLeft","ArrowRight","Home","End"].indexOf(e.key)>=0)morphVT(stage);
+ },true);
+ var pd=null;
+ reel.addEventListener("pointerdown",function(e){
+  if(e.isPrimary)pd=[e.clientX,e.clientY];
+ },true);
+ reel.addEventListener("pointerup",function(e){
+  if(!pd)return;
+  var dx=e.clientX-pd[0],dy=e.clientY-pd[1];pd=null;
+  if(Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy)*1.4)morphVT(stage);
+ },true);
+});
 })();
 </script>
 </body>
