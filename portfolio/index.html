@@ -1583,6 +1583,19 @@ h2,h3{text-wrap:balance}
 #cover .reel5.portrait5 .stage5{overflow:visible}
 #cover .portrait5 .stage5 figure img{object-fit:contain!important;filter:url(#r835-sticker-outline) drop-shadow(0 14px 22px rgba(101,67,33,.20));transform:scale(1.05) translateY(-8px)!important}
 </style>
+<style id="r836-fix">
+/* ============ R8.36 封面吉祥物去白卡（2026-12-29 站长看 B 版横屏封面后点出） ============
+   封面吉祥物轮播去掉舞台卡的白色底（.stage5 的 #f7f6f2 底＋圆角 20px＋大投影），四只透明底
+   抠图吉祥物（Tomás/Paco/Nube/Bruno，四帧共用同一 .stage5、四帧全改）直接立在页面纸色
+   背景上；白描边保留，柔影改贴身落纸（下沉 18px、收紧 14px、略加深到 .22），当作脚下影；
+   出框感改走既有的上提层叠（压标题区方向），不再依赖卡片沿。计数/圆点/箭头本就在
+   .stage5 之外的 .switch5 里、直接落在纸面上，纸色底对比复核见说明第四十四节。
+   只动封面这一处轮播——展台页与 Ánimo 章 mascot-editorial 轮播的 .stage5 白底不动；
+   人像保持 R8.34 现行（变体未定版）。
+   回退点：删本样式层、页脚回 R8.35 即整批回退。 */
+#cover .reel5.portrait5 .stage5{background:transparent;box-shadow:none;border-radius:0}
+#cover .portrait5 .stage5 figure img{filter:url(#r835-sticker-outline) drop-shadow(0 18px 14px rgba(101,67,33,.22))}
+</style>
 </head>
 <body>
 <div class="r8-progress" aria-hidden="true"><i></i></div><div class="r8-rail" aria-hidden="true"></div><div class="r8-intro" id="r8-intro" role="presentation"><div class="r8-intro-in"><span class="r8-intro-k">PORTFOLIO · 2026</span><strong data-r8i18n="introTitle">语言 × AI</strong><span class="r8-intro-skip" data-r8i18n="introSkip">点击任意处跳过</span></div></div><a class="skip-link" href="#main" data-i18n="k0">跳至正文</a>
@@ -1990,7 +2003,7 @@ h2,h3{text-wrap:balance}
   <p data-r8i18n="cr5">测试、验收与迭代 · 本人</p>
   <p data-r8i18n="cr6">素材按来源逐张标注 · 未存档不以生成图替代</p>
   <p class="r8-credits-sign"><span class="r89-sign-main" data-r8i18n="cr7">语言 × AI · 作品选集</span><span class="r89-sign-sub" data-r8i18n="cr7b">沈 Serena · 2026</span></p>
-  <p class="r8-version">版本 R8.35 · Version R8.35</p>
+  <p class="r8-version">版本 R8.36 · Version R8.36</p>
 </section>
 </main>
 <script id="portfolio-i18n">
