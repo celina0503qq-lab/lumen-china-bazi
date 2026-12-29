@@ -1557,6 +1557,20 @@ h2,h3{text-wrap:balance}
 .r811-scene-motion .r7-video-frame{aspect-ratio:1100/620}
 #court5 video{object-fit:contain}
 </style>
+<style id="r834-fix">
+/* ============ R8.34 抠图分层压字（2026-12-29 站长亲点借鉴项，低风险落地） ============
+   封面：人像抠图（serena-cutout）加白描边贴纸感，压在封面大标题前层造景深；
+   交叠只落标题框的留白区，不压字形关键笔画。两层带极轻滚动视差（人像 -12px／标题 +5px），
+   reduced-motion 关闭。封底：同一张抠图同款白描边收尾，与封面成套（联络信息与链接一字未动）。
+   描边用 SVG feMorphology 膨胀 alpha 生成真轮廓（非多重投影拼凑），边缘干净；
+   不支持 SVG 滤镜引用的浏览器自动退化为无描边原图。 */
+#cover .hero-main.editorial-cover{position:relative}
+.r834-cover-portrait{position:absolute;z-index:6;left:592px;top:126px;height:332px;width:auto;pointer-events:none;filter:url(#r834-sticker-outline) drop-shadow(0 10px 22px rgba(101,67,33,.16))}
+.r834-sticker{filter:url(#r834-sticker-outline) drop-shadow(0 6px 14px rgba(101,67,33,.14))}
+@media(max-width:820px){
+ .r834-cover-portrait{left:auto;right:-2px;top:104px;height:132px}
+}
+</style>
 </head>
 <body>
 <div class="r8-progress" aria-hidden="true"><i></i></div><div class="r8-rail" aria-hidden="true"></div><div class="r8-intro" id="r8-intro" role="presentation"><div class="r8-intro-in"><span class="r8-intro-k">PORTFOLIO · 2026</span><strong data-r8i18n="introTitle">语言 × AI</strong><span class="r8-intro-skip" data-r8i18n="introSkip">点击任意处跳过</span></div></div><a class="skip-link" href="#main" data-i18n="k0">跳至正文</a>
@@ -1564,7 +1578,8 @@ h2,h3{text-wrap:balance}
 <noscript><p class="noscript-note" data-i18n="k14">已关闭脚本：正文与静帧仍可阅读；动图播放和交互预览需要启用 JavaScript。</p></noscript>
 <main id="main" class="book">
 <section class="sheet hero" id="cover" aria-labelledby="cover-title">
-  <div class="r81-bleed" aria-hidden="true"></div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="r834-sticker-outline" x="-20%" y="-20%" width="140%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius="5" result="r834d"/><feFlood flood-color="#ffffff" result="r834f"/><feComposite in="r834f" in2="r834d" operator="in" result="r834o"/><feMerge><feMergeNode in="r834o"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>
+<div class="r81-bleed" aria-hidden="true"></div>
   <div class="r8-hero-bg" aria-hidden="true"><i class="r8-blob b1"></i><i class="r8-blob b2"></i><i class="r8-blob b3"></i><span class="r8-lighttrack"></span></div>
   <div class="folio-head"><span data-i18n="k15">PORTFOLIO · SERENA</span><span class="folio-no" data-i18n="k16">01 / 08</span></div>
   <div class="hero-main editorial-cover">
@@ -1577,6 +1592,7 @@ h2,h3{text-wrap:balance}
 <a class="cover-work-link" href="#animo"><i18n-t data-i18n="k23">查看项目经历</i18n-t> <span aria-hidden="true" data-i18n="k24">↘</span></a>
 <a class="r8-stage-link" href="mascot-viewer.html"><span data-r8i18n="stageLink">打开 3D 角色展台 · 拖拽旋转</span><span aria-hidden="true"> →</span></a>
 </div>
+<img class="r834-cover-portrait" src="assets/serena-cutout.png" alt="" aria-hidden="true" loading="eager">
 <div class="reel5 portrait5" role="group" tabindex="0" aria-label="角色图集" data-key-aria-label="k319"><div class="stage5"><figure class="on5" aria-hidden="true"><img src="assets/mascot-tomas-studio.jpg" alt="Tomás · Blender 原始渲染" loading="eager" data-key-alt="k129" fetchpriority="high"><figcaption data-i18n="k330">Tomás · Ánimo</figcaption></figure><figure class="" aria-hidden="false"><img src="assets/mascot-paco-studio.jpg" alt="Paco · Blender 原始渲染" loading="lazy" data-key-alt="k135"><figcaption data-i18n="k331">Paco · Ánimo</figcaption></figure><figure class="" aria-hidden="false"><img src="assets/mascot-nube-studio.jpg" alt="Nube · Blender 原始渲染" loading="lazy" data-key-alt="k131"><figcaption data-i18n="k332">Nube · Ánimo</figcaption></figure><figure class="" aria-hidden="false"><img src="assets/mascot-bruno-studio.jpg" alt="Bruno · Blender 原始渲染" loading="lazy" data-key-alt="k133"><figcaption data-i18n="k333">Bruno · Ánimo</figcaption></figure></div><div class="switch5"><output aria-live="polite">01 / 04</output><span class="rule5"><i style="width:25.0%"></i></span><button type="button" aria-label="上一幅" data-key-aria-label="k320">←</button><button type="button" aria-label="下一幅" data-key-aria-label="k321">→</button></div></div></div>
   <nav class="toc5"><a href="#animo"><small>01</small><span data-i18n="k70">Ánimo</span></a><a href="#yiqiao"><small>02</small><span data-i18n="k157">译桥</span></a><a href="#multiai"><small>03</small><span data-i18n="k210">多 AI 群聊</span></a></nav><div class="hero-bottom"><a class="turn-page" href="#index"><span data-i18n="k33">向下翻阅成果册</span><span class="arrow" aria-hidden="true" data-i18n="k34">↓</span></a><span class="hero-index" data-i18n="k35">A PORTFOLIO OF PRACTICE · 2026</span></div>
 </section>
@@ -1936,7 +1952,7 @@ h2,h3{text-wrap:balance}
     </div>
     <div class="span-5">
       <div class="contact-panel">
-        <img class="r89-portrait" src="assets/serena-cutout.png" alt="Serena 证件照（抠图）" loading="lazy">
+        <img class="r89-portrait r834-sticker" src="assets/serena-cutout.png" alt="Serena 证件照（抠图）" loading="lazy">
         <p class="eyebrow" data-i18n="k311">CONTACT</p>
         <h3 data-i18n="k312">保持联系。</h3>
         <a class="email-placeholder" href="mailto:celina0503qq@gmail.com">celina0503qq@gmail.com</a>
@@ -1962,7 +1978,7 @@ h2,h3{text-wrap:balance}
   <p data-r8i18n="cr5">测试、验收与迭代 · 本人</p>
   <p data-r8i18n="cr6">素材按来源逐张标注 · 未存档不以生成图替代</p>
   <p class="r8-credits-sign"><span class="r89-sign-main" data-r8i18n="cr7">语言 × AI · 作品选集</span><span class="r89-sign-sub" data-r8i18n="cr7b">沈 Serena · 2026</span></p>
-  <p class="r8-version">版本 R8.33 · Version R8.33</p>
+  <p class="r8-version">版本 R8.34 · Version R8.34</p>
 </section>
 </main>
 <script id="portfolio-i18n">
@@ -2696,6 +2712,32 @@ function start(){
 ["pointerdown","touchstart","keydown"].forEach(function(ev){comp.addEventListener(ev,cancel,{capture:true,passive:true});});
 var io=new IntersectionObserver(function(es){es.forEach(function(e){inView=e.isIntersecting&&e.intersectionRatio>=0.25;if(inView)start();});},{threshold:[0,0.25,0.5]});
 io.observe(mac);
+})();
+</script>
+<script id="r834-script">
+/* R8.34 封面双层极轻视差：人像与大标题小幅反向错位；reduced-motion 不启用；
+   封面离开视口即停算，滚动走 rAF 节流。 */
+(function(){
+  var img=document.querySelector('.r834-cover-portrait');
+  var title=document.getElementById('cover-title');
+  var cover=document.getElementById('cover');
+  if(!img||!title||!cover)return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var ticking=false;
+  function upd(){
+    ticking=false;
+    var r=cover.getBoundingClientRect();
+    var vh=window.innerHeight||800;
+    if(r.bottom<0||r.top>vh)return;
+    var p=(r.top+r.height/2-vh/2)/vh;
+    if(p>1)p=1;if(p<-1)p=-1;
+    img.style.transform='translate3d(0,'+(p*-12).toFixed(1)+'px,0)';
+    title.style.transform='translate3d(0,'+(p*5).toFixed(1)+'px,0)';
+  }
+  function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(upd);}}
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll);
+  upd();
 })();
 </script>
 </body>
