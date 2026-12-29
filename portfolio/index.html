@@ -2055,7 +2055,7 @@ h2,h3{text-wrap:balance}
   <p data-r8i18n="cr5">测试、验收与迭代 · 本人</p>
   <p data-r8i18n="cr6">素材按来源逐张标注 · 未存档不以生成图替代</p>
   <p class="r8-credits-sign"><span class="r89-sign-main" data-r8i18n="cr7">语言 × AI · 作品选集</span><span class="r89-sign-sub" data-r8i18n="cr7b">沈 Serena · 2026</span></p>
-  <p class="r8-version">版本 R8.39 · Version R8.39</p>
+  <p class="r8-version">版本 R8.40 · Version R8.40</p>
 </section>
 </main>
 <script id="portfolio-i18n">
@@ -3007,6 +3007,60 @@ document.querySelectorAll(".reel5").forEach(function(reel){
   if(Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy)*1.4)morphVT(stage);
  },true);
 });
+})();
+</script>
+
+<style id="r840-fix">
+/* ============ R8.40：标题贴纸不遮字（站长看预览拼图回 👍 批准推送） ============
+   站长定规矩「贴纸不要遮住字」：七章标题贴纸原锚 h2 左上角（left:-12/top:-25），
+   两档均压首字（390 档 index「从」/multiai「多」/animo「Á」几被整只盖住，multiai
+   另压眉题 MULTI-AGENT 的 L）。改法：贴纸改锚标题第一行「行尾空白」——由
+   #r840-script 实测第一行末字位置，贴纸居其右侧 14px、与第一行垂直居中；
+   高度 58→52（≤820px 44→40）宁小不压字；行尾放不下时退到第一行上方右端。
+   岛卡贴纸／白素贞／封面与封底人像经两档逐处放大审计均不压字，本层不动。
+   回退点：删本样式层＋#r840-script 即回 R8.39 贴纸位。 */
+.r839-sticker{height:52px}
+@media(max-width:820px){.r839-sticker{height:40px}}
+</style>
+<script id="r840-script">
+(function(){
+"use strict";
+function firstLineRect(h){
+ var walker=document.createTreeWalker(h,NodeFilter.SHOW_TEXT,{
+  acceptNode:function(n){return n.textContent.trim()?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});
+ var node=walker.nextNode();if(!node)return null;
+ var r=document.createRange();r.selectNodeContents(node);
+ var rects=r.getClientRects();if(!rects.length)return null;
+ return rects[0];
+}
+function placeOne(img){
+ var h=img.parentElement;if(!h)return;
+ var line=firstLineRect(h);if(!line)return;
+ var hr=h.getBoundingClientRect();
+ var sw=img.offsetWidth,sh=img.offsetHeight;
+ if(!sw||!sh)return;
+ var left=line.right-hr.left+14;
+ var top=line.top-hr.top+(line.height-sh)/2;
+ var sheet=h.closest(".sheet");
+ if(sheet){
+  var sr=sheet.getBoundingClientRect();
+  if(hr.left+left+sw>sr.right-6){
+   left=Math.max(0,sr.right-6-sw-hr.left);
+   top=line.top-hr.top-sh-8;
+  }
+ }
+ img.style.left=left+"px";img.style.top=top+"px";
+}
+function placeAll(){
+ document.querySelectorAll(".r839-sticker").forEach(placeOne);
+}
+document.querySelectorAll(".r839-sticker").forEach(function(img){
+ if(!img.complete)img.addEventListener("load",placeAll);
+});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(placeAll);
+window.addEventListener("load",placeAll);
+window.addEventListener("resize",placeAll);
+placeAll();
 })();
 </script>
 </body>
