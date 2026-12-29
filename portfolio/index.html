@@ -1540,6 +1540,23 @@ h2,h3{text-wrap:balance}
    轮播豁免（arm() 直接返回），其失效的自动进度条在此隐藏。 */
 .reel5[data-r831-demo] .r8-auto{display:none}
 </style>
+<style id="r833-fix">
+/* R8.33 视频同规收口：每只 .r7-video-frame 按源片真实宽高比占位（庭院 854×726、
+   建筑漫游 1280×720、影游 960×600、情景区实录 1100×620），video 改 contain 不裁切；
+   卡片/帧/网格子项一律 min-width:0 + max-width:100%，宽度锁死在正文容器内不超栏。
+   （此前 cascade 里 854/726 被误套到建筑漫游帧、16/9 误套影游帧，一并纠正。）
+   庭院 3D 的竖屏取景补偿在 court 脚本内（applyFit），不在此处。 */
+.r89-fullstack{min-width:0}
+.r89-fullstack>*{min-width:0;max-width:100%}
+.r7-video-card{width:100%;max-width:100%;min-width:0}
+.r7-video-frame{width:100%;max-width:100%;min-width:0}
+.r7-video-frame video{object-fit:contain;width:100%;max-width:100%;min-width:0}
+#yiqiao .r89-fullstack .r7-video-card:nth-of-type(1) .r7-video-frame{aspect-ratio:854/726}
+#yiqiao .r89-fullstack .r7-video-card:nth-of-type(2) .r7-video-frame{aspect-ratio:16/9}
+#film5 .r7-video-frame{aspect-ratio:960/600}
+.r811-scene-motion .r7-video-frame{aspect-ratio:1100/620}
+#court5 video{object-fit:contain}
+</style>
 </head>
 <body>
 <div class="r8-progress" aria-hidden="true"><i></i></div><div class="r8-rail" aria-hidden="true"></div><div class="r8-intro" id="r8-intro" role="presentation"><div class="r8-intro-in"><span class="r8-intro-k">PORTFOLIO · 2026</span><strong data-r8i18n="introTitle">语言 × AI</strong><span class="r8-intro-skip" data-r8i18n="introSkip">点击任意处跳过</span></div></div><a class="skip-link" href="#main" data-i18n="k0">跳至正文</a>
@@ -1945,7 +1962,7 @@ h2,h3{text-wrap:balance}
   <p data-r8i18n="cr5">测试、验收与迭代 · 本人</p>
   <p data-r8i18n="cr6">素材按来源逐张标注 · 未存档不以生成图替代</p>
   <p class="r8-credits-sign"><span class="r89-sign-main" data-r8i18n="cr7">语言 × AI · 作品选集</span><span class="r89-sign-sub" data-r8i18n="cr7b">沈 Serena · 2026</span></p>
-  <p class="r8-version">版本 R8.32 · Version R8.32</p>
+  <p class="r8-version">版本 R8.33 · Version R8.33</p>
 </section>
 </main>
 <script id="portfolio-i18n">
@@ -2242,11 +2259,20 @@ async function start(){
   const gltf=await new Promise((ok,no)=>{let done=false;const to=setTimeout(()=>{if(!done){done=true;no(new Error('parse stall'))}},60000);try{loader.parse(buf,'',g=>{if(!done){done=true;clearTimeout(to);ok(g)}},e=>{if(!done){done=true;clearTimeout(to);no(e)}})}catch(e){if(!done){done=true;clearTimeout(to);no(e)}}});
   scene.add(gltf.scene);
   host.replaceChildren(renderer.domElement);host.tabIndex=0;
+  // R8.33 portrait fit: with a fixed vertical FOV the horizontal FOV collapses on narrow
+  // canvases and the wide courtyard touched both edges. Below the reference aspect 1.35
+  // the camera is dollied out along its current direction by 1.35/aspect (cap 1.9), so the
+  // model stays fully in frame with margin; at/above 1.35 the framing is untouched.
+  const homeDir=camera.position.clone().sub(controls.target),homeDist=homeDir.length();homeDir.normalize();
+  let fitMult=1;
+  const fitFor=()=>{const a=host.clientWidth/Math.max(1,host.clientHeight);return a>=1.35?1:Math.min(1.9,1.35/a)};
+  const applyFit=force=>{const m=fitFor();if(!force&&Math.abs(m-fitMult)<.001)return;const off=camera.position.clone().sub(controls.target);if(force)off.copy(homeDir).multiplyScalar(homeDist*m);else off.multiplyScalar(m/fitMult);camera.position.copy(controls.target).add(off);fitMult=m;controls.update()};
   const draw=()=>renderer.render(scene,camera);
-  const resize=()=>{if(!host.clientWidth)return;camera.aspect=host.clientWidth/host.clientHeight;camera.updateProjectionMatrix();renderer.setSize(host.clientWidth,host.clientHeight);draw()};
+  const resize=()=>{if(!host.clientWidth)return;camera.aspect=host.clientWidth/host.clientHeight;camera.updateProjectionMatrix();renderer.setSize(host.clientWidth,host.clientHeight);applyFit(false);draw()};
+  applyFit(true);controls.saveState();
   new ResizeObserver(resize).observe(host);controls.addEventListener('change',draw);resize();
-  host.onkeydown=e=>{if(!['ArrowLeft','ArrowRight','+','=','-','Home'].includes(e.key))return;e.preventDefault();let v=camera.position.clone().sub(controls.target);if(e.key==='Home')controls.reset();else{if(e.key.startsWith('Arrow'))v.applyAxisAngle(camera.up,e.key==='ArrowLeft'?-.15:.15);else v.multiplyScalar(e.key==='-'?1.12:.89);camera.position.copy(controls.target).add(v);controls.update()}};
-  busy=false;launch.disabled=false;launch.onclick=()=>controls.reset();portfolioSet(launch,"恢复视角");say("拖动旋转，双指或滚轮缩放。键盘可用左右键和加减键。");
+  host.onkeydown=e=>{if(!['ArrowLeft','ArrowRight','+','=','-','Home'].includes(e.key))return;e.preventDefault();let v=camera.position.clone().sub(controls.target);if(e.key==='Home'){controls.reset();applyFit(false);}else{if(e.key.startsWith('Arrow'))v.applyAxisAngle(camera.up,e.key==='ArrowLeft'?-.15:.15);else v.multiplyScalar(e.key==='-'?1.12:.89);camera.position.copy(controls.target).add(v);controls.update()}};
+  busy=false;launch.disabled=false;launch.onclick=()=>{controls.reset();applyFit(false);draw()};portfolioSet(launch,"恢复视角");say("拖动旋转，双指或滚轮缩放。键盘可用左右键和加减键。");
  }catch(e){showFallback()}
 }
 launch.onclick=start;
