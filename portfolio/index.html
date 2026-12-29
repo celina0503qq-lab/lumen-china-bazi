@@ -2055,7 +2055,7 @@ h2,h3{text-wrap:balance}
   <p data-r8i18n="cr5">测试、验收与迭代 · 本人</p>
   <p data-r8i18n="cr6">素材按来源逐张标注 · 未存档不以生成图替代</p>
   <p class="r8-credits-sign"><span class="r89-sign-main" data-r8i18n="cr7">语言 × AI · 作品选集</span><span class="r89-sign-sub" data-r8i18n="cr7b">沈 Serena · 2026</span></p>
-  <p class="r8-version">版本 R8.41 · Version R8.41</p>
+  <p class="r8-version">版本 R8.42 · Version R8.42</p>
 </section>
 </main>
 <script id="portfolio-i18n">
@@ -3085,6 +3085,24 @@ placeAll();
   box-shadow:0 7px 26px rgba(136,105,163,.067)}
 #animo .r825-island .r8-score-table{background:#FFFAFF;border-top:1px solid #E6D8EA}
 @media(max-width:820px){#animo .r8-report{padding-left:14px;padding-right:14px}}
+</style>
+<style id="r842-fix">
+/* ============ R8.42 封面外文竖屏压字修复（2026-12-29 站长实机报障，预览站验收中） ============
+   障情：≤820px 竖屏 EN/ES 封面——EN 大标题末尾「AI」底边沉进人像顶带、右缘越进人像区；
+   ES/EN 副题 .cover-position 全宽行盒横穿人像投影区被遮字（中文短词不达人像区、无此障）。
+   根因：外文词长、标题/副题占位比中文大；且 ≤740 的 #cover ID 标题规则（13vw，特异性
+   (1,1,1)）压过既有 html[lang] EN/ES 缩字规则（(0,2,2)），外文标题实际按中文大字号渲染。
+   修法（只动文字侧；人像尺寸/位置、R8.37 渐入、R8.34 视差一律不动；全部规则以
+   html[lang=en/es] 限定，中文版 zh-CN 永不命中——修后中文逐像素对照基线验无变化）：
+   ① EN/ES ≤820 标题收字号：html[lang]+#cover 特异性 (1,2,2) 胜过 ≤740 规则，
+      clamp(30px,9.6vw,54px)，标题整行右缘退到人像左缘之外留气口；
+   ② EN/ES ≤820 副题限宽 calc(100% - 130px)：行盒在人像左缘前收尾、长词改行内换行，
+      不再横穿人像区（人像宽 99px＋描边/柔影余量＋气口 ≈ 130px）。
+   回退点：删本层、页脚回 R8.41 即整批回退。 */
+@media(max-width:820px){
+ html[lang=en] #cover .cover-identity h1,html[lang=es] #cover .cover-identity h1{font-size:clamp(30px,9.6vw,54px)}
+ html[lang=en] #cover .cover-position,html[lang=es] #cover .cover-position{max-width:calc(100% - 130px)}
+}
 </style>
 </body>
 </html>
